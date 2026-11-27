@@ -269,6 +269,20 @@ details.more .items { margin-top: 6px; }
 .search input:focus { border-color: rgb(var(--saffron)); outline: none; }
 .tabs { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px; scrollbar-width: thin; }
 .tabs .chip { flex: none; }
+.ask { display: flex; gap: 8px; flex: 1 1 280px; min-width: 0; }
+.ask input { flex: 1 1 auto; }
+.ask .btn { flex: none; padding: 0 20px; }
+.tabs.quick .chip { background: rgb(var(--saffron-soft)); border-color: rgb(var(--saffron) / 0.55); font-weight: 700; }
+
+/* menu search answer panel (Module 8) */
+.answer-wrap { display: grid; gap: 14px; }
+.answer { display: grid; gap: 14px; }
+.answer h2 { font-size: clamp(1.3rem, 3.4vw, 1.7rem); }
+.fchips { list-style: none; margin: 0; padding: 0; display: flex; gap: 6px; flex-wrap: wrap; }
+.fchip { font-size: 0.8rem; font-weight: 700; border-radius: 8px; padding: 3px 10px; background: rgb(var(--sunk)); color: rgb(var(--ink)); }
+.fchip.relaxed { background: transparent; border: 1.5px dashed rgb(var(--chili) / 0.6); color: rgb(var(--chili)); }
+.reason { font-size: 0.85rem; font-weight: 700; color: rgb(var(--leaf)); line-height: 1.35; }
+.try { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
 .menu-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(220px, 100%), 1fr)); gap: 12px; }
 .item { padding: 14px; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
 .item .open { all: unset; cursor: pointer; display: grid; gap: 6px; border-radius: 10px; }

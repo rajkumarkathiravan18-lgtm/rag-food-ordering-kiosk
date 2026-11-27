@@ -26,8 +26,21 @@ async function mockApi(page) {
     if (m === 'POST' && path === '/kiosk/quote') {
       const { lines } = req.postDataJSON();
       const tray = fx.plan.trays.find((t) => sameLines(t.lines, lines));
-      return json(tray ? tray.quote : fx.reviewQuote);
+      if (tray) return json(tray.quote);
+      // Simple stand-in for any other cart so the cart bar and meter show sensible numbers.
+      const byId = Object.fromEntries(fx.config.items.map((i) => [i.id, i]));
+      const ql = lines.map(({ item_id, qty }) => { const it = byId[item_id]; return { item_id, name: it.name, is_veg: it.is_veg, unit_price: it.price, mrp: it.mrp, qty, line_total: it.price * qty, kcal: it.kcal, protein_g: it.protein_g }; });
+      const subtotal = ql.reduce((a, l) => a + l.line_total, 0);
+      const total = Math.round(subtotal * 1.05);
+      return json({ ...fx.reviewQuote, lines: ql, gifts: [], subtotal, gst: subtotal * 0.05, total, saved: 0, per_person: total / 4, budget_left: null, budget: null, next_offer: null, points: Math.floor(total / 10) });
     }
+    if (m === 'POST' && path === '/kiosk/search') {
+      const { query } = req.postDataJSON();
+      await new Promise((r) => setTimeout(r, 300));
+      const S = fx.searches;
+      return json(/caviar/i.test(query) ? S.empty : /sweet/i.test(query) ? S.sweet : /protein/i.test(query) ? S.proteinDrink : S.spicyVeg);
+    }
+    if (m === 'POST' && /^\/kiosk\/search\/\d+\/added$/.test(path)) return route.fulfill({ status: 204 });
     if (m === 'POST' && path === '/kiosk/orders') return json(fx.order, 201);
     if (m === 'GET' && path.startsWith('/kiosk/orders/')) return json(fx.order);
     if (m === 'GET' && path === '/public/stores/demo/board') return json({ preparing: ['D-07', 'T-08', 'D-09'], ready: ['D-05', 'T-06'] });
@@ -85,9 +98,19 @@ for (const width of [400, 1280]) {
   await page.getByRole('heading', { name: 'Menu' }).waitFor();
   await snap('kiosk-menu', false);
 
+  await page.getByRole('group', { name: 'Quick asks' }).getByRole('button', { name: 'Spicy veg under ₹200' }).click();
+  await page.getByRole('heading', { name: /Best matches/ }).waitFor();
+  await page.getByRole('button', { name: 'Add Veg Roll' }).click();
+  await snap('kiosk-menu-search');
+  await page.getByRole('button', { name: 'Sweet treats under ₹100' }).click();
+  await page.getByText('Price raised to ₹125').waitFor();
+  await snap('kiosk-menu-search-relaxed', false);
+
   await page.goto(`${base}/dashboard`);
   await page.getByText('Daily revenue').waitFor();
   await snap('admin-dashboard');
+  await page.getByTestId('search-insights').screenshot({ path: `${out}/admin-search-card-${width}${scheme === 'dark' ? '-dark' : ''}.png` });
+  shots.push({ file: `${out}/admin-search-card-${width}${scheme === 'dark' ? '-dark' : ''}.png`, overflow: 0 });
 
   if (errors.length) console.log(`console errors @${width}:`, errors);
   await ctx.close();

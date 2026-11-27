@@ -289,6 +289,26 @@
         "is_available": true
       },
       {
+        "id": 14,
+        "store_id": 1,
+        "category_id": 2,
+        "name": "Veg Roll",
+        "description": "Paneer tikka, onions, chutney",
+        "price": 139,
+        "mrp": null,
+        "is_veg": true,
+        "serves": 0.9,
+        "drinks": 0,
+        "sides": 0,
+        "desserts": 0,
+        "spice_level": 1,
+        "kcal": 420,
+        "protein_g": 15,
+        "tag": null,
+        "image_url": null,
+        "is_available": true
+      },
+      {
         "id": 13,
         "store_id": 1,
         "category_id": 6,
@@ -347,6 +367,127 @@
         "ends_at": null
       }
     ]
+  },
+  "searches": {
+    "spicyVeg": {
+      "search_id": 77,
+      "source": "ai",
+      "answer": "Three spicy veg picks under ₹200. The Veg Roll is the crowd favourite.",
+      "filters": {
+        "is_veg": true,
+        "max_price": 200,
+        "max_kcal": null,
+        "min_protein": null,
+        "spice": "love",
+        "kinds": [],
+        "categories": [],
+        "relaxed": []
+      },
+      "results": [
+        {
+          "item_id": 14,
+          "reason": "Paneer tikka with a chutney kick, ₹146 with GST",
+          "score": 0.92
+        },
+        {
+          "item_id": 9,
+          "reason": "Peri spice on crisp fries, great to share",
+          "score": 0.81
+        },
+        {
+          "item_id": 6,
+          "reason": "Mild patty, but add peri fries for heat",
+          "score": 0.55
+        }
+      ],
+      "suggestions": [
+        "Veg combos to share",
+        "Something light under 400 kcal",
+        "Sweet treats under ₹100"
+      ]
+    },
+    "sweet": {
+      "search_id": 78,
+      "source": "rules",
+      "answer": "No exact match under ₹100, so here are the closest sweet treats under ₹125.",
+      "filters": {
+        "is_veg": null,
+        "max_price": 125,
+        "max_kcal": null,
+        "min_protein": null,
+        "spice": null,
+        "kinds": [
+          "dessert"
+        ],
+        "categories": [],
+        "relaxed": [
+          "max_price"
+        ]
+      },
+      "results": [
+        {
+          "item_id": 12,
+          "reason": "Veg · ₹51 · 150 kcal · 4 g protein",
+          "score": 3.1
+        },
+        {
+          "item_id": 13,
+          "reason": "Veg · ₹93 · 320 kcal · 4 g protein",
+          "score": 2.7
+        }
+      ],
+      "suggestions": [
+        "High-protein options"
+      ]
+    },
+    "proteinDrink": {
+      "search_id": 79,
+      "source": "ai",
+      "answer": "Protein Lassi gives you 18 g of protein in one glass.",
+      "filters": {
+        "is_veg": null,
+        "max_price": null,
+        "max_kcal": null,
+        "min_protein": 20,
+        "spice": null,
+        "kinds": [
+          "drink"
+        ],
+        "categories": [],
+        "relaxed": [
+          "kinds"
+        ]
+      },
+      "results": [
+        {
+          "item_id": 8,
+          "reason": "Thick curd and whey, 18 g protein, no added sugar",
+          "score": 0.9
+        }
+      ],
+      "suggestions": []
+    },
+    "empty": {
+      "search_id": 80,
+      "source": "rules",
+      "answer": "",
+      "filters": {
+        "is_veg": null,
+        "max_price": null,
+        "max_kcal": null,
+        "min_protein": null,
+        "spice": null,
+        "kinds": [],
+        "categories": [],
+        "relaxed": []
+      },
+      "results": [],
+      "suggestions": [
+        "High-protein options",
+        "Veg combos to share",
+        "Sweet treats under ₹100"
+      ]
+    }
   },
   "plan": {
     "plan_id": 42,
@@ -834,6 +975,49 @@
         "date": "2026-11-27",
         "orders": 39,
         "revenue": 24750
+      }
+    ],
+    "search_count": 184,
+    "search_conversion_rate": 0.42,
+    "top_searches": [
+      {
+        "query": "spicy veg under 200",
+        "count": 31,
+        "converted": 17
+      },
+      {
+        "query": "cold coffee",
+        "count": 22,
+        "converted": 15
+      },
+      {
+        "query": "high protein",
+        "count": 18,
+        "converted": 9
+      },
+      {
+        "query": "kuch meetha",
+        "count": 12,
+        "converted": 7
+      },
+      {
+        "query": "something light",
+        "count": 9,
+        "converted": 3
+      }
+    ],
+    "unanswered_searches": [
+      {
+        "query": "momos",
+        "count": 6
+      },
+      {
+        "query": "masala dosa",
+        "count": 3
+      },
+      {
+        "query": "caviar",
+        "count": 1
       }
     ]
   },

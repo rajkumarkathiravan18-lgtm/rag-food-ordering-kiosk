@@ -78,6 +78,7 @@ def demo_catalog(gst_rate: float = 0.05, unavailable: set[str] | None = None) ->
             protein_g=d["protein_g"],
             tag=d["tag"],
             is_available=d["key"] not in unavailable,
+            description=d["description"],
         )
         for i, d in enumerate(DEMO_ITEMS)
     ]

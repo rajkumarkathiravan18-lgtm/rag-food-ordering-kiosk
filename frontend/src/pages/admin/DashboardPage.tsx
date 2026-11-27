@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { HBars } from '../../components/admin/HBars';
 import { RevenueChart } from '../../components/admin/RevenueChart';
+import { SearchInsights } from '../../components/admin/SearchInsights';
 import { PageWrapper } from '../../components/layout/PageWrapper';
 import { AnimatedList } from '../../components/ui/AnimatedList';
 import { GlassCard } from '../../components/ui/GlassCard';
@@ -120,6 +121,8 @@ export function DashboardPage() {
               />
             </GlassCard>
           </div>
+
+          <SearchInsights a={d} />
 
           <GlassCard hover={false} className="grid gap-3 overflow-x-auto">
             <h2 className="text-xl">Top items</h2>

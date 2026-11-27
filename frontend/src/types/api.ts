@@ -57,4 +57,31 @@ export interface Analytics {
   goal_mix: { any: number; protein: number; calorie: number };
   top_items: { item_id: number; name: string; qty: number; revenue: number }[];
   daily: { date: string; orders: number; revenue: number }[];
+  /* Module 8 (PRPs/module-8-menu-search-prp.md) */
+  search_count: number;
+  search_conversion_rate: number;                       // searches with ≥1 added item / searches, 0..1
+  top_searches: { query: string; count: number; converted: number }[];   // by normalized query, top 10
+  unanswered_searches: { query: string; count: number }[];               // zero results, top 10
+}
+
+/* Module 8 — AI menu search. Copied verbatim from PRPs/module-8-menu-search-prp.md ("API contract"). */
+export type ItemKind = "main" | "combo" | "drink" | "side" | "dessert";
+export interface SearchFilters {
+  is_veg: boolean | null;        // true = veg only, false = non-veg only
+  max_price: number | null;      // rupees, compared with item price incl. GST
+  max_kcal: number | null;
+  min_protein: number | null;    // grams
+  spice: "love" | "avoid" | null;
+  kinds: ItemKind[];             // empty = any
+  categories: string[];          // matched category names, empty = any
+  relaxed: string[];             // which filters were relaxed, e.g. ["max_price"]
+}
+export interface SearchResult { item_id: number; reason: string; score: number; }   // reason ≤ 90 chars
+export interface SearchResponse {
+  search_id: number;
+  source: "ai" | "rules";
+  answer: string;                // 1–2 short sentences
+  filters: SearchFilters;
+  results: SearchResult[];       // 0–6, best first (AI picks first, then remaining retrieved items)
+  suggestions: string[];         // 0–3 short follow-up queries
 }

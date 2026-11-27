@@ -6,11 +6,19 @@ from datetime import date, timedelta
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from app.models import MenuItem, Order, PlanRequest
-from app.schemas.analytics import Analytics, DailyPoint, GoalMix, TopItem
+from app.models import MenuItem, Order, PlanRequest, SearchQuery
+from app.schemas.analytics import (
+    Analytics,
+    DailyPoint,
+    GoalMix,
+    TopItem,
+    TopSearch,
+    UnansweredSearch,
+)
 from app.services.timeutil import local_date, range_bounds
 
 TOP_ITEMS_LIMIT = 10
+TOP_SEARCHES_LIMIT = 10
 
 
 def _avg(values: list[float]) -> float | None:
@@ -103,6 +111,29 @@ def store_analytics(db: Session, store_id: int, start_day: date, end_day: date) 
             goal_mix[p.goal] += 1
 
     latencies = [float(p.latency_ms) for p in plans]
+
+    searches = list(
+        db.scalars(
+            select(SearchQuery).where(
+                SearchQuery.store_id == store_id,
+                SearchQuery.created_at >= start,
+                SearchQuery.created_at < end,
+            )
+        ).all()
+    )
+    by_query: dict[str, list[int]] = {}  # normalized -> [count, converted]
+    unanswered: dict[str, int] = defaultdict(int)
+    converted_total = 0
+    for sq in searches:
+        stats = by_query.setdefault(sq.normalized, [0, 0])
+        stats[0] += 1
+        if sq.added_item_ids:
+            stats[1] += 1
+            converted_total += 1
+        if not sq.result_ids:
+            unanswered[sq.normalized] += 1
+    top_searches = sorted(by_query.items(), key=lambda kv: (-kv[1][0], -kv[1][1], kv[0]))
+    top_unanswered = sorted(unanswered.items(), key=lambda kv: (-kv[1], kv[0]))
     return Analytics(
         orders=len(orders),
         revenue=revenue,
@@ -128,4 +159,13 @@ def store_analytics(db: Session, store_id: int, start_day: date, end_day: date) 
             for item_id, v in top_items
         ],
         daily=daily,
+        search_count=len(searches),
+        search_conversion_rate=_rate(converted_total, len(searches)),
+        top_searches=[
+            TopSearch(query=q, count=c[0], converted=c[1])
+            for q, c in top_searches[:TOP_SEARCHES_LIMIT]
+        ],
+        unanswered_searches=[
+            UnansweredSearch(query=q, count=n) for q, n in top_unanswered[:TOP_SEARCHES_LIMIT]
+        ],
     )

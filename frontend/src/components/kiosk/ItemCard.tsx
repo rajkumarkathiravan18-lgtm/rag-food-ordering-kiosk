@@ -8,14 +8,17 @@ interface Props {
   overBy: number | null;
   onOpen: () => void;
   onChange: (delta: number) => void;
+  /** One-line reason from the menu search, shown under the name. */
+  reason?: string;
 }
 
-export function ItemCard({ item: m, qty, overBy, onOpen, onChange }: Props) {
+export function ItemCard({ item: m, qty, overBy, onOpen, onChange, reason }: Props) {
   return (
     <article className="card item">
       <button type="button" className="open" aria-label={`${m.name}, ${rs(m.price)}. Details`} onClick={onOpen}>
         <ItemArt item={m} />
         <div className="iname"><VegMark veg={m.is_veg} /><span>{m.name}</span></div>
+        {reason && <p className="reason">{reason}</p>}
         <p className="desc">{m.description}</p>
         <span className="nutri">{`${m.kcal} kcal · ${m.protein_g} g protein`}</span>
       </button>

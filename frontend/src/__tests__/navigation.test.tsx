@@ -6,7 +6,7 @@ import { fixtures } from '../test/fixtures';
 import { currentPath, renderKiosk } from '../test/utils';
 
 vi.mock('../services/kiosk', () => ({
-  kioskService: { plan: vi.fn(), quote: vi.fn(), choose: vi.fn(), placeOrder: vi.fn(), order: vi.fn(), config: vi.fn(), parse: vi.fn() },
+  kioskService: { plan: vi.fn(), quote: vi.fn(), choose: vi.fn(), placeOrder: vi.fn(), order: vi.fn(), config: vi.fn(), parse: vi.fn(), search: vi.fn(), searchAdded: vi.fn() },
   boardService: { get: vi.fn() },
 }));
 
@@ -59,11 +59,11 @@ describe('kiosk navigation and menu', () => {
     expect(screen.getByText('Veg Duo Meal')).toBeInTheDocument();
     await user.click(screen.getByRole('button', { name: 'Veg only' }));
 
-    await user.type(screen.getByLabelText('Search the menu'), 'lassi');
+    await user.type(screen.getByLabelText('Ask for anything'), 'lassi');
     expect(screen.getByText('Protein Lassi')).toBeInTheDocument();
     expect(screen.getByRole('tab', { name: 'Combos' })).toHaveAttribute('aria-selected', 'false');
-    await user.clear(screen.getByLabelText('Search the menu'));
-    await user.type(screen.getByLabelText('Search the menu'), 'zzz');
+    await user.clear(screen.getByLabelText('Ask for anything'));
+    await user.type(screen.getByLabelText('Ask for anything'), 'zzz');
     expect(screen.getByText('Nothing matches "zzz"')).toBeInTheDocument();
     await user.click(screen.getByRole('button', { name: 'Clear search and filters' }));
 

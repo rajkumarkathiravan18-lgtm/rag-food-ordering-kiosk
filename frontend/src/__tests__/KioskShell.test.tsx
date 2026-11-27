@@ -11,7 +11,7 @@ import { fixtures } from '../test/fixtures';
 import { LocationProbe, withProviders } from '../test/utils';
 
 vi.mock('../services/kiosk', () => ({
-  kioskService: { plan: vi.fn(), quote: vi.fn(), choose: vi.fn(), placeOrder: vi.fn(), order: vi.fn(), config: vi.fn(), parse: vi.fn() },
+  kioskService: { plan: vi.fn(), quote: vi.fn(), choose: vi.fn(), placeOrder: vi.fn(), order: vi.fn(), config: vi.fn(), parse: vi.fn(), search: vi.fn(), searchAdded: vi.fn() },
   boardService: { get: vi.fn() },
 }));
 

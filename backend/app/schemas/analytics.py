@@ -22,6 +22,17 @@ class DailyPoint(BaseModel):
     revenue: float
 
 
+class TopSearch(BaseModel):
+    query: str
+    count: int
+    converted: int
+
+
+class UnansweredSearch(BaseModel):
+    query: str
+    count: int
+
+
 class Analytics(BaseModel):
     orders: int
     revenue: float
@@ -37,3 +48,7 @@ class Analytics(BaseModel):
     goal_mix: GoalMix
     top_items: list[TopItem]
     daily: list[DailyPoint]
+    search_count: int
+    search_conversion_rate: float
+    top_searches: list[TopSearch]
+    unanswered_searches: list[UnansweredSearch]

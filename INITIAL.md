@@ -280,6 +280,18 @@ PATCH  /api/orders/{id}/status         - preparing / ready / collected / cancell
 
 ---
 
+### Module 8: AI menu search (RAG) for normal ordering
+
+**Description:** Diners who browse the menu instead of using the planner can ask in their own words ("spicy veg under ₹200", "something light", "high protein drink", "kuch meetha") and get matching items with a one-line reason each, ready to add. Retrieval runs over the store's live menu (BM25 + parsed filters); Claude writes the answer and picks only from the retrieved items; a rule-based answer is used when AI is off or fails. Owners see what customers asked for and what had no match.
+
+**Models:** SearchQuery (store_id, kiosk_id, query, normalized, filters_json, result_ids, source, latency_ms, added_item_ids)
+
+**Endpoints:** POST /api/kiosk/search, POST /api/kiosk/search/{id}/added; analytics gains search stats
+
+**Spec:** `PRPs/module-8-menu-search-prp.md`
+
+---
+
 ### Module 7: Dashboard
 
 **Pages:** /dashboard, /settings
@@ -304,6 +316,7 @@ Must Have:
 - [ ] AI planner with validated output and rule-based fallback
 - [ ] Orders with tokens + live staff board
 - [ ] Dashboard with planner vs non-planner AOV
+- [ ] AI menu search (RAG) on the menu screen, with search insights for owners
 
 Later (v2):
 - [ ] Razorpay UPI / card payments

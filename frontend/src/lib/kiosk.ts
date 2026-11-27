@@ -1,4 +1,4 @@
-import type { Gift, KioskConfig, MenuItemOut, NextOffer, OfferOut } from '../types';
+import type { Gift, KioskConfig, MenuItemOut, NextOffer, OfferOut, SearchFilters } from '../types';
 
 /** Tag shown on menu art: the item's own tag, else the prototype's auto "High protein" rule. */
 export function displayTag(m: MenuItemOut): string | null {
@@ -48,3 +48,38 @@ export const EXAMPLES: { who: string; text: string }[] = [
 ];
 
 export const BUDGET_CHIPS = [500, 1200, 2500, 5000, 10000, 25000];
+
+/* ---------- Module 8: menu search ---------- */
+
+export const QUICK_ASKS = ['Spicy veg under ₹200', 'Something light', 'High-protein drink', 'Sweet treat to share'];
+
+const KIND_LABEL: Record<string, string> = { main: 'Mains', combo: 'Combos', drink: 'Drinks', side: 'Sides', dessert: 'Desserts' };
+
+export interface FilterChip { label: string; relaxed: boolean; }
+
+/** Applied filters as short chips; relaxed ones say what changed ("Price raised to ₹250"). */
+export function filterChips(f: SearchFilters): FilterChip[] {
+  const relaxed = new Set(f.relaxed);
+  const chips: FilterChip[] = [];
+  if (f.is_veg === true) chips.push({ label: 'Veg', relaxed: false });
+  if (f.is_veg === false) chips.push({ label: 'Non-veg', relaxed: false });
+  if (f.max_price != null) {
+    const v = '₹' + Math.round(f.max_price).toLocaleString('en-IN');
+    chips.push(relaxed.has('max_price') ? { label: `Price raised to ${v}`, relaxed: true } : { label: `Under ${v}`, relaxed: false });
+  }
+  if (f.max_kcal != null) {
+    const n = Math.round(f.max_kcal);
+    chips.push(relaxed.has('max_kcal') ? { label: `Calories raised to ${n} kcal`, relaxed: true } : { label: n === 450 ? 'Light' : `Under ${n} kcal`, relaxed: false });
+  }
+  if (f.min_protein != null) chips.push({ label: 'High protein', relaxed: false });
+  if (relaxed.has('spice')) chips.push({ label: 'Any spice level', relaxed: true });
+  else if (f.spice === 'love') chips.push({ label: 'Spicy', relaxed: false });
+  else if (f.spice === 'avoid') chips.push({ label: 'Not spicy', relaxed: false });
+  const kindsRelaxed = relaxed.has('kinds') || relaxed.has('categories');
+  if (!kindsRelaxed) {
+    for (const k of f.kinds) chips.push({ label: KIND_LABEL[k] ?? k, relaxed: false });
+    for (const c of f.categories) chips.push({ label: c, relaxed: false });
+  }
+  if (kindsRelaxed) chips.push({ label: 'Other kinds included', relaxed: true });
+  return chips;
+}

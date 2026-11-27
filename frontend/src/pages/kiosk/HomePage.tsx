@@ -41,7 +41,7 @@ export function HomePage() {
         <button type="button" className="path" onClick={() => go('menu')}>
           <span className="eyebrow">I know what I want</span>
           <h2>Browse the menu</h2>
-          <p>Every item with price, veg mark, calories and protein.</p>
+          <p>{"Search by name or just ask, like 'spicy veg under ₹200'."}</p>
           <span className="go">Open menu <span aria-hidden="true">→</span></span>
         </button>
       </div>

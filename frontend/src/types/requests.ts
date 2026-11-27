@@ -22,3 +22,5 @@ export interface OrderIn {
   lines: CartLine[]; order_type: OrderType; payment_method: PaymentMethod;
   people?: number; budget?: number; goal?: Goal; plan_id?: number;
 }
+
+export interface SearchIn { query: string; people?: number; }

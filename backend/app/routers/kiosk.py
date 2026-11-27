@@ -17,7 +17,8 @@ from app.schemas.kiosk import (
     QuoteRequest,
 )
 from app.schemas.order import OrderCreate, OrderOut
-from app.services import kiosk_service, orders
+from app.schemas.search import SearchAddedIn, SearchRequest, SearchResponse
+from app.services import kiosk_service, orders, search_service
 from app.services.pricing import compute_quote, load_catalog, merge_lines
 from app.services.text_parser import parse_text
 
@@ -80,3 +81,21 @@ def get_order(
     token: str, kiosk: Kiosk = Depends(get_kiosk), db: Session = Depends(get_db)
 ) -> OrderOut:
     return orders.order_to_out(orders.get_today_order_by_token(db, kiosk.store_id, token))
+
+
+@router.post("/search", response_model=SearchResponse)
+async def search(
+    data: SearchRequest, kiosk: Kiosk = Depends(get_kiosk), db: Session = Depends(get_db)
+) -> SearchResponse:
+    return await search_service.search(db, _store(db, kiosk), kiosk, data.query, data.people)
+
+
+@router.post("/search/{search_id}/added", status_code=status.HTTP_204_NO_CONTENT)
+def search_added(
+    search_id: int,
+    data: SearchAddedIn,
+    kiosk: Kiosk = Depends(get_kiosk),
+    db: Session = Depends(get_db),
+) -> Response:
+    search_service.record_added(db, kiosk, search_id, data.item_id)
+    return Response(status_code=status.HTTP_204_NO_CONTENT)

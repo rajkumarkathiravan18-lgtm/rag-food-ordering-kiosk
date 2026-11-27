@@ -1,5 +1,5 @@
 import { kioskApi, publicApi } from './api';
-import type { Board, KioskConfig, OrderIn, OrderOut, PlannerInputs, PlanRequestIn, PlanResponse, Quote, QuoteIn } from '../types';
+import type { Board, KioskConfig, OrderIn, OrderOut, PlannerInputs, PlanRequestIn, PlanResponse, Quote, QuoteIn, SearchIn, SearchResponse } from '../types';
 
 export const kioskService = {
   config: async (): Promise<KioskConfig> => (await kioskApi.get<KioskConfig>('/kiosk/config')).data,
@@ -11,6 +11,12 @@ export const kioskService = {
   },
   quote: async (body: QuoteIn, signal?: AbortSignal): Promise<Quote> => (await kioskApi.post<Quote>('/kiosk/quote', body, { signal })).data,
   placeOrder: async (body: OrderIn): Promise<OrderOut> => (await kioskApi.post<OrderOut>('/kiosk/orders', body)).data,
+  search: async (body: SearchIn, signal?: AbortSignal): Promise<SearchResponse> =>
+    (await kioskApi.post<SearchResponse>('/kiosk/search', body, { signal })).data,
+  /** Fire and forget: records that a search led to an item being added. Errors are ignored. */
+  searchAdded: (searchId: number, item_id: number): void => {
+    kioskApi.post(`/kiosk/search/${searchId}/added`, { item_id }).catch(() => undefined);
+  },
   order: async (token: string): Promise<OrderOut> => (await kioskApi.get<OrderOut>(`/kiosk/orders/${encodeURIComponent(token)}`)).data,
 };
 

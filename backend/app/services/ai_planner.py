@@ -247,7 +247,8 @@ def validate_plans(out: AIPlanOut, catalog: Catalog, budget: float) -> list[Plan
     return trays
 
 
-async def _create(client: anthropic.AsyncAnthropic, **kwargs: Any) -> Any:
+async def create_message(client: anthropic.AsyncAnthropic, **kwargs: Any) -> Any:
+    """Beta call with server-side refusal fallback; plain create if the SDK lacks it."""
     global _beta_unsupported_logged
     try:
         return await client.beta.messages.create(
@@ -271,7 +272,7 @@ async def plan_with_ai(
         return AIPlanFailure(NOTE_RULES)
     prompt = build_prompt(inputs, catalog, store_name, raw_text, order_type)
     try:
-        resp = await _create(
+        resp = await create_message(
             get_client(),
             model=settings.AI_MODEL,
             max_tokens=16000,

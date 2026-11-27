@@ -39,6 +39,7 @@ class CatalogItem:
     protein_g: int
     tag: str | None
     is_available: bool = True
+    description: str = ""
 
 
 @dataclass(frozen=True)
@@ -112,6 +113,7 @@ def item_to_catalog(m: MenuItem, category_name: str = "") -> CatalogItem:
         protein_g=int(m.protein_g or 0),
         tag=m.tag,
         is_available=m.is_available,
+        description=m.description or "",
     )
 
 

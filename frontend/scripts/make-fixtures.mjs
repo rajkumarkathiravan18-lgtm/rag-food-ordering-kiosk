@@ -19,6 +19,7 @@ const items = [
   it(10, 5, 'Cola · Large', 'Chilled, 600 ml', 89, { is_veg: true, drinks: 1, kcal: 260 }),
   it(11, 5, 'Cola · Medium', 'Chilled, 400 ml', 69, { is_veg: true, drinks: 1, kcal: 180 }),
   it(12, 6, 'Soft Serve', 'Vanilla cone', 49, { is_veg: true, desserts: 1, kcal: 150, protein_g: 4 }),
+  it(14, 2, 'Veg Roll', 'Paneer tikka, onions, chutney', 139, { is_veg: true, serves: 0.9, kcal: 420, protein_g: 15, spice_level: 1 }),
   it(13, 6, 'Choco Lava Cake', 'Warm, molten centre', 89, { is_veg: true, desserts: 1, kcal: 320, protein_g: 4, tag: 'Loved' }),
 ];
 const offers = [
@@ -95,9 +96,57 @@ const analytics = {
     { item_id: 13, name: 'Choco Lava Cake', qty: 63, revenue: 5607 },
   ],
   daily: days,
+  search_count: 184,
+  search_conversion_rate: 0.42,
+  top_searches: [
+    { query: 'spicy veg under 200', count: 31, converted: 17 },
+    { query: 'cold coffee', count: 22, converted: 15 },
+    { query: 'high protein', count: 18, converted: 9 },
+    { query: 'kuch meetha', count: 12, converted: 7 },
+    { query: 'something light', count: 9, converted: 3 },
+  ],
+  unanswered_searches: [
+    { query: 'momos', count: 6 },
+    { query: 'masala dosa', count: 3 },
+    { query: 'caviar', count: 1 },
+  ],
+};
+const noFilters = { is_veg: null, max_price: null, max_kcal: null, min_protein: null, spice: null, kinds: [], categories: [], relaxed: [] };
+const searches = {
+  spicyVeg: {
+    search_id: 77, source: 'ai',
+    answer: 'Three spicy veg picks under ₹200. The Veg Roll is the crowd favourite.',
+    filters: { ...noFilters, is_veg: true, max_price: 200, spice: 'love' },
+    results: [
+      { item_id: 14, reason: 'Paneer tikka with a chutney kick, ₹146 with GST', score: 0.92 },
+      { item_id: 9, reason: 'Peri spice on crisp fries, great to share', score: 0.81 },
+      { item_id: 6, reason: 'Mild patty, but add peri fries for heat', score: 0.55 },
+    ],
+    suggestions: ['Veg combos to share', 'Something light under 400 kcal', 'Sweet treats under ₹100'],
+  },
+  sweet: {
+    search_id: 78, source: 'rules',
+    answer: 'No exact match under ₹100, so here are the closest sweet treats under ₹125.',
+    filters: { ...noFilters, max_price: 125, kinds: ['dessert'], relaxed: ['max_price'] },
+    results: [
+      { item_id: 12, reason: 'Veg · ₹51 · 150 kcal · 4 g protein', score: 3.1 },
+      { item_id: 13, reason: 'Veg · ₹93 · 320 kcal · 4 g protein', score: 2.7 },
+    ],
+    suggestions: ['High-protein options'],
+  },
+  proteinDrink: {
+    search_id: 79, source: 'ai', answer: 'Protein Lassi gives you 18 g of protein in one glass.',
+    filters: { ...noFilters, min_protein: 20, kinds: ['drink'], relaxed: ['kinds'] },
+    results: [{ item_id: 8, reason: 'Thick curd and whey, 18 g protein, no added sugar', score: 0.9 }],
+    suggestions: [],
+  },
+  empty: {
+    search_id: 80, source: 'rules', answer: '', filters: noFilters, results: [],
+    suggestions: ['High-protein options', 'Veg combos to share', 'Sweet treats under ₹100'],
+  },
 };
 const store = { id: 1, name: 'Crunchbox Indiranagar', slug: 'demo', gst_rate: 0.05, brand_color: '#F2A007', logo_url: null, points_per_rupee: 0.1, idle_reset_seconds: 150, created_at: '2026-11-01T10:00:00Z' };
 const user = { id: 1, email: 'owner@example.com', full_name: 'Asha Rao', role: 'owner', store_id: null, is_active: true, created_at: '2026-11-01T10:00:00Z' };
 
-const out = { config, plan, reviewLines, reviewQuote: quote(reviewLines), order, analytics, store, user };
+const out = { config, searches, plan, reviewLines, reviewQuote: quote(reviewLines), order, analytics, store, user };
 writeFileSync(new URL('../src/test/fixtures.json', import.meta.url), JSON.stringify(out, null, 2) + '\n');

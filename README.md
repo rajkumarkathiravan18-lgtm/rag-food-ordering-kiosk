@@ -202,4 +202,4 @@ crunchbox-kiosk/
 
 ## Built from the MicroSaaS template
 
-This app was built with the [MicroSaaS template](https://github.com/manojkanur/MicroSaaS-Template-Private) workflow: the product is defined in [INITIAL.md](INITIAL.md), turned into build plans (core app, then AI menu search, hybrid knowledge RAG and the Jev relevance filter), and built by parallel backend, frontend and devops AI agents. Project rules are in [CLAUDE.md](CLAUDE.md).
+This app was built with the [MicroSaaS template](https://github.com/manojkanur/MicroSaaS-Template-Private) workflow: the product is defined in [INITIAL.md](INITIAL.md), turned into build plans (core app, then AI menu search, hybrid knowledge RAG and the Jev relevance filter), and built by parallel backend, frontend and devops AI agents.

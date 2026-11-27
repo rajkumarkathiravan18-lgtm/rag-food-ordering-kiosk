@@ -353,7 +353,7 @@ Later (v2):
 
 ---
 
-## ENVIRONMENT (in addition to CLAUDE.md)
+## ENVIRONMENT (AI settings; full list in .env.example)
 
 ```env
 ANTHROPIC_API_KEY=xxx

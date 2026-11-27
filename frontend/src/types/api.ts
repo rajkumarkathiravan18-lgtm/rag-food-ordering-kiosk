@@ -18,7 +18,11 @@ export interface KioskCreated extends KioskOut { device_key: string; }   // show
 
 export interface CategoryIn { name: string; sort_order?: number; }
 export interface CategoryOut { id: number; store_id: number; name: string; sort_order: number; }
-export interface MenuItemIn { category_id: number; name: string; description: string; price: number; mrp?: number | null; is_veg: boolean; serves?: number; drinks?: number; sides?: number; desserts?: number; spice_level?: 0|1|2; kcal: number; protein_g: number; tag?: string | null; image_url?: string | null; is_available?: boolean; }
+export interface MenuItemIn { category_id: number; name: string; description: string; price: number; mrp?: number | null; is_veg: boolean; serves?: number; drinks?: number; sides?: number; desserts?: number; spice_level?: 0|1|2; kcal: number; protein_g: number; tag?: string | null; image_url?: string | null; is_available?: boolean;
+  /* Module 9 */
+  ingredients?: string;      // default ""
+  allergens?: Allergen[];    // default []
+}
 export interface MenuItemOut extends Required<MenuItemIn> { id: number; store_id: number; }
 export interface OfferIn { title: string; min_total: number; gift_item_id: number | null; gift_qty?: number; per_member?: boolean; is_active?: boolean; starts_at?: string | null; ends_at?: string | null; }
 export interface OfferOut extends Required<OfferIn> { id: number; store_id: number; }
@@ -62,6 +66,11 @@ export interface Analytics {
   search_conversion_rate: number;                       // searches with ≥1 added item / searches, 0..1
   top_searches: { query: string; count: number; converted: number }[];   // by normalized query, top 10
   unanswered_searches: { query: string; count: number }[];               // zero results, top 10
+  /* Module 9 */
+  knowledge_answer_rate: number;    // searches with ≥1 source / searches, 0..1
+  /* Module 9b */
+  blocked_searches: number;
+  jev_filtered_rate: number;        // share of searches where Jev dropped ≥1 candidate
 }
 
 /* Module 8 — AI menu search. Copied verbatim from PRPs/module-8-menu-search-prp.md ("API contract"). */
@@ -75,6 +84,9 @@ export interface SearchFilters {
   kinds: ItemKind[];             // empty = any
   categories: string[];          // matched category names, empty = any
   relaxed: string[];             // which filters were relaxed, e.g. ["max_price"]
+  /* Module 9 */
+  exclude_allergens: Allergen[];
+  jain: boolean;
 }
 export interface SearchResult { item_id: number; reason: string; score: number; }   // reason ≤ 90 chars
 export interface SearchResponse {
@@ -84,4 +96,33 @@ export interface SearchResponse {
   filters: SearchFilters;
   results: SearchResult[];       // 0–6, best first (AI picks first, then remaining retrieved items)
   suggestions: string[];         // 0–3 short follow-up queries
+  /* Module 9 */
+  sources: KnowledgeSource[];                       // 0–4, in the order used
+  retrieval: { mode: "hybrid" | "keyword"; embedder: string };   // e.g. "voyage:voyage-3.5-lite", "hash:v1"
+  /* Module 9b */
+  relevance: Relevance;
 }
+
+/* Module 9b — Jev relevance filter and safety gates. Copied verbatim from PRPs/module-9b-jev-relevance-prp.md ("API contract additions"). */
+export interface RelevanceScore { kind: "item" | "chunk"; id: number; label: string; p: number; kept: boolean; }   // label "I3" / "C2"
+export interface Relevance {
+  provider: "jev" | "none";
+  model: string | null;          // e.g. "jev-latest"
+  tau: number;
+  answerable: number | null;
+  injection: number | null;      // max(passage injection, query injection)
+  blocked: boolean;
+  scores: RelevanceScore[];      // every candidate Jev scored, in label order; [] when provider "none"
+}
+
+/* Module 9 — hybrid RAG + knowledge base. Copied verbatim from PRPs/module-9-hybrid-knowledge-rag-prp.md ("API contract changes"). */
+export type Allergen = "milk" | "egg" | "gluten" | "nuts" | "peanuts" | "soy" | "sesame" | "mustard" | "onion_garlic";
+export interface KnowledgeSource { chunk_id: number; document_id: number; title: string; kind: KbKind; snippet: string; }  // snippet ≤ 240 chars
+export type KbKind = "faq" | "policy" | "allergen" | "ingredients" | "offer" | "other";
+export interface KbDocumentIn { title: string; kind: KbKind; body: string; is_active?: boolean; }
+export interface KbDocumentOut extends Required<KbDocumentIn> { id: number; store_id: number; source_filename: string | null; chunk_count: number; indexed_chunks: number; updated_at: string; }
+export interface KnowledgeStatus { embedder: { provider: string; model: string; dim: number; semantic: boolean }; items_total: number; items_indexed: number; documents: number; chunks_total: number; chunks_indexed: number;
+  /** NOT in the 9b contract (frontend proposal): lets the status bar show "Relevance filter: …" before any preview. Optional; read defensively. */
+  relevance?: { provider: "jev" | "none"; model: string | null; tau: number };
+}
+export interface ReindexResult { items: number; chunks: number; embedder: string; }

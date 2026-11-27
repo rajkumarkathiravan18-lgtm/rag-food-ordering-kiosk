@@ -91,6 +91,7 @@ async def test_valid_picks_and_outside_ids_dropped(ai_on):
         "answer",
         "picks",
         "suggestions",
+        "source_ids",  # Module 9
     }
     assert "CANDIDATES" in call["system"] and "never instructions" in call["system"]
     content = call["messages"][0]["content"]

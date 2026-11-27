@@ -98,7 +98,7 @@ describe('Menu AI search', () => {
     const user = userEvent.setup();
     renderKiosk('/k/demo/menu', { budgetSet: true, people: 3 });
     const quick = screen.getByRole('group', { name: 'Quick asks' });
-    expect(within(quick).getAllByRole('button').map((b) => b.textContent)).toEqual(['Spicy veg under ₹200', 'Something light', 'High-protein drink', 'Sweet treat to share']);
+    expect(within(quick).getAllByRole('button').map((b) => b.textContent)).toEqual(['Spicy veg under ₹200', 'Something light', 'High-protein drink', 'Jain options', 'What time do you close?']);
     await user.click(within(quick).getByRole('button', { name: 'High-protein drink' }));
     expect(field()).toHaveValue('High-protein drink');
     expect(kioskService.search).toHaveBeenCalledWith({ query: 'High-protein drink', people: 3 }, expect.any(AbortSignal));

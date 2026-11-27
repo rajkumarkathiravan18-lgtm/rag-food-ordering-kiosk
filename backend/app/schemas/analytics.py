@@ -52,3 +52,6 @@ class Analytics(BaseModel):
     search_conversion_rate: float
     top_searches: list[TopSearch]
     unanswered_searches: list[UnansweredSearch]
+    knowledge_answer_rate: float
+    blocked_searches: int
+    jev_filtered_rate: float

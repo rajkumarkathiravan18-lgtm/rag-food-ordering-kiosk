@@ -21,6 +21,7 @@ export function MenuImportPage() {
           <span className="eyebrow">Header row</span>
           <code className="num break-all rounded-lg bg-sunk px-3 py-2 text-xs">{CSV_HEADER}</code>
           <span className="hint">is_veg: true/false · spice_level: 0–2 · mrp and tag may be empty.</span>
+          <span className="hint">Optional extra columns: <code className="num">ingredients</code> and <code className="num">allergens</code> (separate several with <code className="num">;</code>, e.g. <code className="num">milk;gluten;onion_garlic</code>). Allowed allergens: milk, egg, gluten, nuts, peanuts, soy, sesame, mustard, onion_garlic.</span>
         </div>
         <form className="grid gap-3" onSubmit={submit}>
           <label className="field">

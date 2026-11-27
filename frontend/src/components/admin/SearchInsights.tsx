@@ -11,7 +11,7 @@ export function SearchInsights({ a }: { a: Analytics }) {
   return (
     <GlassCard hover={false} className="grid gap-4" data-testid="search-insights">
       <h2 className="text-xl">What customers asked for</h2>
-      <div className="grid grid-cols-2 gap-3 sm:max-w-md">
+      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-5">
         <div className="grid rounded-xl bg-sunk p-3">
           <span className="eyebrow">Searches</span>
           <b className="font-display text-2xl font-extrabold">{count.toLocaleString('en-IN')}</b>
@@ -19,6 +19,18 @@ export function SearchInsights({ a }: { a: Analytics }) {
         <div className="grid rounded-xl bg-sunk p-3">
           <span className="eyebrow">Led to an order item</span>
           <b className="font-display text-2xl font-extrabold">{count ? pct(a.search_conversion_rate ?? 0) : '—'}</b>
+        </div>
+        <div className="grid rounded-xl bg-sunk p-3">
+          <span className="eyebrow">Answered from knowledge</span>
+          <b className="font-display text-2xl font-extrabold">{count ? pct(a.knowledge_answer_rate ?? 0) : '—'}</b>
+        </div>
+        <div className="grid rounded-xl bg-sunk p-3">
+          <span className="eyebrow">Blocked by safety gate</span>
+          <b className="font-display text-2xl font-extrabold">{(a.blocked_searches ?? 0).toLocaleString('en-IN')}</b>
+        </div>
+        <div className="grid rounded-xl bg-sunk p-3">
+          <span className="eyebrow">Results filtered by Jev</span>
+          <b className="font-display text-2xl font-extrabold">{count ? pct(a.jev_filtered_rate ?? 0) : '—'}</b>
         </div>
       </div>
       <div className="grid gap-4 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">

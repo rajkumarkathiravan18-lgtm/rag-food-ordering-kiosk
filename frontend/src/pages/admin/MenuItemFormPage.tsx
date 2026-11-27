@@ -8,11 +8,12 @@ import { ErrorNote, Loading } from '../../components/ui/States';
 import { Switch } from '../../components/ui/Switch';
 import { useCategories, useDeleteItem, useItem, useSaveItem } from '../../hooks/useAdmin';
 import { useStoreId } from '../../lib/useStoreId';
-import type { MenuItemIn } from '../../types';
+import { ALLERGENS, ALLERGEN_LABEL } from '../../lib/kiosk';
+import type { Allergen, MenuItemIn } from '../../types';
 
 type Num = 'price' | 'mrp' | 'serves' | 'drinks' | 'sides' | 'desserts' | 'kcal' | 'protein_g';
-interface F { name: string; description: string; category_id: string; tag: string; image_url: string; is_veg: boolean; is_available: boolean; spice_level: 0 | 1 | 2; nums: Record<Num, string>; }
-const EMPTY: F = { name: '', description: '', category_id: '', tag: '', image_url: '', is_veg: true, is_available: true, spice_level: 0,
+interface F { name: string; description: string; category_id: string; tag: string; image_url: string; is_veg: boolean; is_available: boolean; spice_level: 0 | 1 | 2; nums: Record<Num, string>; ingredients: string; allergens: Allergen[]; }
+const EMPTY: F = { name: '', description: '', category_id: '', tag: '', image_url: '', is_veg: true, is_available: true, spice_level: 0, ingredients: '', allergens: [],
   nums: { price: '', mrp: '', serves: '0', drinks: '0', sides: '0', desserts: '0', kcal: '0', protein_g: '0' } };
 
 const NUM_FIELDS: [Num, string, string?][] = [
@@ -36,7 +37,7 @@ export function MenuItemFormPage() {
   useEffect(() => {
     const m = item.data;
     if (!m) return;
-    setF({ name: m.name, description: m.description, category_id: String(m.category_id), tag: m.tag ?? '', image_url: m.image_url ?? '', is_veg: m.is_veg, is_available: m.is_available, spice_level: m.spice_level,
+    setF({ name: m.name, description: m.description, category_id: String(m.category_id), tag: m.tag ?? '', image_url: m.image_url ?? '', is_veg: m.is_veg, is_available: m.is_available, spice_level: m.spice_level, ingredients: m.ingredients ?? '', allergens: m.allergens ?? [],
       nums: { price: String(m.price), mrp: m.mrp != null ? String(m.mrp) : '', serves: String(m.serves), drinks: String(m.drinks), sides: String(m.sides), desserts: String(m.desserts), kcal: String(m.kcal), protein_g: String(m.protein_g) } });
   }, [item.data]);
   useEffect(() => {
@@ -57,6 +58,7 @@ export function MenuItemFormPage() {
       sides: Number(n.sides) || 0, desserts: Math.round(Number(n.desserts) || 0), spice_level: f.spice_level,
       kcal: Math.round(Number(n.kcal) || 0), protein_g: Math.round(Number(n.protein_g) || 0), tag: f.tag.trim() || null,
       image_url: f.image_url.trim() || null, is_available: f.is_available,
+      ingredients: f.ingredients.trim(), allergens: ALLERGENS.filter((a) => f.allergens.includes(a)),
     };
     await save.mutateAsync(body);
     navigate(`/stores/${storeId}/menu`);
@@ -79,6 +81,25 @@ export function MenuItemFormPage() {
             <label htmlFor="desc">Description</label>
             <textarea id="desc" className="input" value={f.description} onChange={(e) => setF({ ...f, description: e.target.value })} />
           </div>
+          <div className="field sm:col-span-2">
+            <label htmlFor="ingredients">Ingredients</label>
+            <textarea id="ingredients" className="input" placeholder="paneer patty, wheat bun, mint mayo (egg-free), lettuce, onion" value={f.ingredients} onChange={(e) => setF({ ...f, ingredients: e.target.value })} />
+          </div>
+          <fieldset className="field m-0 border-0 p-0 sm:col-span-2">
+            <legend className="mb-1.5 text-[0.85rem] font-bold">Allergens</legend>
+            <div className="flex flex-wrap gap-2">
+              {ALLERGENS.map((a) => {
+                const on = f.allergens.includes(a);
+                return (
+                  <label key={a} className={on ? 'chip inline-flex cursor-pointer items-center gap-2 !border-ink !bg-ink !text-bg' : 'chip inline-flex cursor-pointer items-center gap-2'}>
+                    <input type="checkbox" className="accent-saffron" checked={on} onChange={() => setF({ ...f, allergens: on ? f.allergens.filter((x) => x !== a) : [...f.allergens, a] })} />
+                    {ALLERGEN_LABEL[a]}
+                  </label>
+                );
+              })}
+            </div>
+            <span className="hint">Onion &amp; garlic marks items that are not suitable for a Jain diet.</span>
+          </fieldset>
           {NUM_FIELDS.map(([k, label, hint]) => (
             <AnimatedInput key={k} label={label} hint={hint} type="number" step="any" min={0} value={f.nums[k]} onChange={(e) => setF({ ...f, nums: { ...f.nums, [k]: e.target.value } })} />
           ))}

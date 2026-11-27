@@ -59,6 +59,8 @@ def test_category_and_item_crud(api, client, owner):
         "tag",
         "image_url",
         "is_available",
+        "ingredients",  # Module 9
+        "allergens",  # Module 9
     }
     assert set(item) == expected
     r = client.put(

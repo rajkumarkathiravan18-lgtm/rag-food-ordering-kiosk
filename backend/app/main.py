@@ -11,7 +11,7 @@ from starlette.exceptions import HTTPException as StarletteHTTPException
 
 from app.config import settings
 from app.exceptions import AppException
-from app.routers import analytics, auth, kiosk, menu, offers, orders, public, stores
+from app.routers import analytics, auth, kiosk, knowledge, menu, offers, orders, public, stores
 
 logging.basicConfig(
     level=settings.LOG_LEVEL.upper(),
@@ -83,7 +83,7 @@ async def unhandled_exception_handler(_: Request, exc: Exception) -> JSONRespons
     )
 
 
-for r in (auth, stores, menu, offers, kiosk, orders, analytics, public):
+for r in (auth, stores, menu, offers, kiosk, orders, analytics, public, knowledge):
     app.include_router(r.router, prefix="/api/v1")
 
 

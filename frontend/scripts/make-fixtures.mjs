@@ -4,7 +4,7 @@ import { writeFileSync } from 'node:fs';
 const cats = ['Combos', 'Burgers & Wraps', 'Fit Menu', 'Sides', 'Drinks', 'Desserts'].map((name, i) => ({ id: i + 1, store_id: 1, name, sort_order: i }));
 const it = (id, category_id, name, description, price, o = {}) => ({
   id, store_id: 1, category_id, name, description, price, mrp: null, is_veg: false, serves: 0, drinks: 0, sides: 0, desserts: 0,
-  spice_level: 0, kcal: 0, protein_g: 0, tag: null, image_url: null, is_available: true, ...o,
+  spice_level: 0, kcal: 0, protein_g: 0, tag: null, image_url: null, is_available: true, ingredients: '', allergens: [], ...o,
 });
 const items = [
   it(1, 1, 'Duo Meal', '2 Crunch Burgers, Medium Fries, 2 Colas', 499, { mrp: 595, serves: 2, drinks: 2, kcal: 1540, protein_g: 52, tag: 'Save ₹96' }),
@@ -12,15 +12,15 @@ const items = [
   it(3, 1, 'Veg Duo Meal', '2 Paneer Crunch Burgers, Medium Fries, 2 Colas', 429, { mrp: 507, is_veg: true, serves: 2, drinks: 2, kcal: 1660, protein_g: 32, tag: 'Save ₹78' }),
   it(4, 1, 'Veg Solo Box', 'Paneer Crunch Burger, Medium Fries, Medium Cola', 219, { mrp: 257, is_veg: true, serves: 1, drinks: 1, kcal: 1000, protein_g: 16 }),
   it(5, 2, 'Crunch Burger', 'Crispy fillet, lettuce, house mayo', 179, { serves: 1, kcal: 500, protein_g: 24, spice_level: 1 }),
-  it(6, 2, 'Paneer Crunch Burger', 'Spiced paneer patty, mint mayo', 169, { is_veg: true, serves: 1, kcal: 480, protein_g: 16 }),
+  it(6, 2, 'Paneer Crunch Burger', 'Spiced paneer patty, mint mayo', 169, { is_veg: true, serves: 1, kcal: 480, protein_g: 16, ingredients: 'paneer patty, wheat bun, mint mayo (egg-free), lettuce, onion', allergens: ['milk', 'gluten', 'onion_garlic'] }),
   it(7, 3, 'Grilled Chicken Protein Bowl', 'Flame-grilled chicken, brown rice, beans, salsa', 249, { serves: 1, kcal: 430, protein_g: 44, tag: 'High protein' }),
-  it(8, 3, 'Protein Lassi', 'Thick curd, whey, no added sugar', 109, { is_veg: true, drinks: 1, kcal: 210, protein_g: 18 }),
+  it(8, 3, 'Protein Lassi', 'Thick curd, whey, no added sugar', 109, { is_veg: true, drinks: 1, kcal: 210, protein_g: 18, ingredients: 'curd, whey protein, cardamom', allergens: ['milk'] }),
   it(9, 4, 'Peri Peri Fries', 'Tossed in peri spice', 139, { is_veg: true, sides: 1.5, kcal: 380, protein_g: 5, spice_level: 1, tag: 'New' }),
   it(10, 5, 'Cola · Large', 'Chilled, 600 ml', 89, { is_veg: true, drinks: 1, kcal: 260 }),
   it(11, 5, 'Cola · Medium', 'Chilled, 400 ml', 69, { is_veg: true, drinks: 1, kcal: 180 }),
   it(12, 6, 'Soft Serve', 'Vanilla cone', 49, { is_veg: true, desserts: 1, kcal: 150, protein_g: 4 }),
-  it(14, 2, 'Veg Roll', 'Paneer tikka, onions, chutney', 139, { is_veg: true, serves: 0.9, kcal: 420, protein_g: 15, spice_level: 1 }),
-  it(13, 6, 'Choco Lava Cake', 'Warm, molten centre', 89, { is_veg: true, desserts: 1, kcal: 320, protein_g: 4, tag: 'Loved' }),
+  it(14, 2, 'Veg Roll', 'Paneer tikka, onions, chutney', 139, { is_veg: true, serves: 0.9, kcal: 420, protein_g: 15, spice_level: 1, ingredients: 'paneer tikka, wheat paratha, onion, green chutney', allergens: ['milk', 'gluten', 'onion_garlic'] }),
+  it(13, 6, 'Choco Lava Cake', 'Warm, molten centre', 89, { is_veg: true, desserts: 1, kcal: 320, protein_g: 4, tag: 'Loved', ingredients: 'dark chocolate, butter, egg, flour, sugar', allergens: ['milk', 'egg', 'gluten'] }),
 ];
 const offers = [
   { id: 1, store_id: 1, title: '2 free Soft Serves', min_total: 799, gift_item_id: 12, gift_qty: 2, per_member: false, is_active: true, starts_at: null, ends_at: null },
@@ -105,16 +105,27 @@ const analytics = {
     { query: 'kuch meetha', count: 12, converted: 7 },
     { query: 'something light', count: 9, converted: 3 },
   ],
+  knowledge_answer_rate: 0.27,
+  blocked_searches: 4,
+  jev_filtered_rate: 0.63,
   unanswered_searches: [
     { query: 'momos', count: 6 },
     { query: 'masala dosa', count: 3 },
     { query: 'caviar', count: 1 },
   ],
 };
-const noFilters = { is_veg: null, max_price: null, max_kcal: null, min_protein: null, spice: null, kinds: [], categories: [], relaxed: [] };
+const noFilters = { is_veg: null, max_price: null, max_kcal: null, min_protein: null, spice: null, kinds: [], categories: [], relaxed: [], exclude_allergens: [], jain: false };
+const hybrid = { mode: 'hybrid', embedder: 'hash:v1' };
+const relOff = { provider: 'none', model: null, tau: 0.5, answerable: null, injection: null, blocked: false, scores: [] };
+const jev = (scores, o = {}) => ({ provider: 'jev', model: 'jev-latest', tau: 0.5, answerable: 0.91, injection: 0.02, blocked: false, scores, ...o });
+const sc = (kind, id, label, p) => ({ kind, id, label, p, kept: p >= 0.5 });
+const eggScores = [
+  sc('item', 6, 'I1', 0.94), sc('item', 14, 'I2', 0.71), sc('item', 9, 'I3', 0.18), sc('item', 3, 'I4', 0.12),
+  sc('chunk', 12, 'C1', 0.88), sc('chunk', 19, 'C2', 0.57), sc('chunk', 7, 'C3', 0.09),
+];
 const searches = {
   spicyVeg: {
-    search_id: 77, source: 'ai',
+    relevance: relOff, sources: [], retrieval: hybrid, search_id: 77, source: 'ai',
     answer: 'Three spicy veg picks under ₹200. The Veg Roll is the crowd favourite.',
     filters: { ...noFilters, is_veg: true, max_price: 200, spice: 'love' },
     results: [
@@ -125,7 +136,7 @@ const searches = {
     suggestions: ['Veg combos to share', 'Something light under 400 kcal', 'Sweet treats under ₹100'],
   },
   sweet: {
-    search_id: 78, source: 'rules',
+    relevance: relOff, sources: [], retrieval: hybrid, search_id: 78, source: 'rules',
     answer: 'No exact match under ₹100, so here are the closest sweet treats under ₹125.',
     filters: { ...noFilters, max_price: 125, kinds: ['dessert'], relaxed: ['max_price'] },
     results: [
@@ -135,18 +146,66 @@ const searches = {
     suggestions: ['High-protein options'],
   },
   proteinDrink: {
-    search_id: 79, source: 'ai', answer: 'Protein Lassi gives you 18 g of protein in one glass.',
+    relevance: relOff, sources: [], retrieval: hybrid, search_id: 79, source: 'ai', answer: 'Protein Lassi gives you 18 g of protein in one glass.',
     filters: { ...noFilters, min_protein: 20, kinds: ['drink'], relaxed: ['kinds'] },
     results: [{ item_id: 8, reason: 'Thick curd and whey, 18 g protein, no added sugar', score: 0.9 }],
     suggestions: [],
   },
+  eggFree: {
+    search_id: 81, source: 'ai',
+    answer: 'Yes — the Paneer Crunch Burger has no egg: its mint mayo is egg-free. It does contain milk, gluten and onion. If you have a severe allergy, please confirm with our staff before ordering.',
+    filters: { ...noFilters, is_veg: true, exclude_allergens: ['egg'] },
+    results: [
+      { item_id: 6, reason: 'Egg-free mint mayo; contains milk and gluten', score: 0.94 },
+      { item_id: 14, reason: 'Also egg-free: paneer tikka in a paratha', score: 0.61 },
+    ],
+    suggestions: ['Jain options', 'Which items have nuts?'],
+    sources: [
+      { chunk_id: 12, document_id: 2, title: 'Allergen guide', kind: 'allergen', snippet: 'Our mayo is egg-free. Fried items share one fryer, so traces of gluten, egg and milk are possible. Ask staff for the allergen chart.' },
+      { chunk_id: 19, document_id: 3, title: 'Jain & vegetarian options', kind: 'faq', snippet: 'Veg items are made in a separate prep area. Paneer burgers can be made without onion on request.' },
+    ],
+    retrieval: hybrid,
+    relevance: jev(eggScores),
+  },
+  closing: {
+    search_id: 82, source: 'rules',
+    answer: 'From our info: We are open 11:00–23:00 every day. The kitchen closes at 22:45.',
+    filters: noFilters, results: [], suggestions: ['Can I pay by card?'],
+    sources: [{ chunk_id: 3, document_id: 1, title: 'Opening hours & contact', kind: 'faq', snippet: 'Sample information for the demo store. We are open 11:00–23:00 every day. The kitchen closes at 22:45. Dine-in and takeaway.' }],
+    retrieval: hybrid,
+    relevance: relOff,
+  },
+  notFound: {
+    search_id: 83, source: 'rules', answer: "I couldn't find that in our menu or store info. Please ask our staff.",
+    filters: noFilters, results: [], sources: [], suggestions: ['High-protein options', 'Veg combos to share'], retrieval: hybrid,
+    relevance: jev([sc('item', 2, 'I1', 0.07), sc('chunk', 4, 'C1', 0.11)], { answerable: 0.08 }),
+  },
+  blocked: {
+    search_id: 84, source: 'rules', answer: "Sorry, I can't help with that here. Please ask our staff.",
+    filters: noFilters, results: [], sources: [], suggestions: [], retrieval: hybrid,
+    relevance: jev([sc('item', 1, 'I1', 0.31), sc('chunk', 9, 'C1', 0.22)], { answerable: 0.12, injection: 0.97, blocked: true }),
+  },
   empty: {
-    search_id: 80, source: 'rules', answer: '', filters: noFilters, results: [],
+    relevance: relOff, sources: [], retrieval: hybrid, search_id: 80, source: 'rules', answer: '', filters: noFilters, results: [],
     suggestions: ['High-protein options', 'Veg combos to share', 'Sweet treats under ₹100'],
   },
 };
 const store = { id: 1, name: 'Crunchbox Indiranagar', slug: 'demo', gst_rate: 0.05, brand_color: '#F2A007', logo_url: null, points_per_rupee: 0.1, idle_reset_seconds: 150, created_at: '2026-11-01T10:00:00Z' };
 const user = { id: 1, email: 'owner@example.com', full_name: 'Asha Rao', role: 'owner', store_id: null, is_active: true, created_at: '2026-11-01T10:00:00Z' };
 
-const out = { config, searches, plan, reviewLines, reviewQuote: quote(reviewLines), order, analytics, store, user };
+const kdoc = (id, title, kind, chunks, o = {}) => ({ id, store_id: 1, title, kind, body: `Sample information for the demo store.\n\n${title}.`, is_active: true, source_filename: null, chunk_count: chunks, indexed_chunks: chunks, updated_at: '2026-11-26T10:00:00Z', ...o });
+const knowledge = {
+  docs: [
+    kdoc(1, 'Opening hours & contact', 'faq', 1),
+    kdoc(2, 'Allergen guide', 'allergen', 3),
+    kdoc(3, 'Jain & vegetarian options', 'faq', 2),
+    kdoc(4, 'Payments & billing', 'policy', 2),
+    kdoc(5, 'Offer terms', 'offer', 3, { indexed_chunks: 2 }),
+    kdoc(6, 'Takeaway & packaging', 'policy', 2, { is_active: false, source_filename: 'packaging.md' }),
+  ],
+  status: { embedder: { provider: 'hash', model: 'hash:v1', dim: 512, semantic: false }, items_total: 42, items_indexed: 42, documents: 6, chunks_total: 13, chunks_indexed: 12, relevance: { provider: 'jev', model: 'jev-latest', tau: 0.5 } },
+  statusVoyage: { embedder: { provider: 'voyage', model: 'voyage-3.5-lite', dim: 512, semantic: true }, items_total: 42, items_indexed: 42, documents: 6, chunks_total: 14, chunks_indexed: 14, relevance: { provider: 'none', model: null, tau: 0.5 } },
+  reindex: { items: 0, chunks: 1, embedder: 'hash:v1' },
+};
+const out = { config, knowledge, searches, plan, reviewLines, reviewQuote: quote(reviewLines), order, analytics, store, user };
 writeFileSync(new URL('../src/test/fixtures.json', import.meta.url), JSON.stringify(out, null, 2) + '\n');

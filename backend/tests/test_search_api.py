@@ -12,7 +12,26 @@ def test_search_contract_and_logging(client, demo, db):
     r = _search(client, demo, "  Spicy veg under ₹200 ")
     assert r.status_code == 200
     body = r.json()
-    assert set(body) == {"search_id", "source", "answer", "filters", "results", "suggestions"}
+    assert set(body) == {
+        "search_id",
+        "source",
+        "answer",
+        "filters",
+        "results",
+        "suggestions",
+        "sources",
+        "retrieval",  # Module 9 additions
+        "relevance",  # Module 9b
+    }
+    assert body["relevance"] == {
+        "provider": "none",
+        "model": None,
+        "tau": 0.5,
+        "answerable": None,
+        "injection": None,
+        "blocked": False,
+        "scores": [],
+    }
     assert body["source"] == "rules"
     assert body["answer"] == "Here's 1 spicy veg pick under ₹200."
     assert body["filters"] == {
@@ -24,6 +43,8 @@ def test_search_contract_and_logging(client, demo, db):
         "kinds": [],
         "categories": [],
         "relaxed": [],
+        "exclude_allergens": [],  # Module 9
+        "jain": False,  # Module 9
     }
     assert [x["item_id"] for x in body["results"]] == [demo["items"]["Peri Peri Fries"]["id"]]
     res = body["results"][0]

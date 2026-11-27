@@ -38,8 +38,16 @@ SYNONYMS: dict[str, list[str]] = {
     "teekha": ["spicy"],
     "teekhi": ["spicy"],
     "masaledar": ["spicy"],
-    "meetha": ["sweet"],
-    "meethi": ["sweet"],
+    "meetha": ["sweet", "dessert"],
+    "meethi": ["sweet", "dessert"],
+    "fizzy": ["cola", "soda"],
+    "fizz": ["cola", "soda"],
+    "soda": ["cola", "soda"],
+    "cheesy": ["cheese"],
+    "hungry": ["filling"],
+    "starving": ["filling"],
+    "chatpata": ["tangy", "spicy"],
+    "chatpati": ["tangy", "spicy"],
     "thanda": ["cold", "drink"],
     "thandi": ["cold", "drink"],
     "chai": ["tea"],
@@ -107,6 +115,89 @@ RE_COMBO = re.compile(r"\b(?:combos?|meals?|box(?:es)?|party|family)\b")
 RE_SHARE = re.compile(r"\b(?:share|sharing)\b")
 RE_TOKEN = re.compile(r"[a-z0-9]+")
 
+ALLERGEN_PATTERNS: dict[str, str] = {
+    "nuts": r"(?:tree ?)?nuts?|almonds?|cashews?|walnuts?|pistachios?",
+    "peanuts": r"peanuts?|groundnuts?",
+    "egg": r"eggs?",
+    "milk": r"dairy|milk|lactose",
+    "gluten": r"gluten|wheat",
+    "soy": r"soya?",
+    "sesame": r"sesame",
+    "mustard": r"mustard",
+    "onion_garlic": r"onions?(?:\s*(?:and|&|/|or)?\s*garlic)?|garlic",
+}
+RE_QUESTION = re.compile(
+    r"\?|\b(?:what|whats|when|how|which|does|do you|can i|is the|is it|are there|any)\b"
+)
+RE_JAIN = re.compile(r"\bjain\b")
+RE_ALLERGY_WORD = re.compile(r"\ballerg(?:y|ies|ic|en|ens)\b")
+ALLERGEN_QUERY_WORDS = {
+    "free",
+    "eggless",
+    "allergy",
+    "allergie",
+    "allergic",
+    "allergen",
+    "contain",
+    "containing",
+    "have",
+    "item",
+    "option",
+    "intolerant",
+    "intolerance",
+    "lactose",
+    "dairy",
+    "tree",
+}
+ALLERGEN_TERM_WORDS = {
+    "nuts": {"nut", "almond", "cashew", "walnut", "pistachio"},
+    "peanuts": {"peanut", "groundnut"},
+    "egg": {"egg"},
+    "milk": {"milk", "dairy", "lactose"},
+    "gluten": {"gluten", "wheat"},
+    "soy": {"soy", "soya"},
+    "sesame": {"sesame"},
+    "mustard": {"mustard"},
+    "onion_garlic": {"onion", "garlic"},
+}
+ALLERGEN_DOC_WORDS = {
+    "milk": "milk dairy",
+    "egg": "egg",
+    "gluten": "gluten wheat",
+    "nuts": "nuts",
+    "peanuts": "peanuts",
+    "soy": "soy",
+    "sesame": "sesame",
+    "mustard": "mustard",
+    "onion_garlic": "onion garlic",
+}
+
+
+def parse_allergens(t: str) -> list[str]:
+    """Allergens the diner wants to avoid. Negations, '-free', allergies, or a question
+    about an allergen ("which items have nuts?") all count, to err on the safe side."""
+    found: list[str] = []
+    question = bool(RE_QUESTION.search(t))
+    for allergen, pat in ALLERGEN_PATTERNS.items():
+        x = f"(?:{pat})"
+        patterns = [
+            rf"\b(?:no|without|avoid|free of|zero)\s+{x}\b",
+            rf"\b{x}[\s-]?free\b",
+            rf"\b(?:allergic to|allergy to|intolerant to)\s+{x}\b",
+            rf"\b{x}\s+(?:allergy|allergies|intolerance|intolerant)\b",
+        ]
+        if question:
+            patterns.append(rf"\b(?:have|has|contain|contains|containing|with)\s+{x}\b")
+        if allergen == "egg":
+            patterns.append(r"\beggless\b")
+        if allergen == "milk":
+            patterns.append(r"\blactose\b")
+        if any(re.search(p, t) for p in patterns):
+            found.append(allergen)
+    if "nuts" in found and "peanuts" not in found:
+        found.append("peanuts")  # "no nuts" covers peanuts too, to be safe
+    return found
+
 
 # ---------------------------------------------------------------- normalisation
 
@@ -167,6 +258,8 @@ class ParsedQuery:
                 f.spice is not None,
                 f.kinds,
                 f.categories,
+                f.exclude_allergens,
+                f.jain,
             ]
         )
 
@@ -209,6 +302,13 @@ def parse_query(query: str, category_names: list[str], people: int | None = None
     elif RE_SPICE_LOVE.search(t):
         f.spice = "love"
 
+    exclude = parse_allergens(t)
+    if RE_JAIN.search(t):
+        f.jain = True
+        f.is_veg = True
+        exclude += [a for a in ("egg", "onion_garlic") if a not in exclude]
+    f.exclude_allergens = exclude  # type: ignore[assignment]
+
     kinds: list[str] = []
     if RE_DRINK.search(t):
         kinds.append("drink")
@@ -241,6 +341,11 @@ def parse_query(query: str, category_names: list[str], people: int | None = None
         terms = [w for w in terms if w not in {"spicy", "hot", "fiery"}]
     if f.is_veg is False:
         terms = [w for w in terms if w != "veg"]
+    if f.exclude_allergens:
+        drop = set(ALLERGEN_QUERY_WORDS)
+        for a in f.exclude_allergens:
+            drop |= ALLERGEN_TERM_WORDS[a]
+        terms = [w for w in terms if w not in drop]
     return ParsedQuery(raw=query, normalized=norm, filters=f, people=people, terms=terms)
 
 
@@ -263,7 +368,13 @@ def item_kinds(m: CatalogItem) -> set[str]:
     return kinds
 
 
-def item_document(m: CatalogItem) -> list[str]:
+def is_jain(m: CatalogItem) -> bool:
+    return m.is_veg and "onion_garlic" not in m.allergens and "egg" not in m.allergens
+
+
+def item_document_text(m: CatalogItem) -> str:
+    """Searchable text for an item: menu fields, derived attribute words, ingredients and
+    allergens. Used for BM25 and (as-is) for embeddings."""
     words = [m.name, m.description, m.category, m.tag or ""]
     words.append("veg vegetarian" if m.is_veg else "nonveg chicken")
     if m.spice_level == 0:
@@ -282,7 +393,17 @@ def item_document(m: CatalogItem) -> list[str]:
         words.append(KIND_WORDS[kind])
     if m.desserts >= 2 or m.serves >= 2:
         words.append("share sharing party")
-    return tokenize(" ".join(words))
+    if m.ingredients:
+        words.append(m.ingredients)
+    for allergen in m.allergens:
+        words.append(f"contains {ALLERGEN_DOC_WORDS.get(allergen, allergen)}")
+    if is_jain(m):
+        words.append("jain")
+    return " ".join(w for w in words if w)
+
+
+def item_document(m: CatalogItem) -> list[str]:
+    return tokenize(item_document_text(m))
 
 
 class BM25:
@@ -332,6 +453,8 @@ def passes(m: CatalogItem, f: SearchFilters, gst_rate: float) -> bool:
         return False
     if f.spice == "love" and m.spice_level < 1:
         return False
+    if f.exclude_allergens and set(m.allergens) & set(f.exclude_allergens):
+        return False
     if f.kinds and not (item_kinds(m) & set(f.kinds)):
         return False
     return not (f.categories and m.category not in f.categories)
@@ -347,6 +470,11 @@ class Candidate:
 class Retrieval:
     parsed: ParsedQuery
     candidates: list[Candidate]
+    mode: str = "keyword"
+
+
+RRF_K = 60
+HYBRID_BOOST_SCALE = 0.01
 
 
 def _soft_score(m: CatalogItem, parsed: ParsedQuery) -> float:
@@ -397,23 +525,55 @@ def _apply_relax(f: SearchFilters, step: str) -> None:
         f.relaxed.append("max_kcal")
 
 
-def retrieve(parsed: ParsedQuery, catalog: Catalog) -> Retrieval:
+def rrf(rank: int | None) -> float:
+    return 1.0 / (RRF_K + rank) if rank else 0.0
+
+
+def retrieve(
+    parsed: ParsedQuery,
+    catalog: Catalog,
+    vector_ranks: dict[int, int] | None = None,
+    limit: int = MAX_CANDIDATES,
+) -> Retrieval:
+    """Rank available items, apply hard filters, relax when nothing is left.
+
+    Without ``vector_ranks`` this is Module 8 keyword ranking (BM25 + preference boosts).
+    With them (1-based ranks of the nearest items) it is hybrid: Reciprocal Rank Fusion of
+    the BM25 and vector rankings plus the preference boosts scaled by 0.01.
+    """
     items = catalog.available
     bm25 = BM25({m.id: item_document(m) for m in items})
     gst = catalog.gst_rate
+    text_scores = {m.id: bm25.score(parsed.terms, m.id) for m in items}
+    hybrid = vector_ranks is not None
+    vranks = vector_ranks or {}
+    keyword_order = sorted(
+        (m for m in items if text_scores[m.id] > 0),
+        key=lambda m: (-text_scores[m.id], m.price, m.id),
+    )
+    kranks = {m.id: i for i, m in enumerate(keyword_order, start=1)}
 
     def run() -> list[Candidate]:
         out: list[Candidate] = []
         for m in items:
             if not passes(m, parsed.filters, gst):
                 continue
-            text_score = bm25.score(parsed.terms, m.id)
-            # With no recognised filter, only text matches count (so "caviar" finds nothing).
-            if not parsed.has_intent and text_score <= 0:
+            text_score = text_scores[m.id]
+            # With no recognised filter, only text (or close vector) matches count,
+            # so "caviar" finds nothing.
+            if not parsed.has_intent and text_score <= 0 and m.id not in vranks:
                 continue
-            out.append(Candidate(m, text_score + _soft_score(m, parsed)))
+            if hybrid:
+                score = (
+                    rrf(kranks.get(m.id))
+                    + rrf(vranks.get(m.id))
+                    + HYBRID_BOOST_SCALE * _soft_score(m, parsed)
+                )
+            else:
+                score = text_score + _soft_score(m, parsed)
+            out.append(Candidate(m, score))
         out.sort(key=lambda c: (-c.score, c.item.price, c.item.id))
-        return out[:MAX_CANDIDATES]
+        return out[:limit]
 
     found = run()
     if not found and parsed.has_intent:
@@ -422,7 +582,7 @@ def retrieve(parsed: ParsedQuery, catalog: Catalog) -> Retrieval:
             found = run()
             if found:
                 break
-    return Retrieval(parsed=parsed, candidates=found)
+    return Retrieval(parsed=parsed, candidates=found, mode="hybrid" if hybrid else "keyword")
 
 
 # ---------------------------------------------------------------- rule answers
@@ -440,6 +600,18 @@ def rule_reason(m: CatalogItem) -> str:
     return " · ".join(parts)[:REASON_MAX]
 
 
+FREE_LABELS = {
+    "nuts": "nut-free",
+    "peanuts": "peanut-free",
+    "egg": "egg-free",
+    "milk": "dairy-free",
+    "gluten": "gluten-free",
+    "soy": "soy-free",
+    "sesame": "sesame-free",
+    "mustard": "mustard-free",
+    "onion_garlic": "onion- and garlic-free",
+}
+
 KIND_PLURAL = {
     "drink": "drinks",
     "dessert": "desserts",
@@ -452,11 +624,19 @@ KIND_PLURAL = {
 def describe(f: SearchFilters, people: int | None) -> tuple[str, str]:
     """(adjectives + noun, trailing constraints) e.g. ('spicy veg picks', ' under ₹200')."""
     adj: list[str] = []
+    if f.jain:
+        adj.append("Jain")
+    for allergen in f.exclude_allergens:
+        if f.jain and allergen in ("egg", "onion_garlic"):
+            continue
+        if allergen == "peanuts" and "nuts" in f.exclude_allergens:
+            continue
+        adj.append(FREE_LABELS[allergen])
     if f.spice == "love":
         adj.append("spicy")
     elif f.spice == "avoid":
         adj.append("mild")
-    if f.is_veg is True:
+    if f.is_veg is True and not f.jain:
         adj.append("veg")
     elif f.is_veg is False:
         adj.append("non-veg")

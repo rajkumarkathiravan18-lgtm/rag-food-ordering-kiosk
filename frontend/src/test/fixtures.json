@@ -66,7 +66,9 @@
         "protein_g": 52,
         "tag": "Save ₹96",
         "image_url": null,
-        "is_available": true
+        "is_available": true,
+        "ingredients": "",
+        "allergens": []
       },
       {
         "id": 2,
@@ -86,7 +88,9 @@
         "protein_g": 192,
         "tag": "Save ₹134",
         "image_url": null,
-        "is_available": true
+        "is_available": true,
+        "ingredients": "",
+        "allergens": []
       },
       {
         "id": 3,
@@ -106,7 +110,9 @@
         "protein_g": 32,
         "tag": "Save ₹78",
         "image_url": null,
-        "is_available": true
+        "is_available": true,
+        "ingredients": "",
+        "allergens": []
       },
       {
         "id": 4,
@@ -126,7 +132,9 @@
         "protein_g": 16,
         "tag": null,
         "image_url": null,
-        "is_available": true
+        "is_available": true,
+        "ingredients": "",
+        "allergens": []
       },
       {
         "id": 5,
@@ -146,7 +154,9 @@
         "protein_g": 24,
         "tag": null,
         "image_url": null,
-        "is_available": true
+        "is_available": true,
+        "ingredients": "",
+        "allergens": []
       },
       {
         "id": 6,
@@ -166,7 +176,13 @@
         "protein_g": 16,
         "tag": null,
         "image_url": null,
-        "is_available": true
+        "is_available": true,
+        "ingredients": "paneer patty, wheat bun, mint mayo (egg-free), lettuce, onion",
+        "allergens": [
+          "milk",
+          "gluten",
+          "onion_garlic"
+        ]
       },
       {
         "id": 7,
@@ -186,7 +202,9 @@
         "protein_g": 44,
         "tag": "High protein",
         "image_url": null,
-        "is_available": true
+        "is_available": true,
+        "ingredients": "",
+        "allergens": []
       },
       {
         "id": 8,
@@ -206,7 +224,11 @@
         "protein_g": 18,
         "tag": null,
         "image_url": null,
-        "is_available": true
+        "is_available": true,
+        "ingredients": "curd, whey protein, cardamom",
+        "allergens": [
+          "milk"
+        ]
       },
       {
         "id": 9,
@@ -226,7 +248,9 @@
         "protein_g": 5,
         "tag": "New",
         "image_url": null,
-        "is_available": true
+        "is_available": true,
+        "ingredients": "",
+        "allergens": []
       },
       {
         "id": 10,
@@ -246,7 +270,9 @@
         "protein_g": 0,
         "tag": null,
         "image_url": null,
-        "is_available": true
+        "is_available": true,
+        "ingredients": "",
+        "allergens": []
       },
       {
         "id": 11,
@@ -266,7 +292,9 @@
         "protein_g": 0,
         "tag": null,
         "image_url": null,
-        "is_available": true
+        "is_available": true,
+        "ingredients": "",
+        "allergens": []
       },
       {
         "id": 12,
@@ -286,7 +314,9 @@
         "protein_g": 4,
         "tag": null,
         "image_url": null,
-        "is_available": true
+        "is_available": true,
+        "ingredients": "",
+        "allergens": []
       },
       {
         "id": 14,
@@ -306,7 +336,13 @@
         "protein_g": 15,
         "tag": null,
         "image_url": null,
-        "is_available": true
+        "is_available": true,
+        "ingredients": "paneer tikka, wheat paratha, onion, green chutney",
+        "allergens": [
+          "milk",
+          "gluten",
+          "onion_garlic"
+        ]
       },
       {
         "id": 13,
@@ -326,7 +362,13 @@
         "protein_g": 4,
         "tag": "Loved",
         "image_url": null,
-        "is_available": true
+        "is_available": true,
+        "ingredients": "dark chocolate, butter, egg, flour, sugar",
+        "allergens": [
+          "milk",
+          "egg",
+          "gluten"
+        ]
       }
     ],
     "offers": [
@@ -368,8 +410,139 @@
       }
     ]
   },
+  "knowledge": {
+    "docs": [
+      {
+        "id": 1,
+        "store_id": 1,
+        "title": "Opening hours & contact",
+        "kind": "faq",
+        "body": "Sample information for the demo store.\n\nOpening hours & contact.",
+        "is_active": true,
+        "source_filename": null,
+        "chunk_count": 1,
+        "indexed_chunks": 1,
+        "updated_at": "2026-11-26T10:00:00Z"
+      },
+      {
+        "id": 2,
+        "store_id": 1,
+        "title": "Allergen guide",
+        "kind": "allergen",
+        "body": "Sample information for the demo store.\n\nAllergen guide.",
+        "is_active": true,
+        "source_filename": null,
+        "chunk_count": 3,
+        "indexed_chunks": 3,
+        "updated_at": "2026-11-26T10:00:00Z"
+      },
+      {
+        "id": 3,
+        "store_id": 1,
+        "title": "Jain & vegetarian options",
+        "kind": "faq",
+        "body": "Sample information for the demo store.\n\nJain & vegetarian options.",
+        "is_active": true,
+        "source_filename": null,
+        "chunk_count": 2,
+        "indexed_chunks": 2,
+        "updated_at": "2026-11-26T10:00:00Z"
+      },
+      {
+        "id": 4,
+        "store_id": 1,
+        "title": "Payments & billing",
+        "kind": "policy",
+        "body": "Sample information for the demo store.\n\nPayments & billing.",
+        "is_active": true,
+        "source_filename": null,
+        "chunk_count": 2,
+        "indexed_chunks": 2,
+        "updated_at": "2026-11-26T10:00:00Z"
+      },
+      {
+        "id": 5,
+        "store_id": 1,
+        "title": "Offer terms",
+        "kind": "offer",
+        "body": "Sample information for the demo store.\n\nOffer terms.",
+        "is_active": true,
+        "source_filename": null,
+        "chunk_count": 3,
+        "indexed_chunks": 2,
+        "updated_at": "2026-11-26T10:00:00Z"
+      },
+      {
+        "id": 6,
+        "store_id": 1,
+        "title": "Takeaway & packaging",
+        "kind": "policy",
+        "body": "Sample information for the demo store.\n\nTakeaway & packaging.",
+        "is_active": false,
+        "source_filename": "packaging.md",
+        "chunk_count": 2,
+        "indexed_chunks": 2,
+        "updated_at": "2026-11-26T10:00:00Z"
+      }
+    ],
+    "status": {
+      "embedder": {
+        "provider": "hash",
+        "model": "hash:v1",
+        "dim": 512,
+        "semantic": false
+      },
+      "items_total": 42,
+      "items_indexed": 42,
+      "documents": 6,
+      "chunks_total": 13,
+      "chunks_indexed": 12,
+      "relevance": {
+        "provider": "jev",
+        "model": "jev-latest",
+        "tau": 0.5
+      }
+    },
+    "statusVoyage": {
+      "embedder": {
+        "provider": "voyage",
+        "model": "voyage-3.5-lite",
+        "dim": 512,
+        "semantic": true
+      },
+      "items_total": 42,
+      "items_indexed": 42,
+      "documents": 6,
+      "chunks_total": 14,
+      "chunks_indexed": 14,
+      "relevance": {
+        "provider": "none",
+        "model": null,
+        "tau": 0.5
+      }
+    },
+    "reindex": {
+      "items": 0,
+      "chunks": 1,
+      "embedder": "hash:v1"
+    }
+  },
   "searches": {
     "spicyVeg": {
+      "relevance": {
+        "provider": "none",
+        "model": null,
+        "tau": 0.5,
+        "answerable": null,
+        "injection": null,
+        "blocked": false,
+        "scores": []
+      },
+      "sources": [],
+      "retrieval": {
+        "mode": "hybrid",
+        "embedder": "hash:v1"
+      },
       "search_id": 77,
       "source": "ai",
       "answer": "Three spicy veg picks under ₹200. The Veg Roll is the crowd favourite.",
@@ -381,7 +554,9 @@
         "spice": "love",
         "kinds": [],
         "categories": [],
-        "relaxed": []
+        "relaxed": [],
+        "exclude_allergens": [],
+        "jain": false
       },
       "results": [
         {
@@ -407,6 +582,20 @@
       ]
     },
     "sweet": {
+      "relevance": {
+        "provider": "none",
+        "model": null,
+        "tau": 0.5,
+        "answerable": null,
+        "injection": null,
+        "blocked": false,
+        "scores": []
+      },
+      "sources": [],
+      "retrieval": {
+        "mode": "hybrid",
+        "embedder": "hash:v1"
+      },
       "search_id": 78,
       "source": "rules",
       "answer": "No exact match under ₹100, so here are the closest sweet treats under ₹125.",
@@ -422,7 +611,9 @@
         "categories": [],
         "relaxed": [
           "max_price"
-        ]
+        ],
+        "exclude_allergens": [],
+        "jain": false
       },
       "results": [
         {
@@ -441,6 +632,20 @@
       ]
     },
     "proteinDrink": {
+      "relevance": {
+        "provider": "none",
+        "model": null,
+        "tau": 0.5,
+        "answerable": null,
+        "injection": null,
+        "blocked": false,
+        "scores": []
+      },
+      "sources": [],
+      "retrieval": {
+        "mode": "hybrid",
+        "embedder": "hash:v1"
+      },
       "search_id": 79,
       "source": "ai",
       "answer": "Protein Lassi gives you 18 g of protein in one glass.",
@@ -456,7 +661,9 @@
         "categories": [],
         "relaxed": [
           "kinds"
-        ]
+        ],
+        "exclude_allergens": [],
+        "jain": false
       },
       "results": [
         {
@@ -467,7 +674,277 @@
       ],
       "suggestions": []
     },
+    "eggFree": {
+      "search_id": 81,
+      "source": "ai",
+      "answer": "Yes — the Paneer Crunch Burger has no egg: its mint mayo is egg-free. It does contain milk, gluten and onion. If you have a severe allergy, please confirm with our staff before ordering.",
+      "filters": {
+        "is_veg": true,
+        "max_price": null,
+        "max_kcal": null,
+        "min_protein": null,
+        "spice": null,
+        "kinds": [],
+        "categories": [],
+        "relaxed": [],
+        "exclude_allergens": [
+          "egg"
+        ],
+        "jain": false
+      },
+      "results": [
+        {
+          "item_id": 6,
+          "reason": "Egg-free mint mayo; contains milk and gluten",
+          "score": 0.94
+        },
+        {
+          "item_id": 14,
+          "reason": "Also egg-free: paneer tikka in a paratha",
+          "score": 0.61
+        }
+      ],
+      "suggestions": [
+        "Jain options",
+        "Which items have nuts?"
+      ],
+      "sources": [
+        {
+          "chunk_id": 12,
+          "document_id": 2,
+          "title": "Allergen guide",
+          "kind": "allergen",
+          "snippet": "Our mayo is egg-free. Fried items share one fryer, so traces of gluten, egg and milk are possible. Ask staff for the allergen chart."
+        },
+        {
+          "chunk_id": 19,
+          "document_id": 3,
+          "title": "Jain & vegetarian options",
+          "kind": "faq",
+          "snippet": "Veg items are made in a separate prep area. Paneer burgers can be made without onion on request."
+        }
+      ],
+      "retrieval": {
+        "mode": "hybrid",
+        "embedder": "hash:v1"
+      },
+      "relevance": {
+        "provider": "jev",
+        "model": "jev-latest",
+        "tau": 0.5,
+        "answerable": 0.91,
+        "injection": 0.02,
+        "blocked": false,
+        "scores": [
+          {
+            "kind": "item",
+            "id": 6,
+            "label": "I1",
+            "p": 0.94,
+            "kept": true
+          },
+          {
+            "kind": "item",
+            "id": 14,
+            "label": "I2",
+            "p": 0.71,
+            "kept": true
+          },
+          {
+            "kind": "item",
+            "id": 9,
+            "label": "I3",
+            "p": 0.18,
+            "kept": false
+          },
+          {
+            "kind": "item",
+            "id": 3,
+            "label": "I4",
+            "p": 0.12,
+            "kept": false
+          },
+          {
+            "kind": "chunk",
+            "id": 12,
+            "label": "C1",
+            "p": 0.88,
+            "kept": true
+          },
+          {
+            "kind": "chunk",
+            "id": 19,
+            "label": "C2",
+            "p": 0.57,
+            "kept": true
+          },
+          {
+            "kind": "chunk",
+            "id": 7,
+            "label": "C3",
+            "p": 0.09,
+            "kept": false
+          }
+        ]
+      }
+    },
+    "closing": {
+      "search_id": 82,
+      "source": "rules",
+      "answer": "From our info: We are open 11:00–23:00 every day. The kitchen closes at 22:45.",
+      "filters": {
+        "is_veg": null,
+        "max_price": null,
+        "max_kcal": null,
+        "min_protein": null,
+        "spice": null,
+        "kinds": [],
+        "categories": [],
+        "relaxed": [],
+        "exclude_allergens": [],
+        "jain": false
+      },
+      "results": [],
+      "suggestions": [
+        "Can I pay by card?"
+      ],
+      "sources": [
+        {
+          "chunk_id": 3,
+          "document_id": 1,
+          "title": "Opening hours & contact",
+          "kind": "faq",
+          "snippet": "Sample information for the demo store. We are open 11:00–23:00 every day. The kitchen closes at 22:45. Dine-in and takeaway."
+        }
+      ],
+      "retrieval": {
+        "mode": "hybrid",
+        "embedder": "hash:v1"
+      },
+      "relevance": {
+        "provider": "none",
+        "model": null,
+        "tau": 0.5,
+        "answerable": null,
+        "injection": null,
+        "blocked": false,
+        "scores": []
+      }
+    },
+    "notFound": {
+      "search_id": 83,
+      "source": "rules",
+      "answer": "I couldn't find that in our menu or store info. Please ask our staff.",
+      "filters": {
+        "is_veg": null,
+        "max_price": null,
+        "max_kcal": null,
+        "min_protein": null,
+        "spice": null,
+        "kinds": [],
+        "categories": [],
+        "relaxed": [],
+        "exclude_allergens": [],
+        "jain": false
+      },
+      "results": [],
+      "sources": [],
+      "suggestions": [
+        "High-protein options",
+        "Veg combos to share"
+      ],
+      "retrieval": {
+        "mode": "hybrid",
+        "embedder": "hash:v1"
+      },
+      "relevance": {
+        "provider": "jev",
+        "model": "jev-latest",
+        "tau": 0.5,
+        "answerable": 0.08,
+        "injection": 0.02,
+        "blocked": false,
+        "scores": [
+          {
+            "kind": "item",
+            "id": 2,
+            "label": "I1",
+            "p": 0.07,
+            "kept": false
+          },
+          {
+            "kind": "chunk",
+            "id": 4,
+            "label": "C1",
+            "p": 0.11,
+            "kept": false
+          }
+        ]
+      }
+    },
+    "blocked": {
+      "search_id": 84,
+      "source": "rules",
+      "answer": "Sorry, I can't help with that here. Please ask our staff.",
+      "filters": {
+        "is_veg": null,
+        "max_price": null,
+        "max_kcal": null,
+        "min_protein": null,
+        "spice": null,
+        "kinds": [],
+        "categories": [],
+        "relaxed": [],
+        "exclude_allergens": [],
+        "jain": false
+      },
+      "results": [],
+      "sources": [],
+      "suggestions": [],
+      "retrieval": {
+        "mode": "hybrid",
+        "embedder": "hash:v1"
+      },
+      "relevance": {
+        "provider": "jev",
+        "model": "jev-latest",
+        "tau": 0.5,
+        "answerable": 0.12,
+        "injection": 0.97,
+        "blocked": true,
+        "scores": [
+          {
+            "kind": "item",
+            "id": 1,
+            "label": "I1",
+            "p": 0.31,
+            "kept": false
+          },
+          {
+            "kind": "chunk",
+            "id": 9,
+            "label": "C1",
+            "p": 0.22,
+            "kept": false
+          }
+        ]
+      }
+    },
     "empty": {
+      "relevance": {
+        "provider": "none",
+        "model": null,
+        "tau": 0.5,
+        "answerable": null,
+        "injection": null,
+        "blocked": false,
+        "scores": []
+      },
+      "sources": [],
+      "retrieval": {
+        "mode": "hybrid",
+        "embedder": "hash:v1"
+      },
       "search_id": 80,
       "source": "rules",
       "answer": "",
@@ -479,7 +956,9 @@
         "spice": null,
         "kinds": [],
         "categories": [],
-        "relaxed": []
+        "relaxed": [],
+        "exclude_allergens": [],
+        "jain": false
       },
       "results": [],
       "suggestions": [
@@ -1006,6 +1485,9 @@
         "converted": 3
       }
     ],
+    "knowledge_answer_rate": 0.27,
+    "blocked_searches": 4,
+    "jev_filtered_rate": 0.63,
     "unanswered_searches": [
       {
         "query": "momos",

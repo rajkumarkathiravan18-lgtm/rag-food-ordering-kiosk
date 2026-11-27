@@ -14,6 +14,25 @@ _Coming soon._
 
 ---
 
+
+## AI assistant: hybrid RAG with Jev
+
+The kiosk menu search follows the pipeline from [Rag_with_Jev_AI](https://github.com/Thirumurugan240/Rag_with_Jev_AI):
+
+1. **Retrieve (hybrid):** the store's live menu and its knowledge base (FAQs, allergen guide, Jain options, timings, payment and offer terms) are searched two ways: semantic vectors in **PostgreSQL + pgvector** and keyword search (BM25 / Postgres full-text). The two rankings are merged with reciprocal rank fusion: up to 12 menu items and 8 knowledge passages.
+2. **Filter (Jev):** one TypeSafe **Jev** call scores every candidate with a calibrated probability ("does this help answer the question?") and checks two gates: *answerable* and *prompt injection*. Only candidates with p ≥ `JEV_TAU` (0.5) go on.
+3. **Answer:** Claude writes the answer from the kept candidates only and cites the knowledge it used ("From our info"). Hard filters (veg, price, allergens, Jain) are never relaxed, and allergy answers always end with a staff-confirmation line.
+
+Each part works without its key: no `VOYAGE_API_KEY` → built-in offline embeddings; no `TYPESAFE_API_KEY` → no relevance filter; no `ANTHROPIC_API_KEY` → rule-written answers. Owners can test questions and see Jev's score for each candidate in **Stores → Knowledge → Try the assistant**.
+
+| Variable | Purpose |
+|---|---|
+| `EMBEDDINGS_PROVIDER`, `VOYAGE_API_KEY`, `EMBEDDINGS_MODEL` | Embeddings for vector search (`auto` uses Voyage when a key is set) |
+| `TYPESAFE_API_KEY`, `JEV_MODEL`, `JEV_TAU`, `JEV_TIMEOUT_SECONDS` | Jev relevance filter and gates |
+| `ANTHROPIC_API_KEY`, `AI_MODEL` | Answer writing and tray planning |
+
+After changing the embeddings provider, re-index with `docker compose run --rm backend python -m app.reindex` or the **Reindex** button.
+
 ## Quick start (Docker)
 
 Requires Docker with the Compose plugin.

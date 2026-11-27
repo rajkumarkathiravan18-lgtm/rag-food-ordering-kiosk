@@ -1,10 +1,11 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { analyticsService } from '../services/analytics';
+import { knowledgeService } from '../services/knowledge';
 import { menuService } from '../services/menu';
 import { offerService } from '../services/offers';
 import { orderService } from '../services/orders';
 import { kioskAdminService, storeService } from '../services/stores';
-import type { AnalyticsRange, CategoryIn, KioskUpdate, MenuItemIn, OfferIn, OrderFilters, OrderStatus, StaffIn, StoreIn } from '../types';
+import type { AnalyticsRange, CategoryIn, KbDocumentIn, KbKind, KioskUpdate, MenuItemIn, OfferIn, OrderFilters, OrderStatus, StaffIn, StoreIn } from '../types';
 
 export const qk = {
   stores: ['stores'] as const,
@@ -132,3 +133,40 @@ export function useSetOrderStatus(storeId: number) {
 /* analytics */
 export const useAnalytics = (id: number, range: AnalyticsRange) =>
   useQuery({ queryKey: qk.analytics(id, range), queryFn: () => analyticsService.get(id, range), enabled: id > 0 });
+
+/* knowledge (Module 9) */
+export const qkKnowledge = {
+  docs: (id: number) => ['stores', id, 'knowledge'] as const,
+  status: (id: number) => ['stores', id, 'knowledge', 'status'] as const,
+};
+export const useKnowledgeDocs = (id: number) => useQuery({ queryKey: qkKnowledge.docs(id), queryFn: () => knowledgeService.list(id), enabled: id > 0 });
+export const useKnowledgeStatus = (id: number) => useQuery({ queryKey: qkKnowledge.status(id), queryFn: () => knowledgeService.status(id), enabled: id > 0 });
+function useInvalidateKnowledge(id: number) {
+  const qc = useQueryClient();
+  return () => qc.invalidateQueries({ queryKey: qkKnowledge.docs(id) });
+}
+export function useSaveKbDoc(storeId: number) {
+  const invalidate = useInvalidateKnowledge(storeId);
+  return useMutation({
+    mutationFn: ({ id, body }: { id?: number; body: KbDocumentIn }) => (id ? knowledgeService.update(id, body) : knowledgeService.create(storeId, body)),
+    onSuccess: invalidate,
+  });
+}
+export function useDeleteKbDoc(storeId: number) {
+  const invalidate = useInvalidateKnowledge(storeId);
+  return useMutation({ mutationFn: knowledgeService.remove, onSuccess: invalidate });
+}
+export function useUploadKbDoc(storeId: number) {
+  const invalidate = useInvalidateKnowledge(storeId);
+  return useMutation({
+    mutationFn: ({ file, kind, title }: { file: File; kind?: KbKind; title?: string }) => knowledgeService.upload(storeId, file, { kind, title }),
+    onSuccess: invalidate,
+  });
+}
+export function useReindex(storeId: number) {
+  const invalidate = useInvalidateKnowledge(storeId);
+  return useMutation({ mutationFn: () => knowledgeService.reindex(storeId), onSuccess: invalidate });
+}
+export function useAssistantPreview(storeId: number) {
+  return useMutation({ mutationFn: (query: string) => knowledgeService.preview(storeId, query) });
+}

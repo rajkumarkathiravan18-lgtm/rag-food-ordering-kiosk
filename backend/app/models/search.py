@@ -2,7 +2,7 @@
 
 from typing import Any
 
-from sqlalchemy import ForeignKey, Index, Integer, String, text
+from sqlalchemy import Boolean, Float, ForeignKey, Index, Integer, String, text
 from sqlalchemy.dialects.postgresql import JSONB
 from sqlalchemy.orm import Mapped, mapped_column
 
@@ -31,4 +31,22 @@ class SearchQuery(IdMixin, TimestampMixin, Base):
     latency_ms: Mapped[int] = mapped_column(Integer, nullable=False, default=0)
     added_item_ids: Mapped[Any] = mapped_column(
         JSONB, nullable=False, default=list, server_default=text("'[]'::jsonb")
+    )
+    source_chunk_ids: Mapped[Any] = mapped_column(
+        JSONB, nullable=False, default=list, server_default=text("'[]'::jsonb")
+    )
+    retrieval_mode: Mapped[str] = mapped_column(
+        String(8), nullable=False, default="keyword", server_default=text("'keyword'")
+    )
+    relevance_provider: Mapped[str] = mapped_column(
+        String(8), nullable=False, default="none", server_default=text("'none'")
+    )
+    jev_answerable: Mapped[float | None] = mapped_column(Float, nullable=True)
+    jev_injection: Mapped[float | None] = mapped_column(Float, nullable=True)
+    blocked: Mapped[bool] = mapped_column(
+        Boolean, nullable=False, default=False, server_default=text("false")
+    )
+    # how many retrieved candidates Jev dropped (for the "filtered by Jev" rate)
+    jev_dropped: Mapped[int] = mapped_column(
+        Integer, nullable=False, default=0, server_default=text("0")
     )

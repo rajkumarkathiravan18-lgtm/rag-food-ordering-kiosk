@@ -4,6 +4,9 @@ from functools import cached_property
 
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
+# Fixed vector size for every stored embedding; changing it needs a migration.
+EMBEDDING_DIM = 512
+
 
 def normalize_db_url(url: str) -> str:
     """Pin plain postgres URLs to the psycopg2 driver (SQLAlchemy 2.1 defaults to psycopg 3)."""
@@ -31,6 +34,16 @@ class Settings(BaseSettings):
     AI_MODEL: str = "claude-opus-5-5"
     AI_EFFORT: str = "low"
     AI_TIMEOUT_SECONDS: float = 8.0
+    # Embeddings for hybrid search: "auto" (voyage when VOYAGE_API_KEY is set, else hash),
+    # "voyage" or "hash" (built-in, offline).
+    EMBEDDINGS_PROVIDER: str = "auto"
+    VOYAGE_API_KEY: str = ""
+    EMBEDDINGS_MODEL: str = "voyage-3.5-lite"
+    # Jev (TypeSafe) calibrated relevance filter + safety gates. Blank key = off.
+    TYPESAFE_API_KEY: str = ""
+    JEV_MODEL: str = "jev-latest"
+    JEV_TAU: float = 0.5
+    JEV_TIMEOUT_SECONDS: float = 8.0
     # Not in the PRP env list; optional with safe defaults.
     STORE_TIMEZONE: str = "Asia/Kolkata"
     KIOSK_RATE_LIMIT_PER_MINUTE: int = 60

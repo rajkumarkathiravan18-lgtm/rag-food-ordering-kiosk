@@ -17,7 +17,7 @@ from app.schemas.menu import (
     MenuItemIn,
     MenuItemOut,
 )
-from app.services import menu_service
+from app.services import indexing, menu_service
 
 router = APIRouter(tags=["menu"])
 MAX_CSV_BYTES = 2 * 1024 * 1024
@@ -68,10 +68,13 @@ def update_category(
     db: Session = Depends(get_db),
 ) -> Category:
     cat = get_category_for_user(db, category_id, user)
+    renamed = cat.name != data.name
     cat.name = data.name
     cat.sort_order = data.sort_order
     db.commit()
     db.refresh(cat)
+    if renamed:
+        indexing.safe_index_items(db, cat.store_id)
     return cat
 
 
@@ -131,6 +134,7 @@ def create_item(
     db.add(item)
     db.commit()
     db.refresh(item)
+    indexing.safe_index_items(db, store.id, [item.id])
     return item
 
 
@@ -145,7 +149,9 @@ async def import_items(
     content = await file.read(MAX_CSV_BYTES + 1)
     if len(content) > MAX_CSV_BYTES:
         raise BadRequestError("CSV file is too large (max 2 MB)", "CSV_INVALID")
-    return menu_service.import_csv(db, store, content)
+    result = menu_service.import_csv(db, store, content)
+    indexing.safe_index_items(db, store.id)
+    return result
 
 
 @router.get("/items/{item_id}", response_model=MenuItemOut)
@@ -168,6 +174,7 @@ def update_item(
         setattr(item, key, value)
     db.commit()
     db.refresh(item)
+    indexing.safe_index_items(db, item.store_id, [item.id])
     return item
 
 

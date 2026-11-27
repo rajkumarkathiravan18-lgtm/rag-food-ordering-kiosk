@@ -124,13 +124,22 @@ def store_analytics(db: Session, store_id: int, start_day: date, end_day: date) 
     by_query: dict[str, list[int]] = {}  # normalized -> [count, converted]
     unanswered: dict[str, int] = defaultdict(int)
     converted_total = 0
+    knowledge_total = 0
+    blocked_total = 0
+    filtered_total = 0
     for sq in searches:
         stats = by_query.setdefault(sq.normalized, [0, 0])
         stats[0] += 1
         if sq.added_item_ids:
             stats[1] += 1
             converted_total += 1
-        if not sq.result_ids:
+        if sq.source_chunk_ids:
+            knowledge_total += 1
+        if sq.jev_dropped:
+            filtered_total += 1
+        if sq.blocked:
+            blocked_total += 1
+        elif not sq.result_ids and not sq.source_chunk_ids:
             unanswered[sq.normalized] += 1
     top_searches = sorted(by_query.items(), key=lambda kv: (-kv[1][0], -kv[1][1], kv[0]))
     top_unanswered = sorted(unanswered.items(), key=lambda kv: (-kv[1], kv[0]))
@@ -161,6 +170,9 @@ def store_analytics(db: Session, store_id: int, start_day: date, end_day: date) 
         daily=daily,
         search_count=len(searches),
         search_conversion_rate=_rate(converted_total, len(searches)),
+        knowledge_answer_rate=_rate(knowledge_total, len(searches)),
+        blocked_searches=blocked_total,
+        jev_filtered_rate=_rate(filtered_total, len(searches)),
         top_searches=[
             TopSearch(query=q, count=c[0], converted=c[1])
             for q, c in top_searches[:TOP_SEARCHES_LIMIT]

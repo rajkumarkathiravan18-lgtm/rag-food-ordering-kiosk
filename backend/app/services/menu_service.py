@@ -11,10 +11,17 @@ from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
 from app.exceptions import BadRequestError, ConflictError
-from app.models import Category, MenuItem, Offer, Store
+from app.models import Category, KbChunk, KbDocument, MenuItem, Offer, Store
 from app.schemas.menu import ImportError_, ImportResult, MenuItemIn
 from app.schemas.store import SeedDemoResult
-from app.services.seed_data import DEMO_CATEGORIES, DEMO_ITEMS, DEMO_OFFERS
+from app.services.indexing import rebuild_chunks
+from app.services.seed_data import (
+    DEMO_CATEGORIES,
+    DEMO_DOCUMENTS,
+    DEMO_ITEM_DETAILS,
+    DEMO_ITEMS,
+    DEMO_OFFERS,
+)
 
 logger = logging.getLogger(__name__)
 
@@ -72,6 +79,8 @@ def seed_demo_menu(db: Session, store: Store) -> SeedDemoResult:
             protein_g=raw["protein_g"],
             tag=raw["tag"],
             is_available=True,
+            ingredients=DEMO_ITEM_DETAILS[raw["key"]][0],
+            allergens=list(DEMO_ITEM_DETAILS[raw["key"]][1]),
         )
         db.add(item)
         by_key[raw["key"]] = item
@@ -89,10 +98,47 @@ def seed_demo_menu(db: Session, store: Store) -> SeedDemoResult:
             )
         )
     db.commit()
+    ensure_demo_knowledge(db, store)
     logger.info("Seeded demo menu for store id=%s", store.id)
     return SeedDemoResult(
         categories=len(DEMO_CATEGORIES), items=len(DEMO_ITEMS), offers=len(DEMO_OFFERS)
     )
+
+
+def ensure_demo_knowledge(db: Session, store: Store) -> tuple[int, int]:
+    """Idempotently fill demo item ingredients/allergens (only where both are empty) and
+    create the sample knowledge documents that are missing (by title).
+    Returns (items updated, documents created). Indexing is the caller's job."""
+    by_name = {raw["name"]: raw["key"] for raw in DEMO_ITEMS}
+    updated = 0
+    for item in db.scalars(select(MenuItem).where(MenuItem.store_id == store.id)):
+        key = by_name.get(item.name)
+        if key is None or item.ingredients or item.allergens:
+            continue
+        item.ingredients, allergens = DEMO_ITEM_DETAILS[key]
+        item.allergens = list(allergens)
+        updated += 1
+    titles = set(db.scalars(select(KbDocument.title).where(KbDocument.store_id == store.id)))
+    created = 0
+    for doc in DEMO_DOCUMENTS:
+        if doc["title"] in titles:
+            continue
+        db.add(
+            KbDocument(store_id=store.id, title=doc["title"], kind=doc["kind"], body=doc["body"])
+        )
+        created += 1
+    db.commit()
+    if created:
+        docs = db.scalars(
+            select(KbDocument).where(KbDocument.store_id == store.id).order_by(KbDocument.id)
+        ).all()
+        for doc_row in docs:
+            chunk_count = db.scalar(
+                select(func.count(KbChunk.id)).where(KbChunk.document_id == doc_row.id)
+            )
+            if not chunk_count:
+                rebuild_chunks(db, doc_row)
+    return updated, created
 
 
 def _parse_bool(value: str) -> bool:
@@ -119,6 +165,12 @@ def _row_payload(row: dict[str, str], category_id: int) -> dict[str, Any]:
         "kcal": opt("kcal"),
         "protein_g": opt("protein_g"),
         "tag": opt("tag"),
+        "ingredients": opt("ingredients") or "",
+        "allergens": [
+            a.strip().lower().replace(" ", "_")
+            for a in (row.get("allergens") or "").split(";")
+            if a.strip()
+        ],
     }
     for key in ("serves", "drinks", "sides", "desserts", "spice_level"):
         value = opt(key)

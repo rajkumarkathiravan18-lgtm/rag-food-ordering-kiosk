@@ -9,6 +9,7 @@ export function StoreTabs({ storeId }: { storeId: number }) {
     ['Overview', `/stores/${storeId}`, owner],
     ['Menu', `/stores/${storeId}/menu`, true],
     ['Offers', `/stores/${storeId}/offers`, owner],
+    ['Knowledge', `/stores/${storeId}/knowledge`, owner],
     ['Orders', `/stores/${storeId}/orders`, true],
   ];
   return (

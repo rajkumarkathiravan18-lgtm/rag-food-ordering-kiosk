@@ -18,7 +18,7 @@ from app.schemas.store import (
     StoreIn,
     StoreOut,
 )
-from app.services import auth_service, menu_service, store_service
+from app.services import auth_service, indexing, menu_service, store_service
 
 router = APIRouter(tags=["stores"])
 
@@ -70,7 +70,9 @@ def seed_demo(
     store_id: int, user: User = Depends(get_current_user), db: Session = Depends(get_db)
 ) -> SeedDemoResult:
     store = get_store_for_user(db, store_id, user)
-    return menu_service.seed_demo_menu(db, store)
+    result = menu_service.seed_demo_menu(db, store)
+    indexing.safe_reindex_store(db, store)
+    return result
 
 
 @router.get("/stores/{store_id}/staff", response_model=list[UserOut])

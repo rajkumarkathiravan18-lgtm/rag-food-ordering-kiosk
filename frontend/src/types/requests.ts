@@ -24,3 +24,4 @@ export interface OrderIn {
 }
 
 export interface SearchIn { query: string; people?: number; }
+export interface PreviewIn { query: string; }

@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { ALLERGEN_LABEL } from '../../lib/kiosk';
 import { rs } from '../../lib/utils';
 import type { MenuItemOut } from '../../types';
 import { ItemArt, VegMark } from './ItemArt';
@@ -26,6 +27,14 @@ export function ItemSheet({ item: m, inCart, onClose, onApply }: Props) {
         <ItemArt item={m} big />
         <div className="iname"><VegMark veg={m.is_veg} /><span>{m.is_veg ? 'Vegetarian' : 'Non-vegetarian'}</span></div>
         <p className="desc">{m.description}</p>
+        {(m.ingredients || (m.allergens ?? []).length > 0) && (
+          <div className="ingr" data-testid="ingredients">
+            {m.ingredients && <p><b>Ingredients</b> {m.ingredients}</p>}
+            <p className="contains">
+              {(m.allergens ?? []).length ? <><b>Contains:</b> {m.allergens.map((a) => ALLERGEN_LABEL[a] ?? a).join(', ')}</> : 'No listed allergens'}
+            </p>
+          </div>
+        )}
         <div className="ntable">
           <div><b>{m.kcal}</b><span>kcal</span></div>
           <div><b>{`${m.protein_g} g`}</b><span>protein</span></div>

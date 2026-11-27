@@ -19,7 +19,7 @@ from app.auth.kiosk_keys import format_device_key, parse_device_key, secret_matc
 from app.config import settings
 from app.database import SessionLocal
 from app.models import Kiosk, Store, User
-from app.services import menu_service, store_service
+from app.services import indexing, menu_service, store_service
 
 logger = logging.getLogger("app.seed")
 
@@ -70,6 +70,17 @@ def _ensure_store(db: Session, owner: User) -> Store:
         )
     else:
         logger.info("Menu already present; not re-seeding")
+    updated, created = menu_service.ensure_demo_knowledge(db, store)
+    if updated or created:
+        logger.info(
+            "Filled ingredients for %s items; created %s knowledge documents", updated, created
+        )
+    try:
+        items, chunks = indexing.reindex_store(db, store)
+        logger.info("Indexed %s items and %s knowledge chunks", items, chunks)
+    except Exception:
+        db.rollback()
+        logger.warning("Embedding failed; search will use keywords until `python -m app.reindex`")
     return store
 
 

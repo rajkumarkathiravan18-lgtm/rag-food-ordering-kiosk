@@ -2,7 +2,9 @@
 
 from typing import Literal
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, field_validator
+
+from app.schemas.common import Allergen
 
 
 class CategoryIn(BaseModel):
@@ -36,6 +38,13 @@ class MenuItemIn(BaseModel):
     tag: str | None = Field(default=None, max_length=40)
     image_url: str | None = Field(default=None, max_length=500)
     is_available: bool = True
+    ingredients: str = Field(default="", max_length=2000)
+    allergens: list[Allergen] = Field(default_factory=list)
+
+    @field_validator("allergens")
+    @classmethod
+    def _dedupe(cls, v: list[str]) -> list[str]:
+        return list(dict.fromkeys(v))
 
 
 class MenuItemOut(BaseModel):
@@ -59,6 +68,8 @@ class MenuItemOut(BaseModel):
     tag: str | None
     image_url: str | None
     is_available: bool
+    ingredients: str
+    allergens: list[Allergen]
 
 
 class AvailabilityIn(BaseModel):

@@ -9,6 +9,8 @@ os.environ["ANTHROPIC_API_KEY"] = ""
 os.environ["SECRET_KEY"] = "test-secret-key"
 os.environ["GOOGLE_CLIENT_ID"] = ""
 os.environ["GOOGLE_CLIENT_SECRET"] = ""
+os.environ["EMBEDDINGS_PROVIDER"] = "hash"
+os.environ["VOYAGE_API_KEY"] = ""
 
 import logging  # noqa: E402
 from collections.abc import Generator, Iterator  # noqa: E402
@@ -24,6 +26,7 @@ from app.auth.dependencies import kiosk_rate_limiter  # noqa: E402
 from app.config import settings  # noqa: E402
 from app.database import Base, SessionLocal, engine  # noqa: E402
 from app.main import app  # noqa: E402
+from app.services import embeddings  # noqa: E402
 from tests.helpers import Api  # noqa: E402
 
 for _name in ("httpx", "httpx2"):
@@ -41,6 +44,9 @@ def _schema() -> Iterator[None]:
 @pytest.fixture(autouse=True)
 def _clean(monkeypatch: pytest.MonkeyPatch) -> Iterator[None]:
     monkeypatch.setattr(settings, "ANTHROPIC_API_KEY", "")
+    monkeypatch.setattr(settings, "EMBEDDINGS_PROVIDER", "hash")
+    monkeypatch.setattr(settings, "VOYAGE_API_KEY", "")
+    embeddings.reset_cache()
     kiosk_rate_limiter.reset()
     yield
     tables = ", ".join(t.name for t in Base.metadata.sorted_tables)

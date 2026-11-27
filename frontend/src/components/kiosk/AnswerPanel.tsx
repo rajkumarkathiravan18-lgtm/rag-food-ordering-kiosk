@@ -2,8 +2,9 @@ import { motion, useReducedMotion } from 'framer-motion';
 import { useEffect, useRef, type ReactNode } from 'react';
 import type { MenuSearchState } from '../../hooks/useMenuSearch';
 import { filterChips } from '../../lib/kiosk';
+import { KnowledgeSources } from './KnowledgeSources';
 import { cn } from '../../lib/utils';
-import type { SearchResult } from '../../types';
+import type { Allergen, SearchFilters, SearchResult } from '../../types';
 
 interface Props {
   search: Exclude<MenuSearchState, { status: 'idle' }>;
@@ -14,11 +15,35 @@ interface Props {
   onBack: () => void;
 }
 
+const FREE_FROM: Record<Allergen, string> = {
+  milk: 'dairy', egg: 'egg', gluten: 'gluten', nuts: 'nuts', peanuts: 'peanuts',
+  soy: 'soy', sesame: 'sesame', mustard: 'mustard', onion_garlic: 'onion or garlic',
+};
+
+/**
+ * Says what the cards are. With an allergen or Jain filter the cards are the items that are
+ * FREE of it, so "which items have nuts?" must not read as a list of items containing nuts.
+ */
+export function resultsHeading(filters: SearchFilters, query: string): string {
+  if (filters.jain) return 'Jain-friendly picks';
+  const words = filters.exclude_allergens.map((a) => FREE_FROM[a]);
+  if (words.length) {
+    const list = words.length > 1 ? `${words.slice(0, -1).join(', ')} or ${words[words.length - 1]}` : words[0];
+    return `Picks without ${list}`;
+  }
+  return `Best matches for “${query}”`;
+}
+
 /** AI menu search answer: badge + answer, filter chips, reasoned results, "Try:" chips, back to the full menu. */
 export function AnswerPanel({ search, results, renderResult, onSuggestion, onRetry, onBack }: Props) {
   const reduce = useReducedMotion();
   const h = useRef<HTMLHeadingElement>(null);
   const data = search.status === 'done' ? search.data : null;
+  const sources = data?.sources ?? [];
+  const answerOnly = !!data && data.results.length === 0 && sources.length > 0;
+  const rel = data?.relevance;
+  // Jev's gates (blocked / not found) come back as a normal answer: no duplicate "couldn't find" heading.
+  const gated = !!data && !!rel && (rel.blocked || (rel.provider === 'jev' && data.results.length === 0 && sources.length === 0));
 
   useEffect(() => {
     if (data) h.current?.focus({ preventScroll: true });
@@ -49,12 +74,14 @@ export function AnswerPanel({ search, results, renderResult, onSuggestion, onRet
           transition={{ duration: reduce ? 0 : 0.18 }}
         >
           <h2 id="ansH" ref={h} tabIndex={-1}>
-            {data.results.length ? `Best matches for “${search.query}”` : "We couldn't find that on today's menu."}
+            {data.results.length ? resultsHeading(data.filters, search.query) : answerOnly ? `About “${search.query}”` : gated ? 'Our answer' : "We couldn't find that on today's menu."}
           </h2>
           {data.answer && (
             <div className="note"><b>{data.source === 'ai' ? 'AI' : 'TIP'}</b><span>{data.answer}</span></div>
           )}
-          {(() => {
+          {rel?.provider === 'jev' && <p className="jev-line">Checked for relevance by Jev</p>}
+          <KnowledgeSources sources={sources} />
+          {!answerOnly && !gated && (() => {
             const chips = filterChips(data.filters);
             return chips.length > 0 ? (
               <ul className="fchips" aria-label="What we looked for">

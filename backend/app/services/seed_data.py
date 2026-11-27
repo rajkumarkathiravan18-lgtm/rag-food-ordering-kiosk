@@ -759,3 +759,125 @@ DEMO_OFFERS: list[dict[str, Any]] = [
         "per_member": True,
     },
 ]
+
+# Ingredients and allergens for every demo item (plausible sample data), keyed by item key.
+# Allergens use app.schemas.common.ALLERGENS; "onion_garlic" marks items unsuitable for Jain.
+DEMO_ITEM_DETAILS: dict[str, tuple[str, list[str]]] = {
+    "fam8": ("chicken pieces, wheat flour batter with egg, spices, garlic, sunflower oil", ["egg", "gluten", "onion_garlic"]),
+    "party12": ("chicken pieces, wheat flour batter with egg, spices, garlic, 2 dips (garlic mayo with egg, tomato)", ["egg", "gluten", "onion_garlic"]),
+    "wing16": ("chicken wings, hot sauce (chilli, garlic, vinegar), wheat flour coating", ["gluten", "onion_garlic"]),
+    "teamnv": ("2 party buckets (chicken, egg batter, wheat flour, garlic), fries, colas", ["egg", "gluten", "onion_garlic"]),
+    "teamv": ("paneer patties, wheat buns, mint mayo (egg-free), veg rolls (paneer, onion), fries, colas", ["milk", "gluten", "onion_garlic"]),
+    "teammix": ("fried chicken (egg batter, wheat flour), buns, cheese, smoky sauce (garlic), peri fries, colas", ["milk", "egg", "gluten", "onion_garlic"]),
+    "dessert10": ("10 choco lava cakes: chocolate, butter, eggs, wheat flour, sugar", ["milk", "egg", "gluten"]),
+    "duo": ("2 crispy chicken burgers (egg batter, wheat bun, house mayo with egg), fries, colas", ["egg", "gluten"]),
+    "feast4": ("family bucket (chicken, egg batter, wheat flour, garlic), 2 large fries, 4 colas", ["egg", "gluten", "onion_garlic"]),
+    "vegduo": ("2 paneer crunch burgers (paneer, wheat bun, mint mayo (egg-free), onion), fries, colas", ["milk", "gluten", "onion_garlic"]),
+    "solo": ("crunch burger (chicken fillet, egg batter, wheat bun, house mayo), popcorn chicken, cola", ["egg", "gluten"]),
+    "vsolo": ("paneer crunch burger (paneer, wheat bun, mint mayo (egg-free), onion), fries, cola", ["milk", "gluten", "onion_garlic"]),
+    "cburger": ("crispy chicken fillet (egg batter, wheat flour), wheat bun, lettuce, house mayo (egg)", ["egg", "gluten"]),
+    "dburger": ("two chicken fillets (egg batter), cheese slice, smoky sauce (garlic, mustard), wheat bun", ["milk", "egg", "gluten", "mustard", "onion_garlic"]),
+    "pburger": ("paneer patty, wheat bun, mint mayo (egg-free), lettuce, onion", ["milk", "gluten", "onion_garlic"]),
+    "vburger": ("potato and pea patty, breadcrumbs, wheat bun, onion, tomato, eggless mayo", ["gluten", "onion_garlic"]),
+    "cwrap": ("chicken strips (egg batter), salsa (onion, garlic, tomato), wheat tortilla", ["egg", "gluten", "onion_garlic"]),
+    "vwrap": ("paneer tikka, onion, mint chutney, wheat tortilla", ["milk", "gluten", "onion_garlic"]),
+    "cbowl": ("masala rice, popcorn chicken (egg batter, wheat flour), onion-tomato gravy", ["egg", "gluten", "onion_garlic"]),
+    "vbowl": ("masala rice, rajma (kidney beans), onion-tomato gravy, crispy onions", ["onion_garlic"]),
+    "wings4": ("chicken wings, hot sauce (chilli, garlic), wheat flour coating", ["gluten", "onion_garlic"]),
+    "chk2": ("bone-in chicken, egg batter, wheat flour, spices", ["egg", "gluten"]),
+    "pop": ("chicken bites, egg batter, wheat flour, spices", ["egg", "gluten"]),
+    "popL": ("chicken bites, egg batter, wheat flour, spices", ["egg", "gluten"]),
+    "gbowl": ("grilled chicken (yogurt and garlic marinade), brown rice, beans, tomato salsa", ["milk", "onion_garlic"]),
+    "gchk": ("grilled chicken, herb, yogurt and garlic marinade", ["milk", "onion_garlic"]),
+    "pbowl": ("tandoori paneer (yogurt, cashew paste), chickpeas, brown rice, mint", ["milk", "nuts"]),
+    "gwrap": ("grilled chicken strips, whole-wheat wrap, greens, yogurt dressing", ["milk", "gluten"]),
+    "lassi": ("thick curd, whey protein, cardamom", ["milk"]),
+    "zero": ("carbonated water, sweetener, natural cola flavour", []),
+    "friesM": ("potatoes, sunflower oil, salt (cooked in a shared fryer)", []),
+    "friesL": ("potatoes, sunflower oil, salt (cooked in a shared fryer)", []),
+    "peri": ("potatoes, peri peri spice (chilli, garlic), sunflower oil", ["onion_garlic"]),
+    "slaw": ("cabbage, carrot, egg-free creamy mayo (milk), sugar", ["milk"]),
+    "corn": ("sweet corn, butter, chaat masala, lemon", ["milk"]),
+    "colaM": ("carbonated water, sugar, cola flavour", []),
+    "colaL": ("carbonated water, sugar, cola flavour", []),
+    "tea": ("black tea, lemon, mint, sugar", []),
+    "coffee": ("milk, coffee, sugar, chocolate syrup", ["milk"]),
+    "lava": ("chocolate, butter, eggs, wheat flour, sugar", ["milk", "egg", "gluten"]),
+    "serve": ("milk, cream, sugar, vanilla, wafer cone (wheat)", ["milk", "gluten"]),
+    "sundae": ("soft serve, chocolate fudge, chopped cashews and peanuts", ["milk", "nuts", "peanuts"]),
+}  # fmt: skip
+
+SAMPLE_LINE = "Sample information for the demo store."
+
+DEMO_DOCUMENTS: list[dict[str, str]] = [
+    {
+        "title": "Opening hours & contact",
+        "kind": "faq",
+        "body": f"""{SAMPLE_LINE}
+
+Opening hours: We are open every day from 11:00 to 23:00, and we close at 23:00. The kitchen closes at 22:45, so the last kiosk orders are taken then.
+
+Dine in and takeaway: Order at the kiosk for dine in or takeaway. Collect your tray or bag at the counter when your token number is shown on the screen.
+
+Contact: Ask any of our staff at the counter, or call the store during opening hours.""",
+    },
+    {
+        "title": "Allergen guide",
+        "kind": "allergen",
+        "body": f"""{SAMPLE_LINE}
+
+Allergens we handle: Our kitchen uses milk, egg, gluten (wheat), nuts (cashews), peanuts, soy, sesame, mustard, onion and garlic. Every menu item lists its ingredients and allergens on the item screen.
+
+Shared fryer: Fried chicken, fries and veg patties share fryers and oil, so we cannot promise that any fried item is free of traces of egg, gluten or milk.
+
+Egg-free mayo: Our mint mayo and veg mayo are egg-free, so the Paneer Crunch Burger and Veggie Crisp have no egg in their recipe. The house mayo on chicken burgers contains egg.
+
+Nuts: Only the Choco Sundae (cashews and peanuts) and the Paneer Tikka Protein Bowl (cashew paste) contain nuts. Other items are made without nuts but are prepared in the same kitchen.
+
+Cross-contact: We take care, but cross-contact is possible in a busy kitchen. If you have a severe allergy, please talk to our staff before ordering.""",
+    },
+    {
+        "title": "Jain & vegetarian options",
+        "kind": "faq",
+        "body": f"""{SAMPLE_LINE}
+
+Vegetarian kitchen: All veg items are prepared in a separate veg prep area with separate utensils, and are marked with a green dot on the kiosk.
+
+Jain options: Items with no onion, garlic or egg include Fries, Coleslaw, Butter Corn Cup, Protein Lassi, Soft Serve, the colas, Lemon Iced Tea and Cold Coffee. Fries are made from potatoes, so ask our staff if you also avoid root vegetables.
+
+Made Jain on request: The Paneer Crunch Burger, Veg Roll and Rajma Rice Bowl can be made without onion and garlic on request. Tell our staff at the counter after you order at the kiosk.""",
+    },
+    {
+        "title": "Payments & billing",
+        "kind": "policy",
+        "body": f"""{SAMPLE_LINE}
+
+Payment methods: Pay by UPI or card at the kiosk, or choose pay at counter and pay by cash, UPI or card with your token.
+
+Prices and GST: Menu prices are before tax. GST of 5% is included in the totals the kiosk shows you.
+
+Invoices: A GST invoice is available on request at the counter. Keep your token number handy.""",
+    },
+    {
+        "title": "Offer terms",
+        "kind": "offer",
+        "body": f"""{SAMPLE_LINE}
+
+How offers work: Free gifts are added to your order automatically when the order total, including GST, reaches an offer threshold. You do not need a coupon.
+
+Current offers: An order of ₹799 or more gets 2 free Soft Serves. An order of ₹1,199 or more also gets a free Large Cola. An order of ₹4,999 or more also gets a free Soft Serve for every member of your group.
+
+Limits: You get one gift per order for each threshold reached. The per-member Soft Serve offer uses the group size you enter at the kiosk.""",
+    },
+    {
+        "title": "Takeaway & packaging",
+        "kind": "policy",
+        "body": f"""{SAMPLE_LINE}
+
+Packaging: Packaging is included in the price for takeaway orders. We use eco-friendly paper bags and recyclable containers.
+
+Sauces and cutlery: Ketchup, extra dips and cutlery are given on request at the counter, so we waste less.
+
+Keeping food hot: Takeaway orders are packed last so they stay hot. Collect your bag when your token is shown.""",
+    },
+]

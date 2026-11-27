@@ -292,6 +292,16 @@ PATCH  /api/orders/{id}/status         - preparing / ready / collected / cancell
 
 ---
 
+### Module 9: Hybrid RAG + Knowledge base
+
+**Description:** Menu search becomes hybrid: keyword BM25 plus semantic vector search (PostgreSQL + pgvector, Voyage AI embeddings with an offline fallback), fused with Reciprocal Rank Fusion. Owners add a knowledge base (FAQs, allergen guide, Jain options, timings, payment and offer terms; typed or uploaded as .txt/.md/.pdf) and item ingredients/allergens. The kiosk assistant answers questions from that knowledge with cited sources, filters by allergens and Jain needs, and always adds an allergy safety line.
+
+**Models:** ItemEmbedding, KbDocument, KbChunk; MenuItem gains ingredients + allergens
+
+**Spec:** `PRPs/module-9-hybrid-knowledge-rag-prp.md`
+
+---
+
 ### Module 7: Dashboard
 
 **Pages:** /dashboard, /settings
@@ -317,6 +327,7 @@ Must Have:
 - [ ] Orders with tokens + live staff board
 - [ ] Dashboard with planner vs non-planner AOV
 - [ ] AI menu search (RAG) on the menu screen, with search insights for owners
+- [ ] Hybrid RAG (pgvector + BM25) and a store knowledge base with cited answers
 
 Later (v2):
 - [ ] Razorpay UPI / card payments

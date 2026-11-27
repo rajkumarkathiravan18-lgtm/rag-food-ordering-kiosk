@@ -274,6 +274,20 @@ details.more .items { margin-top: 6px; }
 .ask .btn { flex: none; padding: 0 20px; }
 .tabs.quick .chip { background: rgb(var(--saffron-soft)); border-color: rgb(var(--saffron) / 0.55); font-weight: 700; }
 
+/* Jev relevance (Module 9b) */
+.jev-line { font-size: 0.75rem; color: rgb(var(--muted)); margin-top: -8px; }
+
+/* knowledge sources + allergens (Module 9) */
+.sources { display: grid; gap: 8px; }
+.sources ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr)); gap: 8px; }
+.source { padding: 12px 14px; display: grid; gap: 4px; align-content: start; border-left: 4px solid rgb(var(--saffron)); }
+.source .kind { font-size: 0.7rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: rgb(var(--muted)); }
+.source b { font-size: 0.98rem; }
+.source p { font-size: 0.88rem; color: rgb(var(--muted)); }
+.ingr { display: grid; gap: 4px; font-size: 0.9rem; background: rgb(var(--sunk)); border-radius: 10px; padding: 10px 12px; }
+.ingr .contains { font-weight: 500; }
+.tabs.quick { flex-wrap: wrap; overflow: visible; }
+
 /* menu search answer panel (Module 8) */
 .answer-wrap { display: grid; gap: 14px; }
 .answer { display: grid; gap: 14px; }

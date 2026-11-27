@@ -1,4 +1,4 @@
-import type { Gift, KioskConfig, MenuItemOut, NextOffer, OfferOut, SearchFilters } from '../types';
+import type { Allergen, Gift, KbKind, KioskConfig, MenuItemOut, NextOffer, OfferOut, SearchFilters } from '../types';
 
 /** Tag shown on menu art: the item's own tag, else the prototype's auto "High protein" rule. */
 export function displayTag(m: MenuItemOut): string | null {
@@ -51,7 +51,22 @@ export const BUDGET_CHIPS = [500, 1200, 2500, 5000, 10000, 25000];
 
 /* ---------- Module 8: menu search ---------- */
 
-export const QUICK_ASKS = ['Spicy veg under ₹200', 'Something light', 'High-protein drink', 'Sweet treat to share'];
+export const QUICK_ASKS = ['Spicy veg under ₹200', 'Something light', 'High-protein drink', 'Jain options', 'What time do you close?'];
+
+/* ---------- Module 9: allergens + knowledge ---------- */
+export const ALLERGENS: Allergen[] = ['milk', 'egg', 'gluten', 'nuts', 'peanuts', 'soy', 'sesame', 'mustard', 'onion_garlic'];
+export const ALLERGEN_LABEL: Record<Allergen, string> = {
+  milk: 'Milk', egg: 'Egg', gluten: 'Gluten', nuts: 'Nuts', peanuts: 'Peanuts', soy: 'Soy', sesame: 'Sesame', mustard: 'Mustard', onion_garlic: 'Onion & garlic',
+};
+/** Chip wording for an excluded allergen ("No nuts", "Egg-free", …). */
+export const ALLERGEN_FREE_LABEL: Record<Allergen, string> = {
+  nuts: 'No nuts', egg: 'Egg-free', milk: 'Dairy-free', gluten: 'Gluten-free', peanuts: 'No peanuts', soy: 'Soy-free',
+  sesame: 'No sesame', mustard: 'No mustard', onion_garlic: 'No onion & garlic',
+};
+export const KB_KIND_LABEL: Record<KbKind, string> = {
+  faq: 'FAQ', allergen: 'Allergen guide', policy: 'Policy', offer: 'Offer terms', ingredients: 'Ingredients', other: 'Info',
+};
+export const KB_KINDS: KbKind[] = ['faq', 'allergen', 'policy', 'offer', 'ingredients', 'other'];
 
 const KIND_LABEL: Record<string, string> = { main: 'Mains', combo: 'Combos', drink: 'Drinks', side: 'Sides', dessert: 'Desserts' };
 
@@ -63,6 +78,12 @@ export function filterChips(f: SearchFilters): FilterChip[] {
   const chips: FilterChip[] = [];
   if (f.is_veg === true) chips.push({ label: 'Veg', relaxed: false });
   if (f.is_veg === false) chips.push({ label: 'Non-veg', relaxed: false });
+  // Allergen and Jain filters are hard filters: never relaxed, never shown as relaxed.
+  if (f.jain) chips.push({ label: 'Jain', relaxed: false });
+  for (const a of f.exclude_allergens ?? []) {
+    if (f.jain && (a === 'egg' || a === 'onion_garlic')) continue;
+    chips.push({ label: ALLERGEN_FREE_LABEL[a] ?? `No ${a}`, relaxed: false });
+  }
   if (f.max_price != null) {
     const v = '₹' + Math.round(f.max_price).toLocaleString('en-IN');
     chips.push(relaxed.has('max_price') ? { label: `Price raised to ${v}`, relaxed: true } : { label: `Under ${v}`, relaxed: false });

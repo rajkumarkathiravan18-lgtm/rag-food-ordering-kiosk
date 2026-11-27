@@ -1,0 +1,1526 @@
+{
+  "config": {
+    "store": {
+      "name": "Crunchbox",
+      "slug": "demo",
+      "brand_color": "#F2A007",
+      "logo_url": null,
+      "gst_rate": 0.05,
+      "idle_reset_seconds": 150,
+      "points_per_rupee": 0.1
+    },
+    "categories": [
+      {
+        "id": 1,
+        "store_id": 1,
+        "name": "Combos",
+        "sort_order": 0
+      },
+      {
+        "id": 2,
+        "store_id": 1,
+        "name": "Burgers & Wraps",
+        "sort_order": 1
+      },
+      {
+        "id": 3,
+        "store_id": 1,
+        "name": "Fit Menu",
+        "sort_order": 2
+      },
+      {
+        "id": 4,
+        "store_id": 1,
+        "name": "Sides",
+        "sort_order": 3
+      },
+      {
+        "id": 5,
+        "store_id": 1,
+        "name": "Drinks",
+        "sort_order": 4
+      },
+      {
+        "id": 6,
+        "store_id": 1,
+        "name": "Desserts",
+        "sort_order": 5
+      }
+    ],
+    "items": [
+      {
+        "id": 1,
+        "store_id": 1,
+        "category_id": 1,
+        "name": "Duo Meal",
+        "description": "2 Crunch Burgers, Medium Fries, 2 Colas",
+        "price": 499,
+        "mrp": 595,
+        "is_veg": false,
+        "serves": 2,
+        "drinks": 2,
+        "sides": 0,
+        "desserts": 0,
+        "spice_level": 0,
+        "kcal": 1540,
+        "protein_g": 52,
+        "tag": "Save ₹96",
+        "image_url": null,
+        "is_available": true,
+        "ingredients": "",
+        "allergens": []
+      },
+      {
+        "id": 2,
+        "store_id": 1,
+        "category_id": 1,
+        "name": "Feast for 4",
+        "description": "Family Bucket, 2 Large Fries, 4 Colas",
+        "price": 1099,
+        "mrp": 1233,
+        "is_veg": false,
+        "serves": 4,
+        "drinks": 4,
+        "sides": 0,
+        "desserts": 0,
+        "spice_level": 0,
+        "kcal": 4080,
+        "protein_g": 192,
+        "tag": "Save ₹134",
+        "image_url": null,
+        "is_available": true,
+        "ingredients": "",
+        "allergens": []
+      },
+      {
+        "id": 3,
+        "store_id": 1,
+        "category_id": 1,
+        "name": "Veg Duo Meal",
+        "description": "2 Paneer Crunch Burgers, Medium Fries, 2 Colas",
+        "price": 429,
+        "mrp": 507,
+        "is_veg": true,
+        "serves": 2,
+        "drinks": 2,
+        "sides": 0,
+        "desserts": 0,
+        "spice_level": 0,
+        "kcal": 1660,
+        "protein_g": 32,
+        "tag": "Save ₹78",
+        "image_url": null,
+        "is_available": true,
+        "ingredients": "",
+        "allergens": []
+      },
+      {
+        "id": 4,
+        "store_id": 1,
+        "category_id": 1,
+        "name": "Veg Solo Box",
+        "description": "Paneer Crunch Burger, Medium Fries, Medium Cola",
+        "price": 219,
+        "mrp": 257,
+        "is_veg": true,
+        "serves": 1,
+        "drinks": 1,
+        "sides": 0,
+        "desserts": 0,
+        "spice_level": 0,
+        "kcal": 1000,
+        "protein_g": 16,
+        "tag": null,
+        "image_url": null,
+        "is_available": true,
+        "ingredients": "",
+        "allergens": []
+      },
+      {
+        "id": 5,
+        "store_id": 1,
+        "category_id": 2,
+        "name": "Crunch Burger",
+        "description": "Crispy fillet, lettuce, house mayo",
+        "price": 179,
+        "mrp": null,
+        "is_veg": false,
+        "serves": 1,
+        "drinks": 0,
+        "sides": 0,
+        "desserts": 0,
+        "spice_level": 1,
+        "kcal": 500,
+        "protein_g": 24,
+        "tag": null,
+        "image_url": null,
+        "is_available": true,
+        "ingredients": "",
+        "allergens": []
+      },
+      {
+        "id": 6,
+        "store_id": 1,
+        "category_id": 2,
+        "name": "Paneer Crunch Burger",
+        "description": "Spiced paneer patty, mint mayo",
+        "price": 169,
+        "mrp": null,
+        "is_veg": true,
+        "serves": 1,
+        "drinks": 0,
+        "sides": 0,
+        "desserts": 0,
+        "spice_level": 0,
+        "kcal": 480,
+        "protein_g": 16,
+        "tag": null,
+        "image_url": null,
+        "is_available": true,
+        "ingredients": "paneer patty, wheat bun, mint mayo (egg-free), lettuce, onion",
+        "allergens": [
+          "milk",
+          "gluten",
+          "onion_garlic"
+        ]
+      },
+      {
+        "id": 7,
+        "store_id": 1,
+        "category_id": 3,
+        "name": "Grilled Chicken Protein Bowl",
+        "description": "Flame-grilled chicken, brown rice, beans, salsa",
+        "price": 249,
+        "mrp": null,
+        "is_veg": false,
+        "serves": 1,
+        "drinks": 0,
+        "sides": 0,
+        "desserts": 0,
+        "spice_level": 0,
+        "kcal": 430,
+        "protein_g": 44,
+        "tag": "High protein",
+        "image_url": null,
+        "is_available": true,
+        "ingredients": "",
+        "allergens": []
+      },
+      {
+        "id": 8,
+        "store_id": 1,
+        "category_id": 3,
+        "name": "Protein Lassi",
+        "description": "Thick curd, whey, no added sugar",
+        "price": 109,
+        "mrp": null,
+        "is_veg": true,
+        "serves": 0,
+        "drinks": 1,
+        "sides": 0,
+        "desserts": 0,
+        "spice_level": 0,
+        "kcal": 210,
+        "protein_g": 18,
+        "tag": null,
+        "image_url": null,
+        "is_available": true,
+        "ingredients": "curd, whey protein, cardamom",
+        "allergens": [
+          "milk"
+        ]
+      },
+      {
+        "id": 9,
+        "store_id": 1,
+        "category_id": 4,
+        "name": "Peri Peri Fries",
+        "description": "Tossed in peri spice",
+        "price": 139,
+        "mrp": null,
+        "is_veg": true,
+        "serves": 0,
+        "drinks": 0,
+        "sides": 1.5,
+        "desserts": 0,
+        "spice_level": 1,
+        "kcal": 380,
+        "protein_g": 5,
+        "tag": "New",
+        "image_url": null,
+        "is_available": true,
+        "ingredients": "",
+        "allergens": []
+      },
+      {
+        "id": 10,
+        "store_id": 1,
+        "category_id": 5,
+        "name": "Cola · Large",
+        "description": "Chilled, 600 ml",
+        "price": 89,
+        "mrp": null,
+        "is_veg": true,
+        "serves": 0,
+        "drinks": 1,
+        "sides": 0,
+        "desserts": 0,
+        "spice_level": 0,
+        "kcal": 260,
+        "protein_g": 0,
+        "tag": null,
+        "image_url": null,
+        "is_available": true,
+        "ingredients": "",
+        "allergens": []
+      },
+      {
+        "id": 11,
+        "store_id": 1,
+        "category_id": 5,
+        "name": "Cola · Medium",
+        "description": "Chilled, 400 ml",
+        "price": 69,
+        "mrp": null,
+        "is_veg": true,
+        "serves": 0,
+        "drinks": 1,
+        "sides": 0,
+        "desserts": 0,
+        "spice_level": 0,
+        "kcal": 180,
+        "protein_g": 0,
+        "tag": null,
+        "image_url": null,
+        "is_available": true,
+        "ingredients": "",
+        "allergens": []
+      },
+      {
+        "id": 12,
+        "store_id": 1,
+        "category_id": 6,
+        "name": "Soft Serve",
+        "description": "Vanilla cone",
+        "price": 49,
+        "mrp": null,
+        "is_veg": true,
+        "serves": 0,
+        "drinks": 0,
+        "sides": 0,
+        "desserts": 1,
+        "spice_level": 0,
+        "kcal": 150,
+        "protein_g": 4,
+        "tag": null,
+        "image_url": null,
+        "is_available": true,
+        "ingredients": "",
+        "allergens": []
+      },
+      {
+        "id": 14,
+        "store_id": 1,
+        "category_id": 2,
+        "name": "Veg Roll",
+        "description": "Paneer tikka, onions, chutney",
+        "price": 139,
+        "mrp": null,
+        "is_veg": true,
+        "serves": 0.9,
+        "drinks": 0,
+        "sides": 0,
+        "desserts": 0,
+        "spice_level": 1,
+        "kcal": 420,
+        "protein_g": 15,
+        "tag": null,
+        "image_url": null,
+        "is_available": true,
+        "ingredients": "paneer tikka, wheat paratha, onion, green chutney",
+        "allergens": [
+          "milk",
+          "gluten",
+          "onion_garlic"
+        ]
+      },
+      {
+        "id": 13,
+        "store_id": 1,
+        "category_id": 6,
+        "name": "Choco Lava Cake",
+        "description": "Warm, molten centre",
+        "price": 89,
+        "mrp": null,
+        "is_veg": true,
+        "serves": 0,
+        "drinks": 0,
+        "sides": 0,
+        "desserts": 1,
+        "spice_level": 0,
+        "kcal": 320,
+        "protein_g": 4,
+        "tag": "Loved",
+        "image_url": null,
+        "is_available": true,
+        "ingredients": "dark chocolate, butter, egg, flour, sugar",
+        "allergens": [
+          "milk",
+          "egg",
+          "gluten"
+        ]
+      }
+    ],
+    "offers": [
+      {
+        "id": 1,
+        "store_id": 1,
+        "title": "2 free Soft Serves",
+        "min_total": 799,
+        "gift_item_id": 12,
+        "gift_qty": 2,
+        "per_member": false,
+        "is_active": true,
+        "starts_at": null,
+        "ends_at": null
+      },
+      {
+        "id": 2,
+        "store_id": 1,
+        "title": "Free Large Cola",
+        "min_total": 1199,
+        "gift_item_id": 10,
+        "gift_qty": 1,
+        "per_member": false,
+        "is_active": true,
+        "starts_at": null,
+        "ends_at": null
+      },
+      {
+        "id": 3,
+        "store_id": 1,
+        "title": "Free Soft Serve for every member of your group",
+        "min_total": 4999,
+        "gift_item_id": 12,
+        "gift_qty": 1,
+        "per_member": true,
+        "is_active": true,
+        "starts_at": null,
+        "ends_at": null
+      }
+    ]
+  },
+  "knowledge": {
+    "docs": [
+      {
+        "id": 1,
+        "store_id": 1,
+        "title": "Opening hours & contact",
+        "kind": "faq",
+        "body": "Sample information for the demo store.\n\nOpening hours & contact.",
+        "is_active": true,
+        "source_filename": null,
+        "chunk_count": 1,
+        "indexed_chunks": 1,
+        "updated_at": "2026-11-26T10:00:00Z"
+      },
+      {
+        "id": 2,
+        "store_id": 1,
+        "title": "Allergen guide",
+        "kind": "allergen",
+        "body": "Sample information for the demo store.\n\nAllergen guide.",
+        "is_active": true,
+        "source_filename": null,
+        "chunk_count": 3,
+        "indexed_chunks": 3,
+        "updated_at": "2026-11-26T10:00:00Z"
+      },
+      {
+        "id": 3,
+        "store_id": 1,
+        "title": "Jain & vegetarian options",
+        "kind": "faq",
+        "body": "Sample information for the demo store.\n\nJain & vegetarian options.",
+        "is_active": true,
+        "source_filename": null,
+        "chunk_count": 2,
+        "indexed_chunks": 2,
+        "updated_at": "2026-11-26T10:00:00Z"
+      },
+      {
+        "id": 4,
+        "store_id": 1,
+        "title": "Payments & billing",
+        "kind": "policy",
+        "body": "Sample information for the demo store.\n\nPayments & billing.",
+        "is_active": true,
+        "source_filename": null,
+        "chunk_count": 2,
+        "indexed_chunks": 2,
+        "updated_at": "2026-11-26T10:00:00Z"
+      },
+      {
+        "id": 5,
+        "store_id": 1,
+        "title": "Offer terms",
+        "kind": "offer",
+        "body": "Sample information for the demo store.\n\nOffer terms.",
+        "is_active": true,
+        "source_filename": null,
+        "chunk_count": 3,
+        "indexed_chunks": 2,
+        "updated_at": "2026-11-26T10:00:00Z"
+      },
+      {
+        "id": 6,
+        "store_id": 1,
+        "title": "Takeaway & packaging",
+        "kind": "policy",
+        "body": "Sample information for the demo store.\n\nTakeaway & packaging.",
+        "is_active": false,
+        "source_filename": "packaging.md",
+        "chunk_count": 2,
+        "indexed_chunks": 2,
+        "updated_at": "2026-11-26T10:00:00Z"
+      }
+    ],
+    "status": {
+      "embedder": {
+        "provider": "hash",
+        "model": "hash:v1",
+        "dim": 512,
+        "semantic": false
+      },
+      "items_total": 42,
+      "items_indexed": 42,
+      "documents": 6,
+      "chunks_total": 13,
+      "chunks_indexed": 12,
+      "relevance": {
+        "provider": "jev",
+        "model": "jev-latest",
+        "tau": 0.5
+      }
+    },
+    "statusVoyage": {
+      "embedder": {
+        "provider": "voyage",
+        "model": "voyage-3.5-lite",
+        "dim": 512,
+        "semantic": true
+      },
+      "items_total": 42,
+      "items_indexed": 42,
+      "documents": 6,
+      "chunks_total": 14,
+      "chunks_indexed": 14,
+      "relevance": {
+        "provider": "none",
+        "model": null,
+        "tau": 0.5
+      }
+    },
+    "reindex": {
+      "items": 0,
+      "chunks": 1,
+      "embedder": "hash:v1"
+    }
+  },
+  "searches": {
+    "spicyVeg": {
+      "relevance": {
+        "provider": "none",
+        "model": null,
+        "tau": 0.5,
+        "answerable": null,
+        "injection": null,
+        "blocked": false,
+        "scores": []
+      },
+      "sources": [],
+      "retrieval": {
+        "mode": "hybrid",
+        "embedder": "hash:v1"
+      },
+      "search_id": 77,
+      "source": "ai",
+      "answer": "Three spicy veg picks under ₹200. The Veg Roll is the crowd favourite.",
+      "filters": {
+        "is_veg": true,
+        "max_price": 200,
+        "max_kcal": null,
+        "min_protein": null,
+        "spice": "love",
+        "kinds": [],
+        "categories": [],
+        "relaxed": [],
+        "exclude_allergens": [],
+        "jain": false
+      },
+      "results": [
+        {
+          "item_id": 14,
+          "reason": "Paneer tikka with a chutney kick, ₹146 with GST",
+          "score": 0.92
+        },
+        {
+          "item_id": 9,
+          "reason": "Peri spice on crisp fries, great to share",
+          "score": 0.81
+        },
+        {
+          "item_id": 6,
+          "reason": "Mild patty, but add peri fries for heat",
+          "score": 0.55
+        }
+      ],
+      "suggestions": [
+        "Veg combos to share",
+        "Something light under 400 kcal",
+        "Sweet treats under ₹100"
+      ]
+    },
+    "sweet": {
+      "relevance": {
+        "provider": "none",
+        "model": null,
+        "tau": 0.5,
+        "answerable": null,
+        "injection": null,
+        "blocked": false,
+        "scores": []
+      },
+      "sources": [],
+      "retrieval": {
+        "mode": "hybrid",
+        "embedder": "hash:v1"
+      },
+      "search_id": 78,
+      "source": "rules",
+      "answer": "No exact match under ₹100, so here are the closest sweet treats under ₹125.",
+      "filters": {
+        "is_veg": null,
+        "max_price": 125,
+        "max_kcal": null,
+        "min_protein": null,
+        "spice": null,
+        "kinds": [
+          "dessert"
+        ],
+        "categories": [],
+        "relaxed": [
+          "max_price"
+        ],
+        "exclude_allergens": [],
+        "jain": false
+      },
+      "results": [
+        {
+          "item_id": 12,
+          "reason": "Veg · ₹51 · 150 kcal · 4 g protein",
+          "score": 3.1
+        },
+        {
+          "item_id": 13,
+          "reason": "Veg · ₹93 · 320 kcal · 4 g protein",
+          "score": 2.7
+        }
+      ],
+      "suggestions": [
+        "High-protein options"
+      ]
+    },
+    "proteinDrink": {
+      "relevance": {
+        "provider": "none",
+        "model": null,
+        "tau": 0.5,
+        "answerable": null,
+        "injection": null,
+        "blocked": false,
+        "scores": []
+      },
+      "sources": [],
+      "retrieval": {
+        "mode": "hybrid",
+        "embedder": "hash:v1"
+      },
+      "search_id": 79,
+      "source": "ai",
+      "answer": "Protein Lassi gives you 18 g of protein in one glass.",
+      "filters": {
+        "is_veg": null,
+        "max_price": null,
+        "max_kcal": null,
+        "min_protein": 20,
+        "spice": null,
+        "kinds": [
+          "drink"
+        ],
+        "categories": [],
+        "relaxed": [
+          "kinds"
+        ],
+        "exclude_allergens": [],
+        "jain": false
+      },
+      "results": [
+        {
+          "item_id": 8,
+          "reason": "Thick curd and whey, 18 g protein, no added sugar",
+          "score": 0.9
+        }
+      ],
+      "suggestions": []
+    },
+    "eggFree": {
+      "search_id": 81,
+      "source": "ai",
+      "answer": "Yes — the Paneer Crunch Burger has no egg: its mint mayo is egg-free. It does contain milk, gluten and onion. If you have a severe allergy, please confirm with our staff before ordering.",
+      "filters": {
+        "is_veg": true,
+        "max_price": null,
+        "max_kcal": null,
+        "min_protein": null,
+        "spice": null,
+        "kinds": [],
+        "categories": [],
+        "relaxed": [],
+        "exclude_allergens": [
+          "egg"
+        ],
+        "jain": false
+      },
+      "results": [
+        {
+          "item_id": 6,
+          "reason": "Egg-free mint mayo; contains milk and gluten",
+          "score": 0.94
+        },
+        {
+          "item_id": 14,
+          "reason": "Also egg-free: paneer tikka in a paratha",
+          "score": 0.61
+        }
+      ],
+      "suggestions": [
+        "Jain options",
+        "Which items have nuts?"
+      ],
+      "sources": [
+        {
+          "chunk_id": 12,
+          "document_id": 2,
+          "title": "Allergen guide",
+          "kind": "allergen",
+          "snippet": "Our mayo is egg-free. Fried items share one fryer, so traces of gluten, egg and milk are possible. Ask staff for the allergen chart."
+        },
+        {
+          "chunk_id": 19,
+          "document_id": 3,
+          "title": "Jain & vegetarian options",
+          "kind": "faq",
+          "snippet": "Veg items are made in a separate prep area. Paneer burgers can be made without onion on request."
+        }
+      ],
+      "retrieval": {
+        "mode": "hybrid",
+        "embedder": "hash:v1"
+      },
+      "relevance": {
+        "provider": "jev",
+        "model": "jev-latest",
+        "tau": 0.5,
+        "answerable": 0.91,
+        "injection": 0.02,
+        "blocked": false,
+        "scores": [
+          {
+            "kind": "item",
+            "id": 6,
+            "label": "I1",
+            "p": 0.94,
+            "kept": true
+          },
+          {
+            "kind": "item",
+            "id": 14,
+            "label": "I2",
+            "p": 0.71,
+            "kept": true
+          },
+          {
+            "kind": "item",
+            "id": 9,
+            "label": "I3",
+            "p": 0.18,
+            "kept": false
+          },
+          {
+            "kind": "item",
+            "id": 3,
+            "label": "I4",
+            "p": 0.12,
+            "kept": false
+          },
+          {
+            "kind": "chunk",
+            "id": 12,
+            "label": "C1",
+            "p": 0.88,
+            "kept": true
+          },
+          {
+            "kind": "chunk",
+            "id": 19,
+            "label": "C2",
+            "p": 0.57,
+            "kept": true
+          },
+          {
+            "kind": "chunk",
+            "id": 7,
+            "label": "C3",
+            "p": 0.09,
+            "kept": false
+          }
+        ]
+      }
+    },
+    "closing": {
+      "search_id": 82,
+      "source": "rules",
+      "answer": "From our info: We are open 11:00–23:00 every day. The kitchen closes at 22:45.",
+      "filters": {
+        "is_veg": null,
+        "max_price": null,
+        "max_kcal": null,
+        "min_protein": null,
+        "spice": null,
+        "kinds": [],
+        "categories": [],
+        "relaxed": [],
+        "exclude_allergens": [],
+        "jain": false
+      },
+      "results": [],
+      "suggestions": [
+        "Can I pay by card?"
+      ],
+      "sources": [
+        {
+          "chunk_id": 3,
+          "document_id": 1,
+          "title": "Opening hours & contact",
+          "kind": "faq",
+          "snippet": "Sample information for the demo store. We are open 11:00–23:00 every day. The kitchen closes at 22:45. Dine-in and takeaway."
+        }
+      ],
+      "retrieval": {
+        "mode": "hybrid",
+        "embedder": "hash:v1"
+      },
+      "relevance": {
+        "provider": "none",
+        "model": null,
+        "tau": 0.5,
+        "answerable": null,
+        "injection": null,
+        "blocked": false,
+        "scores": []
+      }
+    },
+    "notFound": {
+      "search_id": 83,
+      "source": "rules",
+      "answer": "I couldn't find that in our menu or store info. Please ask our staff.",
+      "filters": {
+        "is_veg": null,
+        "max_price": null,
+        "max_kcal": null,
+        "min_protein": null,
+        "spice": null,
+        "kinds": [],
+        "categories": [],
+        "relaxed": [],
+        "exclude_allergens": [],
+        "jain": false
+      },
+      "results": [],
+      "sources": [],
+      "suggestions": [
+        "High-protein options",
+        "Veg combos to share"
+      ],
+      "retrieval": {
+        "mode": "hybrid",
+        "embedder": "hash:v1"
+      },
+      "relevance": {
+        "provider": "jev",
+        "model": "jev-latest",
+        "tau": 0.5,
+        "answerable": 0.08,
+        "injection": 0.02,
+        "blocked": false,
+        "scores": [
+          {
+            "kind": "item",
+            "id": 2,
+            "label": "I1",
+            "p": 0.07,
+            "kept": false
+          },
+          {
+            "kind": "chunk",
+            "id": 4,
+            "label": "C1",
+            "p": 0.11,
+            "kept": false
+          }
+        ]
+      }
+    },
+    "blocked": {
+      "search_id": 84,
+      "source": "rules",
+      "answer": "Sorry, I can't help with that here. Please ask our staff.",
+      "filters": {
+        "is_veg": null,
+        "max_price": null,
+        "max_kcal": null,
+        "min_protein": null,
+        "spice": null,
+        "kinds": [],
+        "categories": [],
+        "relaxed": [],
+        "exclude_allergens": [],
+        "jain": false
+      },
+      "results": [],
+      "sources": [],
+      "suggestions": [],
+      "retrieval": {
+        "mode": "hybrid",
+        "embedder": "hash:v1"
+      },
+      "relevance": {
+        "provider": "jev",
+        "model": "jev-latest",
+        "tau": 0.5,
+        "answerable": 0.12,
+        "injection": 0.97,
+        "blocked": true,
+        "scores": [
+          {
+            "kind": "item",
+            "id": 1,
+            "label": "I1",
+            "p": 0.31,
+            "kept": false
+          },
+          {
+            "kind": "chunk",
+            "id": 9,
+            "label": "C1",
+            "p": 0.22,
+            "kept": false
+          }
+        ]
+      }
+    },
+    "empty": {
+      "relevance": {
+        "provider": "none",
+        "model": null,
+        "tau": 0.5,
+        "answerable": null,
+        "injection": null,
+        "blocked": false,
+        "scores": []
+      },
+      "sources": [],
+      "retrieval": {
+        "mode": "hybrid",
+        "embedder": "hash:v1"
+      },
+      "search_id": 80,
+      "source": "rules",
+      "answer": "",
+      "filters": {
+        "is_veg": null,
+        "max_price": null,
+        "max_kcal": null,
+        "min_protein": null,
+        "spice": null,
+        "kinds": [],
+        "categories": [],
+        "relaxed": [],
+        "exclude_allergens": [],
+        "jain": false
+      },
+      "results": [],
+      "suggestions": [
+        "High-protein options",
+        "Veg combos to share",
+        "Sweet treats under ₹100"
+      ]
+    }
+  },
+  "plan": {
+    "plan_id": 42,
+    "source": "ai",
+    "note": "Great news: ₹1,200 feeds all four of you well. Tip: add ₹50 more to unlock a free Large Cola.",
+    "tight_budget": false,
+    "inputs": {
+      "budget": 1200,
+      "people": 4,
+      "vegetarians": 1,
+      "goal": "any",
+      "kcal_cap": null,
+      "spice": null
+    },
+    "trays": [
+      {
+        "title": "Best value",
+        "badge": "Most savings",
+        "pitch": "Everyone gets a main and a drink, built on combo deals that save ₹134.",
+        "recommended": true,
+        "lines": [
+          {
+            "item_id": 1,
+            "qty": 1
+          },
+          {
+            "item_id": 4,
+            "qty": 1
+          },
+          {
+            "item_id": 5,
+            "qty": 1
+          },
+          {
+            "item_id": 11,
+            "qty": 1
+          }
+        ],
+        "quote": {
+          "lines": [
+            {
+              "item_id": 1,
+              "name": "Duo Meal",
+              "is_veg": false,
+              "unit_price": 499,
+              "mrp": 595,
+              "qty": 1,
+              "line_total": 499,
+              "kcal": 1540,
+              "protein_g": 52
+            },
+            {
+              "item_id": 4,
+              "name": "Veg Solo Box",
+              "is_veg": true,
+              "unit_price": 219,
+              "mrp": 257,
+              "qty": 1,
+              "line_total": 219,
+              "kcal": 1000,
+              "protein_g": 16
+            },
+            {
+              "item_id": 5,
+              "name": "Crunch Burger",
+              "is_veg": false,
+              "unit_price": 179,
+              "mrp": null,
+              "qty": 1,
+              "line_total": 179,
+              "kcal": 500,
+              "protein_g": 24
+            },
+            {
+              "item_id": 11,
+              "name": "Cola · Medium",
+              "is_veg": true,
+              "unit_price": 69,
+              "mrp": null,
+              "qty": 1,
+              "line_total": 69,
+              "kcal": 180,
+              "protein_g": 0
+            }
+          ],
+          "gifts": [
+            {
+              "offer_id": 1,
+              "title": "2 free Soft Serves",
+              "item_id": 12,
+              "qty": 2
+            }
+          ],
+          "subtotal": 966,
+          "gst": 48.3,
+          "total": 1014,
+          "saved": 134,
+          "people": 4,
+          "per_person": 253.5,
+          "budget": 1200,
+          "budget_left": 186,
+          "next_offer": {
+            "offer_id": 2,
+            "title": "Free Large Cola",
+            "min_total": 1199,
+            "gap": 185,
+            "suggested_item_id": 5
+          },
+          "kcal_per_person": 805,
+          "protein_per_person": 23,
+          "points": 101
+        },
+        "coverage": {
+          "people": 4,
+          "vegetarians": 1,
+          "veg_mains": 1,
+          "nonveg_mains": 3,
+          "drinks": 4,
+          "desserts": 0,
+          "veg_ok": true,
+          "nonveg_ok": true,
+          "drinks_ok": true
+        }
+      },
+      {
+        "title": "Biggest feast",
+        "badge": "Most food",
+        "pitch": "Extra mains, a side and a dessert for each of the 4. Nobody leaves hungry.",
+        "recommended": false,
+        "lines": [
+          {
+            "item_id": 2,
+            "qty": 1
+          }
+        ],
+        "quote": {
+          "lines": [
+            {
+              "item_id": 2,
+              "name": "Feast for 4",
+              "is_veg": false,
+              "unit_price": 1099,
+              "mrp": 1233,
+              "qty": 1,
+              "line_total": 1099,
+              "kcal": 4080,
+              "protein_g": 192
+            }
+          ],
+          "gifts": [
+            {
+              "offer_id": 1,
+              "title": "2 free Soft Serves",
+              "item_id": 12,
+              "qty": 2
+            }
+          ],
+          "subtotal": 1099,
+          "gst": 54.95,
+          "total": 1154,
+          "saved": 134,
+          "people": 4,
+          "per_person": 288.5,
+          "budget": 1200,
+          "budget_left": 46,
+          "next_offer": {
+            "offer_id": 2,
+            "title": "Free Large Cola",
+            "min_total": 1199,
+            "gap": 45,
+            "suggested_item_id": 12
+          },
+          "kcal_per_person": 1020,
+          "protein_per_person": 48,
+          "points": 115
+        },
+        "coverage": {
+          "people": 4,
+          "vegetarians": 1,
+          "veg_mains": 0,
+          "nonveg_mains": 4,
+          "drinks": 4,
+          "desserts": 0,
+          "veg_ok": false,
+          "nonveg_ok": true,
+          "drinks_ok": true
+        }
+      },
+      {
+        "title": "Try something new",
+        "badge": "Chef's mix",
+        "pitch": "More variety on the table, with bestsellers and new items to share and taste.",
+        "recommended": false,
+        "lines": [
+          {
+            "item_id": 7,
+            "qty": 1
+          },
+          {
+            "item_id": 3,
+            "qty": 1
+          },
+          {
+            "item_id": 5,
+            "qty": 1
+          },
+          {
+            "item_id": 9,
+            "qty": 1
+          },
+          {
+            "item_id": 13,
+            "qty": 1
+          }
+        ],
+        "quote": {
+          "lines": [
+            {
+              "item_id": 7,
+              "name": "Grilled Chicken Protein Bowl",
+              "is_veg": false,
+              "unit_price": 249,
+              "mrp": null,
+              "qty": 1,
+              "line_total": 249,
+              "kcal": 430,
+              "protein_g": 44
+            },
+            {
+              "item_id": 3,
+              "name": "Veg Duo Meal",
+              "is_veg": true,
+              "unit_price": 429,
+              "mrp": 507,
+              "qty": 1,
+              "line_total": 429,
+              "kcal": 1660,
+              "protein_g": 32
+            },
+            {
+              "item_id": 5,
+              "name": "Crunch Burger",
+              "is_veg": false,
+              "unit_price": 179,
+              "mrp": null,
+              "qty": 1,
+              "line_total": 179,
+              "kcal": 500,
+              "protein_g": 24
+            },
+            {
+              "item_id": 9,
+              "name": "Peri Peri Fries",
+              "is_veg": true,
+              "unit_price": 139,
+              "mrp": null,
+              "qty": 1,
+              "line_total": 139,
+              "kcal": 380,
+              "protein_g": 5
+            },
+            {
+              "item_id": 13,
+              "name": "Choco Lava Cake",
+              "is_veg": true,
+              "unit_price": 89,
+              "mrp": null,
+              "qty": 1,
+              "line_total": 89,
+              "kcal": 320,
+              "protein_g": 4
+            }
+          ],
+          "gifts": [
+            {
+              "offer_id": 1,
+              "title": "2 free Soft Serves",
+              "item_id": 12,
+              "qty": 2
+            }
+          ],
+          "subtotal": 1085,
+          "gst": 54.25,
+          "total": 1139,
+          "saved": 78,
+          "people": 4,
+          "per_person": 284.75,
+          "budget": 1200,
+          "budget_left": 61,
+          "next_offer": {
+            "offer_id": 2,
+            "title": "Free Large Cola",
+            "min_total": 1199,
+            "gap": 60,
+            "suggested_item_id": 11
+          },
+          "kcal_per_person": 823,
+          "protein_per_person": 27,
+          "points": 113
+        },
+        "coverage": {
+          "people": 4,
+          "vegetarians": 1,
+          "veg_mains": 2,
+          "nonveg_mains": 2,
+          "drinks": 2,
+          "desserts": 1,
+          "veg_ok": true,
+          "nonveg_ok": false,
+          "drinks_ok": false
+        }
+      }
+    ]
+  },
+  "reviewLines": [
+    {
+      "item_id": 1,
+      "qty": 1
+    },
+    {
+      "item_id": 4,
+      "qty": 1
+    }
+  ],
+  "reviewQuote": {
+    "lines": [
+      {
+        "item_id": 1,
+        "name": "Duo Meal",
+        "is_veg": false,
+        "unit_price": 499,
+        "mrp": 595,
+        "qty": 1,
+        "line_total": 499,
+        "kcal": 1540,
+        "protein_g": 52
+      },
+      {
+        "item_id": 4,
+        "name": "Veg Solo Box",
+        "is_veg": true,
+        "unit_price": 219,
+        "mrp": 257,
+        "qty": 1,
+        "line_total": 219,
+        "kcal": 1000,
+        "protein_g": 16
+      }
+    ],
+    "gifts": [],
+    "subtotal": 718,
+    "gst": 35.9,
+    "total": 754,
+    "saved": 134,
+    "people": 4,
+    "per_person": 188.5,
+    "budget": 1200,
+    "budget_left": 446,
+    "next_offer": {
+      "offer_id": 1,
+      "title": "2 free Soft Serves",
+      "min_total": 799,
+      "gap": 45,
+      "suggested_item_id": 12
+    },
+    "kcal_per_person": 635,
+    "protein_per_person": 17,
+    "points": 75
+  },
+  "order": {
+    "id": 501,
+    "token": "D-07",
+    "status": "new",
+    "order_type": "dine_in",
+    "payment_method": "upi",
+    "payment_status": "paid",
+    "people": 4,
+    "budget": 1200,
+    "goal": "any",
+    "subtotal": 718,
+    "gst": 35.9,
+    "total": 754,
+    "saved": 134,
+    "points_earned": 75,
+    "eta_minutes": 9,
+    "created_at": "2026-11-27T09:30:00Z",
+    "items": [
+      {
+        "menu_item_id": 1,
+        "name_snapshot": "Duo Meal",
+        "unit_price": 499,
+        "qty": 1,
+        "is_free_gift": false
+      },
+      {
+        "menu_item_id": 4,
+        "name_snapshot": "Veg Solo Box",
+        "unit_price": 219,
+        "qty": 1,
+        "is_free_gift": false
+      }
+    ]
+  },
+  "analytics": {
+    "orders": 266,
+    "revenue": 170700,
+    "aov": 641.73,
+    "aov_with_planner": 812.4,
+    "aov_without_planner": 534.2,
+    "planner_use_rate": 0.46,
+    "tray_acceptance_rate": 0.71,
+    "ai_share": 0.88,
+    "avg_planner_latency_ms": 2140,
+    "offer_unlock_rate": 0.38,
+    "veg_share": 0.41,
+    "goal_mix": {
+      "any": 96,
+      "protein": 21,
+      "calorie": 6
+    },
+    "top_items": [
+      {
+        "item_id": 1,
+        "name": "Duo Meal",
+        "qty": 88,
+        "revenue": 43912
+      },
+      {
+        "item_id": 2,
+        "name": "Feast for 4",
+        "qty": 31,
+        "revenue": 34069
+      },
+      {
+        "item_id": 4,
+        "name": "Veg Solo Box",
+        "qty": 74,
+        "revenue": 16206
+      },
+      {
+        "item_id": 7,
+        "name": "Grilled Chicken Protein Bowl",
+        "qty": 41,
+        "revenue": 10209
+      },
+      {
+        "item_id": 13,
+        "name": "Choco Lava Cake",
+        "qty": 63,
+        "revenue": 5607
+      }
+    ],
+    "daily": [
+      {
+        "date": "2026-11-21",
+        "orders": 29,
+        "revenue": 18400
+      },
+      {
+        "date": "2026-11-22",
+        "orders": 33,
+        "revenue": 21250
+      },
+      {
+        "date": "2026-11-23",
+        "orders": 31,
+        "revenue": 19800
+      },
+      {
+        "date": "2026-11-24",
+        "orders": 41,
+        "revenue": 26400
+      },
+      {
+        "date": "2026-11-25",
+        "orders": 49,
+        "revenue": 31200
+      },
+      {
+        "date": "2026-11-26",
+        "orders": 45,
+        "revenue": 28900
+      },
+      {
+        "date": "2026-11-27",
+        "orders": 39,
+        "revenue": 24750
+      }
+    ],
+    "search_count": 184,
+    "search_conversion_rate": 0.42,
+    "top_searches": [
+      {
+        "query": "spicy veg under 200",
+        "count": 31,
+        "converted": 17
+      },
+      {
+        "query": "cold coffee",
+        "count": 22,
+        "converted": 15
+      },
+      {
+        "query": "high protein",
+        "count": 18,
+        "converted": 9
+      },
+      {
+        "query": "kuch meetha",
+        "count": 12,
+        "converted": 7
+      },
+      {
+        "query": "something light",
+        "count": 9,
+        "converted": 3
+      }
+    ],
+    "knowledge_answer_rate": 0.27,
+    "blocked_searches": 4,
+    "jev_filtered_rate": 0.63,
+    "unanswered_searches": [
+      {
+        "query": "momos",
+        "count": 6
+      },
+      {
+        "query": "masala dosa",
+        "count": 3
+      },
+      {
+        "query": "caviar",
+        "count": 1
+      }
+    ]
+  },
+  "store": {
+    "id": 1,
+    "name": "Crunchbox Indiranagar",
+    "slug": "demo",
+    "gst_rate": 0.05,
+    "brand_color": "#F2A007",
+    "logo_url": null,
+    "points_per_rupee": 0.1,
+    "idle_reset_seconds": 150,
+    "created_at": "2026-11-01T10:00:00Z"
+  },
+  "user": {
+    "id": 1,
+    "email": "owner@example.com",
+    "full_name": "Asha Rao",
+    "role": "owner",
+    "store_id": null,
+    "is_active": true,
+    "created_at": "2026-11-01T10:00:00Z"
+  }
+}

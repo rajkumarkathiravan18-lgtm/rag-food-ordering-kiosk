@@ -7,7 +7,7 @@ import type { Step } from '../../context/kioskReducer';
 import { useFocusOnMount } from '../../hooks/useFocusOnMount';
 import { useKioskNav } from '../../hooks/useKioskNav';
 import { useRunPlan } from '../../hooks/useRunPlan';
-import { goalText } from '../../lib/kiosk';
+import { goalText, guardrailsOf, piiRedacted, PII_LINE } from '../../lib/kiosk';
 import { rs } from '../../lib/utils';
 import { kioskService } from '../../services/kiosk';
 import type { Tray } from '../../types';
@@ -76,6 +76,7 @@ export function TraysPage() {
         {plan && !loading && plan.note && (
           <div className="note"><b>{plan.source === 'ai' ? 'AI' : 'TIP'}</b><span>{plan.note}</span></div>
         )}
+        {plan && !loading && piiRedacted(guardrailsOf(plan)) && <p className="jev-line !mt-0" data-testid="pii-line">{PII_LINE}</p>}
         {plan && !loading && plan.tight_budget && (
           <div className="note">
             <b>NOTE</b>

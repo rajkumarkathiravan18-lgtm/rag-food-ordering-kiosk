@@ -1,4 +1,5 @@
 import { useMemo, useRef, useState, type FormEvent } from 'react';
+import { GuardrailPills } from '../../components/admin/GuardrailPills';
 import { BlockedBanner, RelevanceView, relevanceFilterLine } from '../../components/admin/RelevanceView';
 import { StoreTabs } from '../../components/admin/StoreTabs';
 import { KnowledgeSources } from '../../components/kiosk/KnowledgeSources';
@@ -12,7 +13,7 @@ import { Switch } from '../../components/ui/Switch';
 import {
   useAssistantPreview, useDeleteKbDoc, useItems, useKnowledgeDocs, useKnowledgeStatus, useReindex, useSaveKbDoc, useUploadKbDoc,
 } from '../../hooks/useAdmin';
-import { KB_KINDS, KB_KIND_LABEL } from '../../lib/kiosk';
+import { guardrailsOf, KB_KINDS, KB_KIND_LABEL } from '../../lib/kiosk';
 import { useStoreId } from '../../lib/useStoreId';
 import { errorInfo, errorMessage } from '../../services/api';
 import type { KbDocumentOut, KbKind, KnowledgeStatus } from '../../types';
@@ -267,8 +268,9 @@ export function KnowledgePage() {
         {preview.isError && <ErrorNote error={preview.error} />}
         {p && (
           <div className="grid gap-3" aria-live="polite">
-            {p.relevance?.blocked && <BlockedBanner />}
+            {(p.relevance?.blocked || guardrailsOf(p).blocked) && <BlockedBanner />}
             <div className="note"><b>{p.source === 'ai' ? 'AI' : 'TIP'}</b><span>{p.answer || 'No answer text.'}</span></div>
+            <GuardrailPills guardrails={guardrailsOf(p)} />
             <p className="num text-xs text-muted" data-testid="retrieval">{`Retrieval: ${p.retrieval?.mode ?? 'keyword'} · ${p.retrieval?.embedder ?? '—'}`}</p>
             <div className="grid gap-1">
               <span className="eyebrow">Items</span>

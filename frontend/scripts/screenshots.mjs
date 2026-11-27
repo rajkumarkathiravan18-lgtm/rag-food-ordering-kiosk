@@ -54,7 +54,7 @@ async function mockApi(page) {
     if (m === 'POST' && path === '/stores/1/assistant/preview') {
       const { query } = req.postDataJSON();
       const S = fx.searches;
-      return json({ ...(/ignore/i.test(query) ? S.blocked : /card/i.test(query) ? S.closing : S.eggFree), search_id: 0 });
+      return json({ ...(/call me/i.test(query) ? S.pii : /ignore/i.test(query) ? S.blocked : /card/i.test(query) ? S.closing : S.eggFree), search_id: 0 });
     }
     return json({ detail: `No mock for ${m} ${path}`, code: 'NOT_MOCKED' }, 404);
   });

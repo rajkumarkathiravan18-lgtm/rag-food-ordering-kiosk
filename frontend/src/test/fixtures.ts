@@ -3,7 +3,7 @@ import type { Analytics, CartLine, KioskConfig, KbDocumentOut, KnowledgeStatus, 
 
 export const fixtures = raw as unknown as {
   config: KioskConfig;
-  searches: { spicyVeg: SearchResponse; sweet: SearchResponse; proteinDrink: SearchResponse; eggFree: SearchResponse; closing: SearchResponse; notFound: SearchResponse; blocked: SearchResponse; empty: SearchResponse };
+  searches: { spicyVeg: SearchResponse; sweet: SearchResponse; proteinDrink: SearchResponse; eggFree: SearchResponse; closing: SearchResponse; notFound: SearchResponse; blocked: SearchResponse; pii: SearchResponse; guardBlocked: SearchResponse; empty: SearchResponse };
   knowledge: { docs: KbDocumentOut[]; status: KnowledgeStatus; statusVoyage: KnowledgeStatus; reindex: ReindexResult };
   plan: PlanResponse;
   reviewLines: CartLine[];

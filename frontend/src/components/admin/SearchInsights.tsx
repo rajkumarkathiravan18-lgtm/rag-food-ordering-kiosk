@@ -11,7 +11,7 @@ export function SearchInsights({ a }: { a: Analytics }) {
   return (
     <GlassCard hover={false} className="grid gap-4" data-testid="search-insights">
       <h2 className="text-xl">What customers asked for</h2>
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-5">
+      <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
         <div className="grid rounded-xl bg-sunk p-3">
           <span className="eyebrow">Searches</span>
           <b className="font-display text-2xl font-extrabold">{count.toLocaleString('en-IN')}</b>
@@ -32,6 +32,16 @@ export function SearchInsights({ a }: { a: Analytics }) {
           <span className="eyebrow">Results filtered by Jev</span>
           <b className="font-display text-2xl font-extrabold">{count ? pct(a.jev_filtered_rate ?? 0) : '—'}</b>
         </div>
+        {([
+          ['Blocked by guardrails', a.guardrail_blocked],
+          ['Personal details removed', a.pii_redacted],
+          ['Answers corrected', a.output_corrections],
+        ] as [string, number | undefined][]).map(([label, n]) => (
+          <div key={label} className="grid rounded-xl bg-sunk p-3">
+            <span className="eyebrow">{label}</span>
+            <b className="font-display text-2xl font-extrabold">{(n ?? 0).toLocaleString('en-IN')}</b>
+          </div>
+        ))}
       </div>
       <div className="grid gap-4 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
         <div className="grid content-start gap-2">

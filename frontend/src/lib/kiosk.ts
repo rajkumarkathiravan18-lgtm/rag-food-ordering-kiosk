@@ -1,4 +1,4 @@
-import type { Allergen, Gift, KbKind, KioskConfig, MenuItemOut, NextOffer, OfferOut, SearchFilters } from '../types';
+import type { Allergen, Gift, GuardrailFlag, Guardrails, KbKind, KioskConfig, MenuItemOut, NextOffer, OfferOut, SearchFilters } from '../types';
 
 /** Tag shown on menu art: the item's own tag, else the prototype's auto "High protein" rule. */
 export function displayTag(m: MenuItemOut): string | null {
@@ -104,3 +104,30 @@ export function filterChips(f: SearchFilters): FilterChip[] {
   if (kindsRelaxed) chips.push({ label: 'Other kinds included', relaxed: true });
   return chips;
 }
+
+/* ---------- Guardrails ---------- */
+export const NO_GUARDRAILS: Guardrails = { input: [], output: [], blocked: false };
+/** Older backends may not send `guardrails`; treat missing as "nothing fired". */
+export function guardrailsOf(x: { guardrails?: Guardrails | null } | null | undefined): Guardrails {
+  const g = x?.guardrails;
+  return { input: g?.input ?? [], output: g?.output ?? [], blocked: g?.blocked ?? false };
+}
+export const piiRedacted = (g: Guardrails): boolean => g.input.includes('pii_redacted');
+export const PII_LINE = 'We removed personal details (like phone numbers) from your question.';
+
+export type GuardrailTone = 'bad' | 'warn' | 'neutral';
+export const GUARDRAIL_LABEL: Record<GuardrailFlag | 'none', string> = {
+  pii_redacted: 'Personal details removed',
+  injection_pattern: 'Blocked: prompt injection',
+  abusive: 'Blocked: abusive language',
+  ungrounded_price: 'Fixed: price not on menu',
+  false_allergen_claim: 'Fixed: wrong allergen claim',
+  ungrounded_item: 'Fixed: item not retrieved',
+  output_sanitised: 'Cleaned up answer',
+  none: 'All checks passed',
+};
+export const GUARDRAIL_TONE: Record<GuardrailFlag | 'none', GuardrailTone> = {
+  pii_redacted: 'neutral', injection_pattern: 'bad', abusive: 'bad',
+  ungrounded_price: 'warn', false_allergen_claim: 'warn', ungrounded_item: 'warn',
+  output_sanitised: 'neutral', none: 'neutral',
+};

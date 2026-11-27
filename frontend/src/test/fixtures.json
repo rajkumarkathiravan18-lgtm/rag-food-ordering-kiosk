@@ -786,6 +786,121 @@
             "kept": false
           }
         ]
+      },
+      "guardrails": {
+        "input": [],
+        "output": [],
+        "blocked": false
+      }
+    },
+    "pii": {
+      "search_id": 85,
+      "source": "rules",
+      "answer": "The Paneer Crunch Burger is ₹169 and has no egg. If you have a severe allergy, please confirm with our staff before ordering.",
+      "filters": {
+        "is_veg": true,
+        "max_price": null,
+        "max_kcal": null,
+        "min_protein": null,
+        "spice": null,
+        "kinds": [],
+        "categories": [],
+        "relaxed": [],
+        "exclude_allergens": [
+          "egg"
+        ],
+        "jain": false
+      },
+      "results": [
+        {
+          "item_id": 6,
+          "reason": "Egg-free mint mayo; contains milk and gluten",
+          "score": 0.94
+        }
+      ],
+      "suggestions": [
+        "Jain options"
+      ],
+      "sources": [],
+      "retrieval": {
+        "mode": "hybrid",
+        "embedder": "hash:v1"
+      },
+      "relevance": {
+        "provider": "jev",
+        "model": "jev-latest",
+        "tau": 0.5,
+        "answerable": 0.91,
+        "injection": 0.02,
+        "blocked": false,
+        "scores": [
+          {
+            "kind": "item",
+            "id": 6,
+            "label": "I1",
+            "p": 0.93,
+            "kept": true
+          },
+          {
+            "kind": "item",
+            "id": 9,
+            "label": "I2",
+            "p": 0.14,
+            "kept": false
+          }
+        ]
+      },
+      "guardrails": {
+        "input": [
+          "pii_redacted"
+        ],
+        "output": [
+          "ungrounded_price",
+          "false_allergen_claim",
+          "output_sanitised"
+        ],
+        "blocked": false
+      }
+    },
+    "guardBlocked": {
+      "search_id": 86,
+      "source": "rules",
+      "answer": "Sorry, I can't help with that here. Please ask our staff.",
+      "filters": {
+        "is_veg": null,
+        "max_price": null,
+        "max_kcal": null,
+        "min_protein": null,
+        "spice": null,
+        "kinds": [],
+        "categories": [],
+        "relaxed": [],
+        "exclude_allergens": [],
+        "jain": false
+      },
+      "results": [],
+      "sources": [],
+      "suggestions": [],
+      "retrieval": {
+        "mode": "hybrid",
+        "embedder": "hash:v1"
+      },
+      "relevance": {
+        "provider": "none",
+        "model": null,
+        "tau": 0.5,
+        "answerable": null,
+        "injection": null,
+        "blocked": false,
+        "scores": []
+      },
+      "guardrails": {
+        "input": [
+          "injection_pattern",
+          "abusive"
+        ],
+        "output": [],
+        "blocked": true
       }
     },
     "closing": {
@@ -969,6 +1084,11 @@
     }
   },
   "plan": {
+    "guardrails": {
+      "input": [],
+      "output": [],
+      "blocked": false
+    },
     "plan_id": 42,
     "source": "ai",
     "note": "Great news: ₹1,200 feeds all four of you well. Tip: add ₹50 more to unlock a free Large Cola.",
@@ -1488,6 +1608,9 @@
     "knowledge_answer_rate": 0.27,
     "blocked_searches": 4,
     "jev_filtered_rate": 0.63,
+    "guardrail_blocked": 3,
+    "pii_redacted": 11,
+    "output_corrections": 5,
     "unanswered_searches": [
       {
         "query": "momos",

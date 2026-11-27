@@ -1,7 +1,7 @@
 import { motion, useReducedMotion } from 'framer-motion';
 import { useEffect, useRef, type ReactNode } from 'react';
 import type { MenuSearchState } from '../../hooks/useMenuSearch';
-import { filterChips } from '../../lib/kiosk';
+import { guardrailsOf, piiRedacted, PII_LINE, filterChips } from '../../lib/kiosk';
 import { KnowledgeSources } from './KnowledgeSources';
 import { cn } from '../../lib/utils';
 import type { Allergen, SearchFilters, SearchResult } from '../../types';
@@ -43,7 +43,8 @@ export function AnswerPanel({ search, results, renderResult, onSuggestion, onRet
   const answerOnly = !!data && data.results.length === 0 && sources.length > 0;
   const rel = data?.relevance;
   // Jev's gates (blocked / not found) come back as a normal answer: no duplicate "couldn't find" heading.
-  const gated = !!data && !!rel && (rel.blocked || (rel.provider === 'jev' && data.results.length === 0 && sources.length === 0));
+  const guards = guardrailsOf(data);
+  const gated = !!data && (guards.blocked || (!!rel && (rel.blocked || (rel.provider === 'jev' && data.results.length === 0 && sources.length === 0))));
 
   useEffect(() => {
     if (data) h.current?.focus({ preventScroll: true });
@@ -80,6 +81,7 @@ export function AnswerPanel({ search, results, renderResult, onSuggestion, onRet
             <div className="note"><b>{data.source === 'ai' ? 'AI' : 'TIP'}</b><span>{data.answer}</span></div>
           )}
           {rel?.provider === 'jev' && <p className="jev-line">Checked for relevance by Jev</p>}
+          {piiRedacted(guards) && <p className="jev-line" data-testid="pii-line">{PII_LINE}</p>}
           <KnowledgeSources sources={sources} />
           {!answerOnly && !gated && (() => {
             const chips = filterChips(data.filters);

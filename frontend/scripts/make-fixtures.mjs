@@ -66,6 +66,7 @@ function coverage(lines, people = 4, veg = 1) {
 }
 const tray = (title, badge, pitch, recommended, lines) => ({ title, badge, pitch, recommended, lines, quote: quote(lines), coverage: coverage(lines) });
 const plan = {
+  guardrails: { input: [], output: [], blocked: false },
   plan_id: 42, source: 'ai', note: 'Great news: ₹1,200 feeds all four of you well. Tip: add ₹50 more to unlock a free Large Cola.', tight_budget: false,
   inputs: { budget: 1200, people: 4, vegetarians: 1, goal: 'any', kcal_cap: null, spice: null },
   trays: [
@@ -108,6 +109,9 @@ const analytics = {
   knowledge_answer_rate: 0.27,
   blocked_searches: 4,
   jev_filtered_rate: 0.63,
+  guardrail_blocked: 3,
+  pii_redacted: 11,
+  output_corrections: 5,
   unanswered_searches: [
     { query: 'momos', count: 6 },
     { query: 'masala dosa', count: 3 },
@@ -166,6 +170,22 @@ const searches = {
     ],
     retrieval: hybrid,
     relevance: jev(eggScores),
+    guardrails: { input: [], output: [], blocked: false },
+  },
+  // Guardrails: phone number removed from the question; LLM answer had a wrong price and was fixed.
+  pii: {
+    search_id: 85, source: 'rules',
+    answer: 'The Paneer Crunch Burger is ₹169 and has no egg. If you have a severe allergy, please confirm with our staff before ordering.',
+    filters: { ...noFilters, is_veg: true, exclude_allergens: ['egg'] },
+    results: [{ item_id: 6, reason: 'Egg-free mint mayo; contains milk and gluten', score: 0.94 }],
+    suggestions: ['Jain options'], sources: [], retrieval: hybrid,
+    relevance: jev([sc('item', 6, 'I1', 0.93), sc('item', 9, 'I2', 0.14)]),
+    guardrails: { input: ['pii_redacted'], output: ['ungrounded_price', 'false_allergen_claim', 'output_sanitised'], blocked: false },
+  },
+  guardBlocked: {
+    search_id: 86, source: 'rules', answer: "Sorry, I can't help with that here. Please ask our staff.",
+    filters: noFilters, results: [], sources: [], suggestions: [], retrieval: hybrid, relevance: relOff,
+    guardrails: { input: ['injection_pattern', 'abusive'], output: [], blocked: true },
   },
   closing: {
     search_id: 82, source: 'rules',

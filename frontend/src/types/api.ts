@@ -42,7 +42,9 @@ export interface Quote {
 }
 export interface Coverage { people: number; vegetarians: number; veg_mains: number; nonveg_mains: number; drinks: number; desserts: number; veg_ok: boolean; nonveg_ok: boolean; drinks_ok: boolean; }
 export interface Tray { title: string; badge: string; pitch: string; recommended: boolean; lines: CartLine[]; quote: Quote; coverage: Coverage; }
-export interface PlanResponse { plan_id: number; source: "ai" | "rules"; note: string | null; tight_budget: boolean; inputs: PlannerInputs; trays: Tray[]; }
+export interface PlanResponse { plan_id: number; source: "ai" | "rules"; note: string | null; tight_budget: boolean; inputs: PlannerInputs; trays: Tray[];
+  guardrails: Guardrails;   // input flags only; output: []
+}
 
 export interface KioskConfig {
   store: { name: string; slug: string; brand_color: string; logo_url: string | null; gst_rate: number; idle_reset_seconds: number; points_per_rupee: number; };
@@ -70,6 +72,10 @@ export interface Analytics {
   /* Module 9b */
   blocked_searches: number;
   jev_filtered_rate: number;        // share of searches where Jev dropped ≥1 candidate
+  /* Guardrails */
+  guardrail_blocked: number;
+  pii_redacted: number;
+  output_corrections: number;       // searches where any output flag fired
 }
 
 /* Module 8 — AI menu search. */
@@ -100,7 +106,13 @@ export interface SearchResponse {
   retrieval: { mode: "hybrid" | "keyword"; embedder: string };   // e.g. "voyage:voyage-3.5-lite", "hash:v1"
   /* Module 9b */
   relevance: Relevance;
+  /* Guardrails */
+  guardrails: Guardrails;
 }
+
+/* Guardrails — contract additions (additive). An older backend may omit `guardrails`: read it with guardrailsOf(). */
+export type GuardrailFlag = "pii_redacted" | "injection_pattern" | "abusive" | "ungrounded_price" | "false_allergen_claim" | "ungrounded_item" | "output_sanitised";
+export interface Guardrails { input: GuardrailFlag[]; output: GuardrailFlag[]; blocked: boolean; }
 
 /* Module 9b — Jev relevance filter and safety gates. */
 export interface RelevanceScore { kind: "item" | "chunk"; id: number; label: string; p: number; kept: boolean; }   // label "I3" / "C2"

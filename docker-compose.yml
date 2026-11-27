@@ -1,0 +1,77 @@
+# Crunchbox Kiosk - production-style stack
+#   cp .env.example .env
+#   docker compose up --build -d
+#   docker compose --profile seed run --rm seed     # demo owner, store, kiosk
+# App: http://localhost:3000   API: http://localhost:8000
+
+name: crunchbox-kiosk
+
+x-backend-env: &backend-env
+  env_file:
+    - path: .env
+      required: false
+  environment:
+    # Always use the compose database, whatever .env says for local (non-docker) dev.
+    DATABASE_URL: postgresql://${POSTGRES_USER:-crunchbox}:${POSTGRES_PASSWORD:-crunchbox}@db:5432/${POSTGRES_DB:-crunchbox}
+
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-crunchbox}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-crunchbox}
+      POSTGRES_DB: ${POSTGRES_DB:-crunchbox}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    build:
+      context: ./backend
+    image: crunchbox-kiosk-backend:latest
+    restart: unless-stopped
+    <<: *backend-env
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "8000:8000"
+
+  frontend:
+    build:
+      context: ./frontend
+      additional_contexts:
+        deploy: ./deploy
+      args:
+        # Empty = same-origin: the SPA calls /api/v1/... and nginx proxies to backend:8000.
+        # Set FRONTEND_VITE_API_URL only if the API is served from another origin.
+        VITE_API_URL: ${FRONTEND_VITE_API_URL:-}
+    image: crunchbox-kiosk-frontend:latest
+    restart: unless-stopped
+    depends_on:
+      backend:
+        condition: service_healthy
+    ports:
+      - "3000:80"
+
+  # One-off: docker compose --profile seed run --rm seed
+  # Same image as backend (build is cached), so it never tries to pull from a registry.
+  seed:
+    profiles: ["seed"]
+    build:
+      context: ./backend
+    image: crunchbox-kiosk-backend:latest
+    <<: *backend-env
+    depends_on:
+      backend:
+        condition: service_healthy
+    command: ["python", "-m", "app.seed"]
+    restart: "no"
+
+volumes:
+  postgres_data:

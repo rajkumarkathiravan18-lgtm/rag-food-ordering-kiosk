@@ -1,0 +1,16 @@
+# Keep the build context small and free of secrets
+node_modules
+dist
+coverage
+.vite
+.eslintcache
+*.tsbuildinfo
+.env
+.env.*
+!.env.example
+*.log
+.DS_Store
+.idea
+.vscode
+Dockerfile
+.dockerignore

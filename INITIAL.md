@@ -1,6 +1,6 @@
-# INITIAL.md - Define Your Product
+# INITIAL.md: Crunchbox Kiosk product definition
 
-> Fill this out, then run `/generate-prp INITIAL.md`
+> Product definition for Crunchbox Kiosk. The implementation blueprints built from it are in [`PRPs/`](PRPs/).
 
 ---
 
@@ -366,9 +366,6 @@ AI_TIMEOUT_SECONDS=8
 
 ---
 
-## RUN
+## STATUS
 
-```bash
-/generate-prp INITIAL.md
-/execute-prp PRPs/crunchbox-kiosk-prp.md
-```
+Built. Blueprints: [`PRPs/`](PRPs/). How to run: [README](README.md).

@@ -28,16 +28,16 @@
 
 ## TECH STACK
 
-| Layer | Technology | Skill Reference |
-|-------|------------|-----------------|
-| Backend | FastAPI + Python 3.11+ (sync SQLAlchemy 2.0 sessions, `def`/`async def` routes per skill) | skills/BACKEND.md |
-| Frontend | React 18 + TypeScript + Vite, react-router-dom, @tanstack/react-query, axios | skills/FRONTEND.md |
-| Database | PostgreSQL 16 + SQLAlchemy + Alembic | skills/DATABASE.md |
-| Auth | JWT (python-jose) + bcrypt (passlib) + Google OAuth; kiosk device keys | skills/BACKEND.md |
-| UI | Tailwind CSS 3 + Framer Motion | skills/FRONTEND.md |
-| AI | `anthropic` Python SDK, `AsyncAnthropic`, model `claude-opus-5-5`, effort `low` | this file § AI |
-| Testing | pytest + pytest-cov (Postgres), Vitest + React Testing Library | skills/TESTING.md |
-| Deployment | Docker + docker-compose + GitHub Actions | skills/DEPLOYMENT.md |
+| Layer | Technology |
+|-------|------------|
+| Backend | FastAPI + Python 3.11+ (sync SQLAlchemy 2.0 sessions, `def`/`async def` routes) |
+| Frontend | React 18 + TypeScript + Vite, react-router-dom, @tanstack/react-query, axios |
+| Database | PostgreSQL 16 + SQLAlchemy + Alembic |
+| Auth | JWT (python-jose) + bcrypt (passlib) + Google OAuth; kiosk device keys |
+| UI | Tailwind CSS 3 + Framer Motion |
+| AI | `anthropic` Python SDK, `AsyncAnthropic`, model `claude-opus-5-5`, effort `low` |
+| Testing | pytest + pytest-cov (Postgres), Vitest + React Testing Library |
+| Deployment | Docker + docker-compose + GitHub Actions |
 
 **Conventions (binding for all agents):**
 - All API routes are under the prefix **`/api/v1`**. Health check: `GET /health` (no prefix) → `{"status":"ok"}`.
@@ -251,7 +251,7 @@ One Vite app, two areas. Design tokens, fonts (Bricolage Grotesque, DM Sans, Jet
 - `/stores/:id/offers`, `/stores/:id/offers/new`, `/stores/:id/offers/:offerId/edit`.
 - `/stores/:id/orders` (columns New / Preparing / Ready, poll 5 s, buttons to advance or cancel), `/stores/:id/orders/:orderId`.
 - `/settings`.
-- Use GlassCard, GradientButton, PageWrapper, AnimatedList from skills/FRONTEND.md, restyled to the Crunchbox tokens (saffron/ink, not purple gradients).
+- Use GlassCard, GradientButton, PageWrapper, AnimatedList components, restyled to the Crunchbox tokens (saffron/ink, not purple gradients).
 
 ---
 
@@ -299,6 +299,6 @@ VITE_API_URL=http://localhost:8000
 
 ---
 
-## NEXT STEP
+## STATUS
 
-`/execute-prp PRPs/crunchbox-kiosk-prp.md`
+Built. Later modules: [module 8 (AI menu search)](module-8-menu-search-prp.md), [module 9 (hybrid knowledge RAG)](module-9-hybrid-knowledge-rag-prp.md), [module 9b (Jev relevance filter)](module-9b-jev-relevance-prp.md).

@@ -1,35 +1,35 @@
 # CLAUDE.md - Project Rules
 
-> Rules Claude follows in every conversation.
+> Rules for anyone (human or AI assistant) changing this codebase.
 
 ---
 
 ## Tech Stack
 
-- **Backend:** FastAPI + Python 3.11+
-- **Frontend:** React + TypeScript + Vite
-- **Database:** PostgreSQL + SQLAlchemy
-- **Auth:** JWT + Google OAuth
-- **UI:** Chakra UI or Tailwind + Framer Motion
+- **Backend:** FastAPI + Python 3.12, SQLAlchemy 2, Alembic
+- **Frontend:** React 18 + TypeScript (strict) + Vite, Tailwind + Framer Motion
+- **Database:** PostgreSQL 16 + pgvector
+- **Auth:** JWT + Google OAuth (admin), device keys (kiosk)
+- **AI:** Claude (answers, tray planning), Jev / TypeSafe (relevance filter), Voyage AI (embeddings); every AI step has a non-AI fallback
 
 ---
 
 ## Project Structure
 
 ```
-project/
+crunchbox-kiosk/
 ├── backend/
 │   ├── app/
-│   │   ├── main.py, config.py, database.py
+│   │   ├── main.py, config.py, database.py, seed.py, reindex.py
 │   │   ├── models/, schemas/, routers/, services/, auth/
 │   ├── alembic/
 │   └── tests/
 ├── frontend/
 │   └── src/
 │       ├── components/, pages/, hooks/, services/, context/, types/
-├── skills/           # 5 skill files
-├── agents/           # Agent definitions
-└── .claude/commands/ # /generate-prp, /execute-prp
+├── docs/            # screenshots, OpenAPI spec, prototype
+├── INITIAL.md       # product definition
+└── PRPs/            # implementation blueprints, one per module
 ```
 
 ---
@@ -56,6 +56,8 @@ interface User { id: number; email: string; }
 const fetchUser = async (id: number): Promise<User> => { ... };
 ```
 
+The API contract lives in `PRPs/` and `docs/api/openapi.json`; backend Pydantic schemas and `frontend/src/types/api.ts` must match it field for field.
+
 ---
 
 ## Forbidden
@@ -65,59 +67,38 @@ const fetchUser = async (id: number): Promise<User> => { ... };
 - Hardcoded secrets → use env vars
 - `any` type in TypeScript
 - `console.log` in production
-- Inline styles → use UI framework
+- Inline styles → use Tailwind / CSS classes
+- Prices or totals from the client → the server always re-quotes
+- Relaxing allergen or Jain filters in search
 
 ---
 
-## Workflow
+## Workflow for new features
 
 ```
-1. Edit INITIAL.md (define product)
-2. /generate-prp INITIAL.md
-3. /execute-prp PRPs/[name]-prp.md
+1. Describe the feature in INITIAL.md
+2. Write a PRP in PRPs/ with the exact API contract
+3. Build backend and frontend against that contract, with tests
 ```
-
----
-
-## Skills
-
-| Task | Skill |
-|------|-------|
-| API + Auth | `skills/BACKEND.md` |
-| React + UI | `skills/FRONTEND.md` |
-| Models | `skills/DATABASE.md` |
-| Tests | `skills/TESTING.md` |
-| Docker | `skills/DEPLOYMENT.md` |
-
----
-
-## Agents
-
-| Agent | Role |
-|-------|------|
-| DATABASE-AGENT | Models + migrations |
-| BACKEND-AGENT | API + auth |
-| FRONTEND-AGENT | UI + pages |
-| DEVOPS-AGENT | Docker + CI/CD |
 
 ---
 
 ## Validation
 
 ```bash
-ruff check backend/ && pytest
-npm run lint && npm run type-check
-docker-compose build
+cd backend && ruff check . && ruff format --check . && mypy app --ignore-missing-imports && pytest --cov=app --cov-fail-under=80
+cd frontend && npm run lint && npm run type-check && npm test && npm run build
+docker compose build
 ```
 
 ---
 
 ## Environment Variables
 
+See `.env.example` for the full list with comments. Minimum to run:
+
 ```env
-DATABASE_URL=postgresql://user:pass@localhost:5432/db
+DATABASE_URL=postgresql://crunchbox:crunchbox@localhost:5432/crunchbox
 SECRET_KEY=your-secret-key
-GOOGLE_CLIENT_ID=xxx
-GOOGLE_CLIENT_SECRET=xxx
 VITE_API_URL=http://localhost:8000
 ```

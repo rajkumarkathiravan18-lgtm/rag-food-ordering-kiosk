@@ -231,7 +231,6 @@ crunchbox-kiosk/
 ├── docs/api/openapi.json    OpenAPI spec for every endpoint
 ├── docs/prototype/          single-file kiosk prototype (UX reference)
 ├── PRPs/                    implementation blueprints (core + modules 8, 9, 9b)
-├── skills/, agents/         template skills and agent definitions
 └── .env.example
 ```
 
@@ -239,4 +238,4 @@ crunchbox-kiosk/
 
 ## Built from the MicroSaaS template
 
-This app was built with the [MicroSaaS template](https://github.com/manojkanur/MicroSaaS-Template-Private) workflow: the product is defined in [INITIAL.md](INITIAL.md), turned into blueprints in [PRPs/](PRPs/) (core app, then AI menu search, hybrid knowledge RAG and the Jev relevance filter), and built by parallel backend, frontend and devops agents. Project rules are in [CLAUDE.md](CLAUDE.md).
+This app was built with the [MicroSaaS template](https://github.com/manojkanur/MicroSaaS-Template-Private) workflow: the product is defined in [INITIAL.md](INITIAL.md), turned into blueprints in [PRPs/](PRPs/) (core app, then AI menu search, hybrid knowledge RAG and the Jev relevance filter), and built by parallel backend, frontend and devops AI agents. Project rules are in [CLAUDE.md](CLAUDE.md).

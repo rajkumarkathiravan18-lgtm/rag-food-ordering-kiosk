@@ -44,7 +44,7 @@ class Settings(BaseSettings):
     JEV_MODEL: str = "jev-latest"
     JEV_TAU: float = 0.5
     JEV_TIMEOUT_SECONDS: float = 8.0
-    # Not in the PRP env list; optional with safe defaults.
+    # Optional, with safe defaults.
     STORE_TIMEZONE: str = "Asia/Kolkata"
     KIOSK_RATE_LIMIT_PER_MINUTE: int = 60
     LOG_LEVEL: str = "INFO"

@@ -1,5 +1,4 @@
-/* API contract — copied verbatim from PRPs/crunchbox-kiosk-prp.md ("API CONTRACT").
-   Do not edit shapes here without changing the PRP and the backend schemas. */
+/* API contract — must match the backend Pydantic schemas (see /openapi.json) field for field. */
 
 export type Role = "owner" | "staff";
 export type Goal = "any" | "protein" | "calorie";
@@ -61,7 +60,7 @@ export interface Analytics {
   goal_mix: { any: number; protein: number; calorie: number };
   top_items: { item_id: number; name: string; qty: number; revenue: number }[];
   daily: { date: string; orders: number; revenue: number }[];
-  /* Module 8 (PRPs/module-8-menu-search-prp.md) */
+  /* Module 8: AI menu search */
   search_count: number;
   search_conversion_rate: number;                       // searches with ≥1 added item / searches, 0..1
   top_searches: { query: string; count: number; converted: number }[];   // by normalized query, top 10
@@ -73,7 +72,7 @@ export interface Analytics {
   jev_filtered_rate: number;        // share of searches where Jev dropped ≥1 candidate
 }
 
-/* Module 8 — AI menu search. Copied verbatim from PRPs/module-8-menu-search-prp.md ("API contract"). */
+/* Module 8 — AI menu search. */
 export type ItemKind = "main" | "combo" | "drink" | "side" | "dessert";
 export interface SearchFilters {
   is_veg: boolean | null;        // true = veg only, false = non-veg only
@@ -103,7 +102,7 @@ export interface SearchResponse {
   relevance: Relevance;
 }
 
-/* Module 9b — Jev relevance filter and safety gates. Copied verbatim from PRPs/module-9b-jev-relevance-prp.md ("API contract additions"). */
+/* Module 9b — Jev relevance filter and safety gates. */
 export interface RelevanceScore { kind: "item" | "chunk"; id: number; label: string; p: number; kept: boolean; }   // label "I3" / "C2"
 export interface Relevance {
   provider: "jev" | "none";
@@ -115,7 +114,7 @@ export interface Relevance {
   scores: RelevanceScore[];      // every candidate Jev scored, in label order; [] when provider "none"
 }
 
-/* Module 9 — hybrid RAG + knowledge base. Copied verbatim from PRPs/module-9-hybrid-knowledge-rag-prp.md ("API contract changes"). */
+/* Module 9 — hybrid RAG + knowledge base. */
 export type Allergen = "milk" | "egg" | "gluten" | "nuts" | "peanuts" | "soy" | "sesame" | "mustard" | "onion_garlic";
 export interface KnowledgeSource { chunk_id: number; document_id: number; title: string; kind: KbKind; snippet: string; }  // snippet ≤ 240 chars
 export type KbKind = "faq" | "policy" | "allergen" | "ingredients" | "offer" | "other";

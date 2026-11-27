@@ -1,6 +1,6 @@
 # INITIAL.md: Crunchbox Kiosk product definition
 
-> Product definition for Crunchbox Kiosk. The implementation blueprints built from it are in [`PRPs/`](PRPs/).
+> Product definition for Crunchbox Kiosk. How to run it: [README](README.md).
 
 ---
 
@@ -288,7 +288,6 @@ PATCH  /api/orders/{id}/status         - preparing / ready / collected / cancell
 
 **Endpoints:** POST /api/kiosk/search, POST /api/kiosk/search/{id}/added; analytics gains search stats
 
-**Spec:** `PRPs/module-8-menu-search-prp.md`
 
 ---
 
@@ -298,7 +297,6 @@ PATCH  /api/orders/{id}/status         - preparing / ready / collected / cancell
 
 **Models:** ItemEmbedding, KbDocument, KbChunk; MenuItem gains ingredients + allergens
 
-**Spec:** `PRPs/module-9-hybrid-knowledge-rag-prp.md`
 
 ---
 
@@ -368,4 +366,4 @@ AI_TIMEOUT_SECONDS=8
 
 ## STATUS
 
-Built. Blueprints: [`PRPs/`](PRPs/). How to run: [README](README.md).
+Built. How to run: [README](README.md).

@@ -1,6 +1,6 @@
 """Rule-based tray planner: a faithful port of `localPlans(goalW)` from the prototype.
 
-Differences from the prototype (as specified in the PRP):
+Differences from the prototype:
 - the drink reserve uses the store's cheapest available standalone drink price (not 69);
 - the per-member offer's gift item is skipped when the order would reach that offer;
 - the variety score's randomness comes from `random.Random(seed)` so results are deterministic.

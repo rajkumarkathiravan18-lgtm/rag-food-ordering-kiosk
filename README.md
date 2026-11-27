@@ -4,41 +4,9 @@
 
 A diner types *"₹25,000, team of 15, 4 veg"* (or answers three quick questions) and gets three ready-made trays that fit the budget and give everyone a main and a drink. While browsing the menu, they can ask in their own words, such as *"spicy veg under ₹200"*, *"is the paneer burger egg-free?"* or *"what time do you close?"*, and a hybrid RAG assistant answers from the live menu and the store's own knowledge base, citing its sources. Owners get a multi-store admin app: menu with nutrition and allergens, offers, knowledge base, kiosk devices, a live order board and an analytics dashboard that measures how much the planner lifts the average order.
 
-![Crunchbox Kiosk: admin dashboard and kiosk screens](docs/screenshots/showcase.png)
-
 **Stack:** FastAPI · SQLAlchemy · PostgreSQL + pgvector · React 18 + TypeScript + Vite · Tailwind · Framer Motion · Claude (Anthropic) · Jev (TypeSafe) · Voyage AI embeddings · Docker · GitHub Actions
 
 **Quality:** 445 backend tests (98.7% coverage), 95 frontend tests, ruff + mypy + ESLint + strict TypeScript, 4 Alembic migrations, CI on every push.
-
----
-
-## Screenshots
-
-### Kiosk
-
-| Start: type it or answer 3 questions | Trays for a team of 15 | Review and pay |
-|---|---|---|
-| ![Kiosk start screen](docs/screenshots/kiosk-home.png) | ![Three trays for 15 people](docs/screenshots/kiosk-trays.png) | ![Review order](docs/screenshots/kiosk-review.png) |
-
-| Planner on a phone | Ask the menu (allergens) | Ask the store (knowledge) | Token |
-|---|---|---|---|
-| ![Planner step 1](docs/screenshots/phone-plan.png) | ![Egg-free answer with cited sources](docs/screenshots/phone-ask.png) | ![Opening hours answer](docs/screenshots/phone-knowledge.png) | ![Token screen](docs/screenshots/phone-token.png) |
-
-### Admin
-
-| Dashboard: planner vs no planner | What customers asked for |
-|---|---|
-| ![Analytics dashboard](docs/screenshots/admin-dashboard.png) | ![Search insights](docs/screenshots/admin-search-insights.png) |
-
-| Live order board | Knowledge base | Try the assistant (Jev scores when configured) |
-|---|---|---|
-| ![Order board](docs/screenshots/admin-orders.png) | ![Knowledge base](docs/screenshots/admin-knowledge.png) | ![Assistant preview](docs/screenshots/admin-assistant.png) |
-
-| Menu with nutrition and allergens | Counter TV board |
-|---|---|
-| ![Menu admin](docs/screenshots/admin-menu.png) | ![Counter board](docs/screenshots/counter-board.png) |
-
-Screenshots were taken from the app running locally with the seeded demo store. All AI keys were off, so answers come from the built-in fallbacks.
 
 ---
 
@@ -89,7 +57,7 @@ After changing the embeddings provider, re-index with `docker compose run --rm b
 
 ## API
 
-58 REST operations under `/api/v1`, grouped as auth, stores, menu, offers, knowledge, kiosk, orders, analytics and public. The full OpenAPI 3.1 spec is in [`docs/api/openapi.json`](docs/api/openapi.json): open it in [Swagger Editor](https://editor.swagger.io) or run the backend and visit http://localhost:8000/docs. Kiosk endpoints authenticate with an `X-Kiosk-Key` device key; admin endpoints use JWT bearer tokens.
+58 REST operations under `/api/v1`, grouped as auth, stores, menu, offers, knowledge, kiosk, orders, analytics and public. Run the backend and open http://localhost:8000/docs for the interactive OpenAPI reference (raw spec at http://localhost:8000/openapi.json). Kiosk endpoints authenticate with an `X-Kiosk-Key` device key; admin endpoints use JWT bearer tokens.
 
 ---
 
@@ -227,10 +195,6 @@ crunchbox-kiosk/
 ├── docker-compose.yml       db + backend + frontend (+ seed profile)
 ├── docker-compose.dev.yml   hot-reload dev stack
 ├── .github/workflows/ci.yml CI pipeline
-├── docs/screenshots/        README and showcase images
-├── docs/api/openapi.json    OpenAPI spec for every endpoint
-├── docs/prototype/          single-file kiosk prototype (UX reference)
-├── PRPs/                    implementation blueprints (core + modules 8, 9, 9b)
 └── .env.example
 ```
 
@@ -238,4 +202,4 @@ crunchbox-kiosk/
 
 ## Built from the MicroSaaS template
 
-This app was built with the [MicroSaaS template](https://github.com/manojkanur/MicroSaaS-Template-Private) workflow: the product is defined in [INITIAL.md](INITIAL.md), turned into blueprints in [PRPs/](PRPs/) (core app, then AI menu search, hybrid knowledge RAG and the Jev relevance filter), and built by parallel backend, frontend and devops AI agents. Project rules are in [CLAUDE.md](CLAUDE.md).
+This app was built with the [MicroSaaS template](https://github.com/manojkanur/MicroSaaS-Template-Private) workflow: the product is defined in [INITIAL.md](INITIAL.md), turned into build plans (core app, then AI menu search, hybrid knowledge RAG and the Jev relevance filter), and built by parallel backend, frontend and devops AI agents. Project rules are in [CLAUDE.md](CLAUDE.md).

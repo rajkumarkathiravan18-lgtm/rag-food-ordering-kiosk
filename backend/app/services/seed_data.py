@@ -1,4 +1,4 @@
-"""Demo menu, nutrition and offers ported from docs/prototype/kiosk.html (MENU, NUTRI, OFFERS).
+"""Demo menu, nutrition and offers ported from the original kiosk prototype (MENU, NUTRI, OFFERS).
 
 Generated from the prototype source; `tag` includes the prototype's automatic "High protein" tag.
 """

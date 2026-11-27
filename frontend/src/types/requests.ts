@@ -1,4 +1,4 @@
-/* Request bodies taken from the endpoint tables in the PRP API contract. */
+/* Request bodies for the API endpoints. */
 import type { CartLine, Goal, OrderStatus, OrderType, PaymentMethod, Spice } from './api';
 
 export interface ApiError { detail: string; code?: string; }

@@ -2,7 +2,7 @@
 @tailwind components;
 
 /* ---------------------------------------------------------------------------
-   Design tokens, ported 1:1 from docs/prototype/kiosk.html (:root).
+   Design tokens (ported 1:1 from the original kiosk prototype).
    Stored as RGB channels so Tailwind opacity modifiers work (bg-ink/10).
    --------------------------------------------------------------------------- */
 :root {

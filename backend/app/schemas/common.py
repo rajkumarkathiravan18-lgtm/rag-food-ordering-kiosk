@@ -1,4 +1,4 @@
-"""Shared literal types (match the PRP API contract)."""
+"""Shared literal types used across the API."""
 
 from typing import Literal
 

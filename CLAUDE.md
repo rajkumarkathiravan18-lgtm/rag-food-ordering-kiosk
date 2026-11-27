@@ -27,9 +27,7 @@ crunchbox-kiosk/
 ├── frontend/
 │   └── src/
 │       ├── components/, pages/, hooks/, services/, context/, types/
-├── docs/            # screenshots, OpenAPI spec, prototype
-├── INITIAL.md       # product definition
-└── PRPs/            # implementation blueprints, one per module
+└── INITIAL.md       # product definition
 ```
 
 ---
@@ -56,7 +54,7 @@ interface User { id: number; email: string; }
 const fetchUser = async (id: number): Promise<User> => { ... };
 ```
 
-The API contract lives in `PRPs/` and `docs/api/openapi.json`; backend Pydantic schemas and `frontend/src/types/api.ts` must match it field for field.
+The API contract is the backend's OpenAPI spec (`/openapi.json`); backend Pydantic schemas and `frontend/src/types/api.ts` must match it field for field.
 
 ---
 
@@ -77,7 +75,7 @@ The API contract lives in `PRPs/` and `docs/api/openapi.json`; backend Pydantic 
 
 ```
 1. Describe the feature in INITIAL.md
-2. Write a PRP in PRPs/ with the exact API contract
+2. Write down the exact API contract (endpoints, request and response shapes)
 3. Build backend and frontend against that contract, with tests
 ```
 

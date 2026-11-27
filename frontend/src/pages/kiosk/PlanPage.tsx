@@ -1,3 +1,4 @@
+import { useLocation } from 'react-router-dom';
 import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
 import { useKiosk } from '../../context/KioskContext';
 import type { Step } from '../../context/kioskReducer';
@@ -31,6 +32,15 @@ export function PlanPage() {
   useEffect(() => {
     if (document.activeElement !== budgetRef.current) setBudgetText(String(budget));
   }, [budget]);
+
+  // Opened from the start screen's search bar: put the cursor in the "just tell us" box.
+  const location = useLocation();
+  const wantsText = (location.state as { focusText?: boolean } | null)?.focusText === true;
+  useEffect(() => {
+    if (!wantsText) return;
+    textRef.current?.scrollIntoView?.({ block: 'center' });
+    textRef.current?.focus({ preventScroll: true });
+  }, [wantsText]);
 
   useEffect(() => {
     if (!focusStep.current) return;

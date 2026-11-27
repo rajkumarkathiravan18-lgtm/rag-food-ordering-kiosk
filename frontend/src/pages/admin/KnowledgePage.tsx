@@ -315,9 +315,9 @@ function DocRow({ doc: d, confirming, deleting, onToggle, onEdit, onAskDelete, o
           {stale ? `${d.indexed_chunks}/${d.chunk_count}` : d.chunk_count}
         </td>
         <td className="py-2 pr-2"><Switch checked={d.is_active} label={`${d.title} active`} onChange={onToggle} /></td>
-        <td className="hidden py-2 pr-2 text-muted sm:table-cell">{fmtDate(d.updated_at)}</td>
+        <td className="hidden whitespace-nowrap py-2 pr-2 text-muted sm:table-cell">{fmtDate(d.updated_at)}</td>
         <td className="py-2 max-sm:col-span-2 max-sm:pt-0">
-          <div className="flex flex-wrap justify-end gap-1 max-sm:justify-start">
+          <div className="flex justify-end gap-1 whitespace-nowrap max-sm:justify-start">
             <button type="button" className="btn sm ghost" onClick={onEdit} aria-label={`Edit ${d.title}`}>Edit</button>
             <button type="button" className="btn sm danger" onClick={onAskDelete} aria-label={`Delete ${d.title}`}>Delete</button>
           </div>

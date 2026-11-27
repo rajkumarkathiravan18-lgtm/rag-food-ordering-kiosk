@@ -87,7 +87,7 @@ button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-
   outline-offset: 2px;
 }
 /* Screens move focus to their heading for screen readers; no ring for that programmatic focus. */
-[tabindex='-1']:focus, [tabindex='-1']:focus-visible { outline: none; }
+[tabindex='-1']:focus, [tabindex='-1']:focus-visible { outline: none !important; }
 .wrap {
   max-width: 1120px;
   margin: 0 auto;
@@ -169,6 +169,11 @@ progress.track.leaf::-moz-progress-bar { background: rgb(var(--leaf)); }
 .path p { color: inherit; opacity: 0.8; }
 .path .go { margin-top: auto; font-weight: 700; display: flex; align-items: center; gap: 8px; }
 .path.main .go { color: rgb(var(--saffron)); }
+button.go { background: none; border: 0; padding: 0; min-height: 2.75rem; text-align: left; font-size: 1rem; cursor: pointer; }
+.homeask { display: flex; align-items: center; gap: 10px; width: 100%; min-height: var(--tap); margin-top: 4px; border: 2px solid transparent; border-radius: 14px; background: rgb(var(--surface)); color: rgb(var(--muted)); padding: 0 8px 0 16px; font-size: 1.05rem; text-align: left; cursor: text; }
+.homeask:hover { border-color: rgb(var(--saffron)); }
+.homeask .ph { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.homeask .arrow { flex: none; display: grid; place-items: center; width: 2.4rem; height: 2.4rem; border-radius: 10px; background: rgb(var(--saffron)); color: rgb(var(--saffron-ink)); font-weight: 800; }
 .steps-mini { display: flex; gap: 6px; flex-wrap: wrap; font-size: 0.8rem; }
 .steps-mini span { border: 1px solid color-mix(in srgb, currentColor 30%, transparent); border-radius: 99px; padding: 2px 10px; }
 .offers { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; }
@@ -263,7 +268,9 @@ details.more .items { margin-top: 6px; }
 }
 
 /* menu */
-.menu-tools { display: grid; gap: 12px; position: sticky; top: calc(env(safe-area-inset-top, 0px) + 4.2rem); z-index: 5; background: rgb(var(--bg)); padding-block: 8px; }
+.menu-tools { display: grid; gap: 12px; z-index: 5; background: rgb(var(--bg)); padding-block: 8px; }
+/* Pinned search + tabs only where there is room; on phones they would cover half the screen. */
+@media (min-width: 720px) { .menu-tools { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 4.2rem); } }
 .search { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
 .search input { flex: 1 1 240px; min-width: 0; min-height: var(--tap); border: 2px solid rgb(var(--line)); border-radius: 14px; background: rgb(var(--surface)); color: rgb(var(--ink)); padding: 0 16px; font: inherit; }
 .search input:focus { border-color: rgb(var(--saffron)); outline: none; }

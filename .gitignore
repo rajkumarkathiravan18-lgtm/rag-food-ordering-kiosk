@@ -34,7 +34,7 @@ yarn-error.log*
 pnpm-debug.log*
 
 # Screenshots / test artefacts
-screenshots/
+frontend/screenshots/
 playwright-report/
 test-results/
 

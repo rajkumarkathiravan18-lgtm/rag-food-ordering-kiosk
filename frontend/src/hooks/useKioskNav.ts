@@ -25,9 +25,9 @@ export function useKioskNav() {
   const current = viewFromPath(location.pathname);
 
   const go = useCallback(
-    (view: View, token?: string) => {
+    (view: View, token?: string, navState?: { focusText?: boolean }) => {
       if (view !== current && current !== 'done') dispatch({ type: 'pushTrail', from: current });
-      navigate(viewPath(slug, view, token));
+      navigate(viewPath(slug, view, token), navState ? { state: navState } : undefined);
     },
     [current, dispatch, navigate, slug],
   );

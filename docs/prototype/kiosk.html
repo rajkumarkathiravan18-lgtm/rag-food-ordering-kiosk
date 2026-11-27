@@ -20,7 +20,7 @@
 html{font-size:16px} html.lg{font-size:19px}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
-[tabindex="-1"]:focus{outline:none}
+[tabindex="-1"]:focus,[tabindex="-1"]:focus-visible{outline:none!important}
 body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:1rem;line-height:1.5}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--saffron)}
 h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.08;letter-spacing:-.02em}
@@ -78,6 +78,12 @@ main{padding-block:28px 140px}
 .path p{color:inherit;opacity:.8}
 .path .go{margin-top:auto;font-weight:700;display:flex;align-items:center;gap:8px}
 .path.main .go{color:var(--saffron)}
+button.go{background:none;border:0;padding:0;min-height:2.75rem;text-align:left;font-size:1rem}
+/* Looks like a search box, works as a button: tapping it opens the planner with the text box ready. */
+.homeask{display:flex;align-items:center;gap:10px;width:100%;min-height:var(--tap);margin-top:4px;border:2px solid transparent;border-radius:14px;background:var(--surface);color:var(--muted);padding:0 8px 0 16px;font-size:1.05rem;text-align:left;cursor:text}
+.homeask:hover{border-color:var(--saffron)}
+.homeask .ph{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.homeask .arrow{flex:none;display:grid;place-items:center;width:2.4rem;height:2.4rem;border-radius:10px;background:var(--saffron);color:var(--saffron-ink);font-weight:800}
 .steps-mini{display:flex;gap:6px;flex-wrap:wrap;font-size:.8rem}
 .steps-mini span{border:1px solid color-mix(in srgb,currentColor 30%,transparent);border-radius:99px;padding:2px 10px}
 .offers{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
@@ -274,7 +280,7 @@ details.more .items{margin-top:6px}
     <div class="home-hero">
       <span class="eyebrow">Welcome to Crunchbox</span>
       <h1 id="hH" tabindex="-1">Hungry? <em>Let's build your perfect tray.</em></h1>
-      <p class="lede">Tell us who's eating and we'll put together trays everyone will love, with veg, protein and portions sorted. Three quick taps, and every rupee well spent.</p>
+      <p class="lede">Just say who's eating and what you'd like to spend. We'll build trays everyone will love, veg or non-veg, light or filling.</p>
     </div>
     <div>
       <span class="eyebrow" id="typeLbl">Eating here or taking away?</span>
@@ -283,13 +289,17 @@ details.more .items{margin-top:6px}
       </div>
     </div>
     <div class="paths">
-      <button class="path main" id="goPlan">
+      <div class="path main" id="planCard">
         <span class="eyebrow" style="color:var(--saffron)">Recommended · AI assisted</span>
         <h2>Plan my meal</h2>
-        <p>Who's eating, what you'd like to spend, any food goal. We build 3 trays in seconds.</p>
-        <div class="steps-mini" aria-hidden="true"><span>1 Spend</span><span>2 People</span><span>3 Goal</span></div>
-        <span class="go">Start <span aria-hidden="true">→</span></span>
-      </button>
+        <p>Say who's eating, what you'd like to spend and any food goal. We build 3 trays in seconds.</p>
+        <button class="homeask" id="homeAsk" type="button" aria-label="Describe your meal. Opens the planner to type it.">
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <span class="ph">e.g. ₹1200, 4 of us, one is veg</span>
+          <span class="arrow" aria-hidden="true">→</span>
+        </button>
+        <button class="go" id="goPlan" type="button">Or answer 3 quick questions <span aria-hidden="true">→</span></button>
+      </div>
       <button class="path" id="goMenu">
         <span class="eyebrow">I know what I want</span>
         <h2>Browse the menu</h2>
@@ -703,6 +713,9 @@ function chrome(){
 function renderHome(){ [...$("typeSeg").children].forEach(b=>b.setAttribute("aria-checked",b.dataset.t===S.orderType)); }
 $("typeSeg").addEventListener("click",e=>{const b=e.target.closest("button"); if(!b)return; S.orderType=b.dataset.t; renderHome(); chrome();});
 $("goPlan").onclick=()=>{S.step=1; go("plan")};
+// Search bar on the start card is a button: tapping it opens the planner with the "just tell us" box ready to type in.
+$("homeAsk").onclick=()=>{S.step=1; go("plan");
+  setTimeout(()=>{const q=$("q"); q.scrollIntoView({block:"center"}); q.focus({preventScroll:true});},80);};
 $("goMenu").onclick=()=>go("menu");
 
 /* ---------- PLANNER ---------- */

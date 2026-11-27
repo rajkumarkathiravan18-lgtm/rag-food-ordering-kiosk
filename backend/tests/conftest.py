@@ -35,6 +35,9 @@ for _name in ("httpx", "httpx2"):
 
 @pytest.fixture(scope="session", autouse=True)
 def _schema() -> Iterator[None]:
+    # pgvector must exist before the vector columns are created (works on any fresh database).
+    with engine.begin() as conn:
+        conn.execute(text("CREATE EXTENSION IF NOT EXISTS vector"))
     Base.metadata.drop_all(bind=engine)
     Base.metadata.create_all(bind=engine)
     yield

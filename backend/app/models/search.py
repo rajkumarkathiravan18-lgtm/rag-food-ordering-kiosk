@@ -50,3 +50,6 @@ class SearchQuery(IdMixin, TimestampMixin, Base):
     jev_dropped: Mapped[int] = mapped_column(
         Integer, nullable=False, default=0, server_default=text("0")
     )
+    guardrail_flags: Mapped[Any] = mapped_column(
+        JSONB, nullable=False, default=list, server_default=text("'[]'::jsonb")
+    )

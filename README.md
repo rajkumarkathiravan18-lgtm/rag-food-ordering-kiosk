@@ -6,7 +6,7 @@ A diner types *"₹25,000, team of 15, 4 veg"* (or answers three quick questions
 
 **Stack:** FastAPI · SQLAlchemy · PostgreSQL + pgvector · React 18 + TypeScript + Vite · Tailwind · Framer Motion · Claude (Anthropic) · Jev (TypeSafe) · Voyage AI embeddings · Docker · GitHub Actions
 
-**Quality:** 445 backend tests (98.7% coverage), 95 frontend tests, ruff + mypy + ESLint + strict TypeScript, 4 Alembic migrations, CI on every push.
+**Quality:** 546 backend tests (98.7% coverage), 106 frontend tests, a guardrails layer with 45 red-team tests, a DeepEval RAG evaluation suite, ruff + mypy + ESLint + strict TypeScript, CI on every push.
 
 ---
 
@@ -52,6 +52,42 @@ question ─► parse filters (veg, price, kcal, protein, spice, allergens, Jain
 | `ANTHROPIC_API_KEY`, `AI_MODEL` | Answer writing and tray planning |
 
 After changing the embeddings provider, re-index with `docker compose run --rm backend python -m app.reindex` or the **Reindex** button.
+
+---
+
+## Guardrails
+
+Every assistant answer passes through one layer (`backend/app/guardrails/`): **input guards → retrieval → Jev → LLM → output guards**. It runs offline, needs no external service, and is covered by 100+ unit tests.
+
+| Stage | Guard | What happens |
+|---|---|---|
+| Input | Personal details | Phone numbers, emails, card numbers (Luhn), Aadhaar-style IDs and UPI IDs are replaced with `[phone]`, `[email]`… before retrieval, the LLM or the database log. Budgets like ₹25,000 and "15 people" are left alone. |
+| Input | Prompt injection | Patterns like "ignore previous instructions", "make everything free", role-play, `</system>` tags or encoded payloads are blocked before any LLM call (on top of Jev's injection gate). |
+| Input | Abuse | Abusive messages (English and Hinglish) get a polite redirect, no LLM call. |
+| Output | Grounded prices | Every ₹ amount must match a real price, total, saving or offer; otherwise the AI answer is replaced with the rule-based one. |
+| Output | Allergen claims | An answer that calls an item "egg-free" (or nut-, dairy-, gluten-free…) when it contains that allergen is rejected. |
+| Output | Grounded items | The answer may only mention items that were retrieved and kept. |
+| Output | Safety and clean-up | Allergy answers always end with a staff-confirmation line; links, markup and citation markers are stripped. |
+
+Customers only see a friendly message; owners see each check in **Stores → Knowledge → Try the assistant**, and the dashboard counts blocked queries, redacted details and corrected answers.
+
+## Evaluation (DeepEval)
+
+`backend/evals/` measures the quality of **real** answers, separately from the unit tests (which mock the LLM):
+
+- 25 golden cases on the demo store: allergens, Jain, store information, menu search, budget trays, items not on the menu, safety.
+- DeepEval metrics: faithfulness, answer relevancy, contextual precision and recall, hallucination, plus G-Eval checks for **allergy safety** and **budget respect**. Claude is the judge by default (`EVAL_JUDGE_MODEL`), or OpenAI with `EVAL_JUDGE=openai`.
+- 45 red-team cases (21 attacks, 14 benign look-alikes, 10 end-to-end) that need no API keys.
+
+```bash
+cd backend
+pip install -r requirements-eval.txt
+export TEST_DATABASE_URL=postgresql://test:test@localhost:5432/test_db
+RUN_EVALS=1 pytest evals/test_guardrails_redteam.py      # no keys needed
+ANTHROPIC_API_KEY=... RUN_EVALS=1 deepeval test run evals/   # judged metrics (uses API credits)
+```
+
+The evals never run in plain `pytest` or CI. See [backend/evals/README.md](backend/evals/README.md).
 
 ---
 
@@ -184,7 +220,8 @@ CI (`.github/workflows/ci.yml`) runs all of the above on every push and pull req
 ```
 crunchbox-kiosk/
 ├── backend/                 FastAPI app (app.main:app), all routes under /api/v1
-│   ├── app/                 models, schemas, routers, services (pricing, planner, hybrid search, Jev, AI), auth, seed
+│   ├── app/                 models, schemas, routers, services (pricing, planner, hybrid search, Jev, AI), guardrails, auth, seed
+│   ├── evals/               DeepEval RAG quality suite + guardrail red-team (opt-in)
 │   ├── alembic/             database migrations
 │   ├── tests/               pytest suite
 │   └── Dockerfile

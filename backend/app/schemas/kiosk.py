@@ -7,6 +7,7 @@ from pydantic import BaseModel, Field
 from app.schemas.common import Goal, OrderType, Spice
 from app.schemas.menu import CategoryOut, MenuItemOut
 from app.schemas.offer import OfferOut
+from app.schemas.search import Guardrails
 
 
 class CartLine(BaseModel):
@@ -96,6 +97,7 @@ class PlanResponse(BaseModel):
     tight_budget: bool
     inputs: PlannerInputs
     trays: list[Tray]
+    guardrails: Guardrails = Field(default_factory=Guardrails)
 
 
 class ParseRequest(BaseModel):

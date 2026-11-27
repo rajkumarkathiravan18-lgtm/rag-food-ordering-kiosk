@@ -22,7 +22,9 @@ def test_search_contract_and_logging(client, demo, db):
         "sources",
         "retrieval",  # Module 9 additions
         "relevance",  # Module 9b
+        "guardrails",
     }
+    assert body["guardrails"] == {"input": [], "output": [], "blocked": False}
     assert body["relevance"] == {
         "provider": "none",
         "model": None,

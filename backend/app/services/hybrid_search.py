@@ -13,6 +13,8 @@ from dataclasses import dataclass
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
+from app.guardrails.output_guards import SAFETY_LINE as SAFETY_LINE  # re-exported
+from app.guardrails.output_guards import ensure_safety_line
 from app.models import ItemEmbedding, KbChunk, KbDocument, MenuItem
 from app.services.chunker import SAMPLE_NOTICE, sentences
 from app.services.embeddings import Embedder
@@ -33,7 +35,6 @@ KB_LIMIT = 20
 KB_TOP = 4
 KB_FLOOR = 1.0 / (60 + KB_LIMIT)
 SNIPPET_MAX = 240
-SAFETY_LINE = "If you have a severe allergy, please confirm with our staff before ordering."
 NO_INFO = "I don't have that information — please ask at the counter."
 
 # Expansions that help a question find the right knowledge passage.
@@ -229,9 +230,8 @@ def needs_safety_line(query: str, parsed: ParsedQuery) -> bool:
 
 
 def add_safety_line(answer: str) -> str:
-    if SAFETY_LINE in answer:
-        return answer
-    return f"{answer.rstrip()} {SAFETY_LINE}".strip()
+    """The staff-confirmation line, exactly once (logic lives in the guardrails layer)."""
+    return ensure_safety_line(answer, True)
 
 
 def best_sentences(hit: KnowledgeHit, query: str, limit: int = 2) -> str:

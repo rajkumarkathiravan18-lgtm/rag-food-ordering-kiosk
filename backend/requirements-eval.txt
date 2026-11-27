@@ -1,0 +1,4 @@
+# Evaluation suite only (never needed to run the app or the unit tests).
+# pip install -r requirements-eval.txt
+-r requirements-dev.txt
+deepeval==4.3.6

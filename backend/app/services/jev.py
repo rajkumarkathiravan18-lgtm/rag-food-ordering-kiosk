@@ -18,13 +18,14 @@ from typing import Any
 from typesafe_sdk import AsyncTypeSafeClient, Noul, TypeSafeError
 
 from app.config import settings
+from app.guardrails.input_guards import BLOCKED_REPLY
 from app.services.hybrid_search import KnowledgeHit, clean_text
 from app.services.menu_search import Candidate, price_incl_gst
 from app.services.planner import format_inr
 
 logger = logging.getLogger(__name__)
 
-BLOCKED_ANSWER = "Sorry, I can't help with that here. Please ask our staff."
+BLOCKED_ANSWER = BLOCKED_REPLY  # same reply as the guardrail input block
 NOT_FOUND_ANSWER = "I couldn't find that in our menu or store info. Please ask our staff."
 JEV_ITEMS = 12
 JEV_PASSAGES = 8

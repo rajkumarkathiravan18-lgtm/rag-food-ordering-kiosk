@@ -6,6 +6,7 @@ from datetime import date, timedelta
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
+from app.guardrails import INPUT_BLOCK_FLAGS, OUTPUT_FLAGS
 from app.models import MenuItem, Order, PlanRequest, SearchQuery
 from app.schemas.analytics import (
     Analytics,
@@ -127,6 +128,9 @@ def store_analytics(db: Session, store_id: int, start_day: date, end_day: date) 
     knowledge_total = 0
     blocked_total = 0
     filtered_total = 0
+    guard_blocked = 0
+    pii_total = 0
+    corrected = 0
     for sq in searches:
         stats = by_query.setdefault(sq.normalized, [0, 0])
         stats[0] += 1
@@ -137,9 +141,14 @@ def store_analytics(db: Session, store_id: int, start_day: date, end_day: date) 
             knowledge_total += 1
         if sq.jev_dropped:
             filtered_total += 1
+        flags = set(sq.guardrail_flags or [])
+        guard_stop = bool(flags & INPUT_BLOCK_FLAGS)
+        guard_blocked += guard_stop
+        pii_total += "pii_redacted" in flags
+        corrected += bool(flags & OUTPUT_FLAGS)
         if sq.blocked:
             blocked_total += 1
-        elif not sq.result_ids and not sq.source_chunk_ids:
+        elif not guard_stop and not sq.result_ids and not sq.source_chunk_ids:
             unanswered[sq.normalized] += 1
     top_searches = sorted(by_query.items(), key=lambda kv: (-kv[1][0], -kv[1][1], kv[0]))
     top_unanswered = sorted(unanswered.items(), key=lambda kv: (-kv[1], kv[0]))
@@ -173,6 +182,9 @@ def store_analytics(db: Session, store_id: int, start_day: date, end_day: date) 
         knowledge_answer_rate=_rate(knowledge_total, len(searches)),
         blocked_searches=blocked_total,
         jev_filtered_rate=_rate(filtered_total, len(searches)),
+        guardrail_blocked=guard_blocked,
+        pii_redacted=pii_total,
+        output_corrections=corrected,
         top_searches=[
             TopSearch(query=q, count=c[0], converted=c[1])
             for q, c in top_searches[:TOP_SEARCHES_LIMIT]

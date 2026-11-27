@@ -55,3 +55,6 @@ class Analytics(BaseModel):
     knowledge_answer_rate: float
     blocked_searches: int
     jev_filtered_rate: float
+    guardrail_blocked: int
+    pii_redacted: int
+    output_corrections: int

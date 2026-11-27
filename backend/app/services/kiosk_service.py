@@ -7,6 +7,7 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app.exceptions import BadRequestError, NotFoundError
+from app.guardrails import PLAN_MAX_CHARS, check_input
 from app.models import Category, Kiosk, MenuItem, PlanRequest, Store
 from app.schemas.kiosk import (
     KioskConfig,
@@ -17,6 +18,7 @@ from app.schemas.kiosk import (
 )
 from app.schemas.menu import CategoryOut, MenuItemOut
 from app.schemas.offer import OfferOut
+from app.schemas.search import Guardrails
 from app.services import ai_planner
 from app.services.planner import build_trays, local_plans, plan_seed
 from app.services.pricing import live_offers, load_catalog
@@ -89,9 +91,21 @@ def resolve_inputs(req: PlanRequestIn) -> PlannerInputs:
 
 async def make_plan(db: Session, store: Store, kiosk: Kiosk, req: PlanRequestIn) -> PlanResponse:
     started = time.perf_counter()
+    # Input guards: only the normalised, PII-redacted text is parsed, sent or stored.
+    guard = check_input(req.text, PLAN_MAX_CHARS) if req.text else None
+    safe_text = guard.text if guard and guard.text else None
+    blocked = bool(guard and guard.blocked)
+    req = req.model_copy(update={"text": None if blocked else safe_text})
     inputs = resolve_inputs(req)
     catalog = load_catalog(db, store)
-    result = await ai_planner.plan_with_ai(inputs, catalog, store.name, req.text, req.order_type)
+    result: ai_planner.AIPlanResult | ai_planner.AIPlanFailure
+    if blocked:
+        logger.info("Guardrails ignored planner text in store=%s (%s)", store.id, guard.flags)  # type: ignore[union-attr]
+        result = ai_planner.AIPlanFailure(guard.reply or "")  # type: ignore[union-attr]
+    else:
+        result = await ai_planner.plan_with_ai(
+            inputs, catalog, store.name, req.text, req.order_type
+        )
     if isinstance(result, ai_planner.AIPlanResult):
         source = "ai"
         planned = result.trays
@@ -105,7 +119,8 @@ async def make_plan(db: Session, store: Store, kiosk: Kiosk, req: PlanRequestIn)
     row = PlanRequest(
         store_id=store.id,
         kiosk_id=kiosk.id,
-        raw_text=req.text,
+        raw_text=safe_text,
+        guardrail_flags=list(guard.flags) if guard else [],
         budget=inputs.budget,
         people=inputs.people,
         vegetarians=inputs.vegetarians,
@@ -134,6 +149,11 @@ async def make_plan(db: Session, store: Store, kiosk: Kiosk, req: PlanRequestIn)
         tight_budget=tight,
         inputs=inputs,
         trays=trays,
+        guardrails=Guardrails(
+            input=list(guard.flags) if guard else [],  # type: ignore[arg-type]
+            output=[],
+            blocked=blocked,
+        ),
     )
 
 

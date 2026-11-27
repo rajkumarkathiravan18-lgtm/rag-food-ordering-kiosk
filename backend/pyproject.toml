@@ -14,6 +14,7 @@ ignore = ["B008"]
 
 [tool.ruff.lint.per-file-ignores]
 "tests/*" = ["B", "SIM"]
+"evals/*" = ["B", "SIM"]
 "app/services/seed_data.py" = ["E501"]
 
 [tool.pytest.ini_options]
@@ -29,3 +30,8 @@ source = ["app"]
 python_version = "3.11"
 ignore_missing_imports = true
 plugins = ["pydantic.mypy"]
+
+[[tool.mypy.overrides]]
+# The eval suite depends on deepeval (optional, loosely typed); `mypy app` is the gate.
+module = ["evals.*", "deepeval.*"]
+ignore_errors = true

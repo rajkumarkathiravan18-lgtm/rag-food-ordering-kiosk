@@ -59,6 +59,23 @@ class Relevance(BaseModel):
     scores: list[RelevanceScore] = Field(default_factory=list)
 
 
+GuardrailFlag = Literal[
+    "pii_redacted",
+    "injection_pattern",
+    "abusive",
+    "ungrounded_price",
+    "false_allergen_claim",
+    "ungrounded_item",
+    "output_sanitised",
+]
+
+
+class Guardrails(BaseModel):
+    input: list[GuardrailFlag] = Field(default_factory=list)
+    output: list[GuardrailFlag] = Field(default_factory=list)
+    blocked: bool = False
+
+
 class SearchResponse(BaseModel):
     search_id: int
     source: Literal["ai", "rules"]
@@ -69,6 +86,7 @@ class SearchResponse(BaseModel):
     sources: list[KnowledgeSource] = Field(default_factory=list)
     retrieval: RetrievalInfo
     relevance: Relevance
+    guardrails: Guardrails = Field(default_factory=Guardrails)
 
 
 class SearchRequest(BaseModel):

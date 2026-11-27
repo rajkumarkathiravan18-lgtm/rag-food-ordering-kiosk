@@ -11,12 +11,21 @@ from sqlalchemy.orm import Session
 
 from app.config import settings
 from app.exceptions import BadRequestError, NotFoundError
+from app.guardrails import (
+    SEARCH_MAX_CHARS,
+    OutputContext,
+    check_input,
+    check_output,
+)
+from app.guardrails.output_guards import amounts_in, item_amounts
 from app.models import Category, Kiosk, SearchQuery, Store
 from app.schemas.search import (
+    Guardrails,
     KnowledgeSource,
     Relevance,
     RelevanceScore,
     RetrievalInfo,
+    SearchFilters,
     SearchResponse,
     SearchResult,
 )
@@ -25,7 +34,6 @@ from app.services.embeddings import get_embedder, label
 from app.services.hybrid_search import (
     KB_TOP,
     KnowledgeHit,
-    add_safety_line,
     best_sentences,
     is_question,
     item_allergen_fact,
@@ -38,13 +46,16 @@ from app.services.hybrid_search import (
 from app.services.menu_search import (
     MAX_CANDIDATES,
     MAX_RESULTS,
+    Candidate,
+    ParsedQuery,
+    normalize_query,
     parse_query,
     retrieve,
     rule_answer,
     rule_reason,
     rule_suggestions,
 )
-from app.services.pricing import load_catalog
+from app.services.pricing import CatalogItem, load_catalog
 
 logger = logging.getLogger(__name__)
 
@@ -65,6 +76,7 @@ class SearchOutcome:
     source: str
     mode: str
     dropped: int = 0
+    text: str = ""  # the guarded (normalised, PII-redacted) query: the only form we store
 
 
 def _source(hit: KnowledgeHit) -> KnowledgeSource:
@@ -77,7 +89,63 @@ def _source(hit: KnowledgeHit) -> KnowledgeSource:
     )
 
 
+def _rules_answer(
+    parsed: ParsedQuery,
+    text: str,
+    candidates: list[Candidate],
+    chunks: list[KnowledgeHit],
+    named: CatalogItem | None,
+) -> tuple[str, list[KnowledgeHit]]:
+    """The deterministic answer (Module 8/9 rules) and the knowledge it used."""
+    used: list[KnowledgeHit] = []
+    answer = rule_answer(parsed, len(candidates[:MAX_RESULTS]))
+    diet = bool(parsed.filters.exclude_allergens or parsed.filters.jain)
+    fact = item_allergen_fact(named, list(parsed.filters.exclude_allergens)) if named else None
+    if chunks and (is_question(text) or not candidates):
+        used = _rule_sources(chunks)
+        info = best_sentences(chunks[0], parsed.normalized, limit=1 if fact else 2)
+        answer = " ".join(p for p in [fact, f"From our info: {info}"] if p)
+    elif chunks and diet and candidates:
+        used = _rule_sources(chunks)
+        info = best_sentences(chunks[0], parsed.normalized, limit=1)
+        answer = " ".join(p for p in [answer, fact, f"From our info: {info}"] if p)
+    elif fact:
+        answer = f"{fact} {answer}"
+    return answer, used
+
+
+def _blocked_outcome(text: str, flags: list[str], reply: str) -> SearchOutcome:
+    """Input guard stop: no retrieval, no Jev, no LLM."""
+    emb = get_embedder()
+    response = SearchResponse(
+        search_id=0,
+        source="rules",
+        answer=reply,
+        filters=SearchFilters(),
+        results=[],
+        suggestions=rule_suggestions(SearchFilters()),
+        sources=[],
+        retrieval=RetrievalInfo(mode="keyword", embedder=label(emb)),
+        relevance=Relevance(provider="none", model=None, tau=settings.JEV_TAU),
+        guardrails=Guardrails(input=flags, output=[], blocked=True),  # type: ignore[arg-type]
+    )
+    return SearchOutcome(
+        response=response,
+        normalized=normalize_query(text),
+        source="rules",
+        mode="keyword",
+        text=text,
+    )
+
+
 async def run_search(db: Session, store: Store, query: str, people: int | None) -> SearchOutcome:
+    guard = check_input(query, SEARCH_MAX_CHARS)
+    if not guard.text:
+        raise BadRequestError("Please type what you are looking for", "VALIDATION_ERROR")
+    if guard.blocked:
+        logger.info("Guardrails blocked a query in store=%s (%s)", store.id, ",".join(guard.flags))
+        return _blocked_outcome(guard.text, guard.flags, guard.reply or "")
+    query = guard.text  # from here on only the normalised, PII-redacted text is used
     catalog = load_catalog(db, store)
     category_names = list(
         db.scalars(
@@ -116,19 +184,27 @@ async def run_search(db: Session, store: Store, query: str, people: int | None) 
         source: str,
         relevance: Relevance,
         dropped: int = 0,
+        output_flags: list[str] | None = None,
     ) -> SearchOutcome:
-        if needs_safety_line(query, parsed):
-            answer = add_safety_line(answer)
+        out_flags = list(output_flags or [])
+        final = check_output(
+            answer,
+            OutputContext(kept_items=[], menu_items=[]),
+            from_ai=False,
+            safety_needed=needs_safety_line(query, parsed),
+        )
+        out_flags += [f for f in final.flags if f not in out_flags]
         response = SearchResponse(
             search_id=0,
             source=source,  # type: ignore[arg-type]
-            answer=answer,
+            answer=final.answer,
             filters=parsed.filters,
             results=results,
             suggestions=suggestions,
             sources=[_source(h) for h in used],
             retrieval=retrieval_info,
             relevance=relevance,
+            guardrails=Guardrails(input=guard.flags, output=out_flags, blocked=False),  # type: ignore[arg-type]
         )
         return SearchOutcome(
             response=response,
@@ -136,6 +212,7 @@ async def run_search(db: Session, store: Store, query: str, people: int | None) 
             source=source,
             mode=retrieval.mode,
             dropped=dropped,
+            text=query,
         )
 
     item_labels: dict[int, str] | None = None
@@ -202,10 +279,14 @@ async def run_search(db: Session, store: Store, query: str, people: int | None) 
     )
     results: list[SearchResult] = []
     used: list[KnowledgeHit] = []
+    output_flags: list[str] = []
+    suggestions = rule_suggestions(parsed.filters)
+    source = "rules"
+    answer = ""
     if ai is not None:
         source = "ai"
         answer = ai.answer
-        suggestions = ai.suggestions or rule_suggestions(parsed.filters)
+        suggestions = ai.suggestions or suggestions
         pick_reasons = dict(ai.picks)
         item_order = list(pick_reasons)
         source_order = list(ai.source_ids)
@@ -226,23 +307,38 @@ async def run_search(db: Session, store: Store, query: str, people: int | None) 
             results.append(
                 SearchResult(item_id=item_id, reason=reason, score=round(by_id[item_id].score, 4))
             )
-    else:
-        source = "rules"
-        shown = len(candidates[:MAX_RESULTS])
-        answer = rule_answer(parsed, shown)
-        suggestions = rule_suggestions(parsed.filters)
-        diet = bool(parsed.filters.exclude_allergens or parsed.filters.jain)
-        fact = item_allergen_fact(named, list(parsed.filters.exclude_allergens)) if named else None
-        if chunks and (is_question(query) or not candidates):
-            used = _rule_sources(chunks)
-            info = best_sentences(chunks[0], parsed.normalized, limit=1 if fact else 2)
-            answer = " ".join(p for p in [fact, f"From our info: {info}"] if p)
-        elif chunks and diet and candidates:
-            used = _rule_sources(chunks)
-            info = best_sentences(chunks[0], parsed.normalized, limit=1)
-            answer = " ".join(p for p in [answer, fact, f"From our info: {info}"] if p)
-        elif fact:
-            answer = f"{fact} {answer}"
+        # Output guards: the AI may only state what it was given.
+        given = [c.item for c in candidates]
+        gift_items = [
+            catalog.by_id[o.gift_item_id] for o in catalog.offers if o.gift_item_id in catalog.by_id
+        ]
+        amounts = item_amounts([*given, *gift_items], catalog.gst_rate)
+        amounts |= {o.min_total for o in catalog.offers}
+        amounts |= set(amounts_in(query))
+        if parsed.filters.max_price is not None:
+            amounts.add(parsed.filters.max_price)
+        verdict = check_output(
+            answer,
+            OutputContext(
+                kept_items=given,
+                menu_items=catalog.items,
+                amounts=amounts,
+                grounded_text=" ".join(f"{h.title} {h.text}" for h in chunks),
+            ),
+            from_ai=True,
+            safety_needed=False,
+        )
+        output_flags = verdict.flags
+        answer = verdict.answer
+        if verdict.use_rules:
+            logger.warning(
+                "Guardrails replaced an AI answer in store=%s (%s)",
+                store.id,
+                ",".join(verdict.flags),
+            )
+            source, results = "rules", []
+    if source == "rules":
+        answer, used = _rules_answer(parsed, query, candidates, chunks, named)
 
     picked = {r.item_id for r in results}
     for c in candidates:
@@ -253,7 +349,9 @@ async def run_search(db: Session, store: Store, query: str, people: int | None) 
         results.append(
             SearchResult(item_id=c.item.id, reason=rule_reason(c.item), score=round(c.score, 4))
         )
-    return finish(answer, results[:MAX_RESULTS], used, suggestions, source, relevance, dropped)
+    return finish(
+        answer, results[:MAX_RESULTS], used, suggestions, source, relevance, dropped, output_flags
+    )
 
 
 async def search(
@@ -266,7 +364,7 @@ async def search(
     row = SearchQuery(
         store_id=store.id,
         kiosk_id=kiosk.id,
-        query=query[:200],
+        query=outcome.text[:200],
         normalized=outcome.normalized,
         filters_json=resp.filters.model_dump(mode="json"),
         result_ids=[r.item_id for r in resp.results],
@@ -280,6 +378,7 @@ async def search(
         jev_injection=resp.relevance.injection,
         blocked=resp.relevance.blocked,
         jev_dropped=outcome.dropped,
+        guardrail_flags=[*resp.guardrails.input, *resp.guardrails.output],
     )
     db.add(row)
     db.commit()

@@ -3,7 +3,7 @@
 from decimal import Decimal
 from typing import Any
 
-from sqlalchemy import ForeignKey, Index, Integer, Numeric, String, Text
+from sqlalchemy import ForeignKey, Index, Integer, Numeric, String, Text, text
 from sqlalchemy.dialects.postgresql import JSONB
 from sqlalchemy.orm import Mapped, mapped_column
 
@@ -32,3 +32,6 @@ class PlanRequest(IdMixin, TimestampMixin, Base):
     latency_ms: Mapped[int] = mapped_column(Integer, nullable=False, default=0)
     trays_json: Mapped[Any] = mapped_column(JSONB, nullable=False)
     chosen_tray_index: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    guardrail_flags: Mapped[Any] = mapped_column(
+        JSONB, nullable=False, default=list, server_default=text("'[]'::jsonb")
+    )

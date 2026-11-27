@@ -5,6 +5,7 @@ from sqlalchemy.orm import Session
 
 from app.auth.dependencies import get_kiosk
 from app.database import get_db
+from app.guardrails import PLAN_MAX_CHARS, check_input
 from app.models import Kiosk, Store
 from app.schemas.kiosk import (
     ChooseTrayIn,
@@ -38,7 +39,8 @@ def config(kiosk: Kiosk = Depends(get_kiosk), db: Session = Depends(get_db)) -> 
 
 @router.post("/parse", response_model=PlannerInputs)
 def parse(data: ParseRequest, kiosk: Kiosk = Depends(get_kiosk)) -> PlannerInputs:
-    return parse_text(data.text)
+    # PII is redacted before parsing; injection text is harmless to the regex parser.
+    return parse_text(check_input(data.text, PLAN_MAX_CHARS).text)
 
 
 @router.post("/plan", response_model=PlanResponse)
